@@ -6,7 +6,13 @@ str return refused at registration, TypeError at ouncemcp/core/server.py:1273), 
 doctrine the error.
 Refuses when: the ouncemcp extra absent — the doctrine guard below (exit 2, the install
 line named) — or a call's operands invalid — the engine's refusal riding InvalidInput,
-the doctrine block the message.
+the doctrine block the message — or a call escaping the engine uncaught: the
+big-integer classes wave 1's blind walk found (the ValueError at the 4300-digit
+emission cap inside _emit's json.dumps; the OverflowError at math.factorial's
+int64 argument bound), caught at the handler's dispatch boundary and converted
+to the same doctrine-shaped InvalidInput — the MCP surface never leaking a
+traceback (the port-parity law: the engine untouched, the CLI surface's cure
+hikari's lane).
 Re-run: python -m kepric_calculate.mcp, or kepric-calculate-mcp once the packaging stage
 lands the script.
 Touches: the catalog's records + run_op, read-only; the ouncemcp framework (the extra,
@@ -14,7 +20,9 @@ never the core's import graph).
 Provenance: the release effort's mcp stage — Q-mcp-surface's rulings, the fetched corpus
 at .plans/ideation/2026-11-27-kepric-calculate-release/.junro/evidence/Q-mcp-surface/
 ouncemcp-corpus.md, the design's plan; the U1 adaptation (mcp/build) — SEAM 4's
-(d)-fallback, the Trace model carrying the line.
+(d)-fallback, the Trace model carrying the line; the escape envelope
+(security/hardening, 2026-11-28) — wave 1's overflow receipt (the blind-walk
+report's big-integer finding), the catch at the handler's dispatch boundary.
 THE U3 DATUM: OunceMCP redacts handler messages for URLs/paths/etc. — the doctrine
 block's byte-verbatim law priced at mcp/verify.
 """
@@ -148,27 +156,57 @@ def _register_tool(server: OunceServer, record: ToolRecord) -> None:
     VERBATIM in the Trace model's line member — U1 answered: the '-> str' form
     refused at registration, TypeError at ouncemcp/core/server.py:1273, the priced
     (d)-fallback composed; any nonzero exit the engine's stderr riding InvalidInput,
-    the doctrine block the message), and hand the handler to server.tool under
+    the doctrine block the message; the engine's uncaught escape classes — wave 1's
+    finding, the emission-cap ValueError and the int64-bound OverflowError — caught
+    at the dispatch boundary and converted to the same doctrine-shaped
+    InvalidInput), and hand the handler to server.tool under
     Effect.READ — every op a pure read (shuffle deterministic with its required
     seed).
     Refuses when: never here — the registration; the engine's refusals ride through
-    InvalidInput at call time.
+    InvalidInput at call time; the uncaught escape classes (ValueError,
+    OverflowError) converted doctrine-shaped at the handler's dispatch boundary —
+    the MCP surface never leaking a traceback.
     Re-run: deterministic — the same record, the same registration.
     Touches: the server's tool registry (the ouncemcp framework); the record,
     read-only.
     Provenance: the design's registration — the record-driven adapter, the
     corpus's SEAM 1 (the declaration form) and SEAM 4 (the (d)-fallback — U1's
     answer: the model return enforced at registration, the Trace envelope the
-    honest price).
+    honest price); the escape envelope (security/hardening, 2026-11-28) — wave
+    1's receipt, the catch at the handler's dispatch boundary.
     """
     model = _build_input_model(record)
 
     async def handler(args: BaseModel) -> Trace:
         """Serve one call — the trace line verbatim in the Trace envelope's line
         member on exit 0; the engine's doctrine block the InvalidInput message on
-        any refusal (U3's datum: OunceMCP redacts handler messages for
-        URLs/paths/etc. — the block's byte-verbatim law priced at mcp/verify)."""
-        exit_code, stdout_text, stderr_text = run_op(record["op"], args.model_dump())
+        any refusal; the engine's uncaught escape classes (wave 1's finding: the
+        ValueError at the 4300-digit emission cap, the OverflowError at the int64
+        argument bound) caught at the dispatch boundary and converted
+        doctrine-shaped — the traceback never leaking at the MCP surface (the
+        engine untouched, the port-parity law; U3's datum: OunceMCP redacts
+        handler messages for URLs/paths/etc. — the block's byte-verbatim law
+        priced at mcp/verify)."""
+        arguments = args.model_dump()
+        try:
+            exit_code, stdout_text, stderr_text = run_op(record["op"], arguments)
+        except (ValueError, OverflowError) as escape:
+            # The escape envelope (security/hardening): wave 1's blind-walk
+            # receipt — the big-integer hole leaked raw tracebacks with host
+            # paths (the 4300-digit cap at _emit's json.dumps; math.factorial's
+            # int64 ceiling). The seam converts: the exception's own text
+            # riding Found, the chain severed (from None) — the traceback
+            # never reaching the surface (the engine untouched, the
+            # port-parity law; the CLI's cure hikari's lane).
+            raise InvalidInput(
+                "REFUSED\n"
+                "Expected: a result within the representable emission range — "
+                "the 4300-digit cap and the int64 argument bounds\n"
+                f"Found: {escape}\n"
+                "Next-action: the log-space lane (log-factorial/log-combination) "
+                "or the smaller argument — the same guidance the engine's refusals "
+                "carry\n"
+            ) from None
         if exit_code == 0:
             return Trace(line=stdout_text)
         raise InvalidInput(stderr_text)

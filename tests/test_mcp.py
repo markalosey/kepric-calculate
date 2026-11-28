@@ -13,7 +13,13 @@ otherwise — vs run_op's stdout: the identity law held at the line level, the
 envelope named), the refusal doctrine (the four lines, engine.py:86-89's shape,
 byte-contained — and, where the result's native shape allows, the wrapper's
 chrome named: U3 answered (the port/kat receipt) — the "[ouncemcp] Invalid
-input: " prefix added, the newlines flattened, the content never redacted).
+input: " prefix added, the newlines flattened, the content never redacted); the
+escape envelope (security/hardening): the engine's uncaught big-integer classes
+caught at the seam's dispatch boundary — kepric_factorial with n='2000' (wave
+1's receipt: the 5736-digit result over the 4300-digit int-to-str cap),
+isError True, the composed doctrine contained line-by-line (the class named,
+the emission range and the int64 bounds named), the wrapper's chrome as to
+every InvalidInput, and never a traceback.
 Refuses when: any assertion fails — the smoke's failure the honest datum (U1/U3
 surfacing; the unpinned shapes answering empirically at the run, never assumed here).
 Re-run: the test wrapper (pytest).
@@ -21,7 +27,9 @@ Touches: nothing — read-only assertions over the born modules.
 Provenance: the mcp stage — the smoke packet (mcp/smoke), the pinned corpus at
 .plans/ideation/2026-11-27-kepric-calculate-release/.junro/evidence/Q-mcp-surface/
 ouncemcp-corpus.md, the build's reports; the U1 adaptation (mcp/build) — the Trace
-envelope priced, the extraction sharpened.
+envelope priced, the extraction sharpened; the escape envelope's coverage —
+packet security/hardening (2026-11-28), wave 1's blind-walk receipt (the
+big-integer finding).
 """
 
 from __future__ import annotations
@@ -58,6 +66,22 @@ _REFUSAL_STDERR = (
 # newlines flattened; the content never redacted (the envelope carries the
 # bytes, the wrapper adds its chrome).
 _WRAPPER_PREFIX = "[ouncemcp] Invalid input: "
+
+# The escape envelope's composed doctrine — pinned from the seam's catch
+# (serve.py's handler, security/hardening): wave 1's receipt bytes riding Found
+# (the ValueError's own text — the pin the stable prefix: the floor matrix's
+# version-tails differ, and the wrapper redacts URLs per U3); the Expected
+# line naming both bounds (the 4300-digit emission cap, the int64 argument
+# bounds); the log-space lane the same guidance the engine's shaped refusals
+# carry.
+_ESCAPE_ENVELOPE_LINES = (
+    "REFUSED",
+    "Expected: a result within the representable emission range — the 4300-digit "
+    "cap and the int64 argument bounds",
+    "Found: Exceeds the limit (4300 digits) for integer string conversion",
+    "Next-action: the log-space lane (log-factorial/log-combination) or the smaller "
+    "argument — the same guidance the engine's refusals carry",
+)
 
 
 def _extract_text(result: object) -> tuple[str, bool]:
@@ -333,6 +357,25 @@ def test_call_tool_refusal_doctrine() -> None:
         # the wrapper's stable chrome asserted here; the raw byte-equality
         # the chrome breaks (run_op's stderr bytes pinned at
         # test_add_refusal_doctrine_bytes) — the carriage never weakened.
+        assert message.startswith(_WRAPPER_PREFIX)
+
+
+def test_call_tool_factorial_escape_envelope() -> None:
+    """Test the escape envelope at the seam — kepric_factorial with n='2000'
+    (wave 1's receipt: the 5736-digit result over the 4300-digit int-to-str cap
+    inside _emit's json.dumps, the ValueError escaping the engine's doctrine as
+    a raw traceback): isError True through call_tool, the catch's composed
+    doctrine contained line-by-line (the class named — the emission range and
+    the int64 bounds; the exception's own text riding Found), the wrapper's
+    chrome as to every InvalidInput — the envelope law unchanged — and never a
+    traceback (the walk receipt's leak: host paths in a raw stack)."""
+    result = asyncio.run(mcp_server.call_tool("kepric_factorial", {"n": "2000"}))
+    assert _error_flag(result) is True
+    message, native_shape = _extract_text(result)
+    for line in _ESCAPE_ENVELOPE_LINES:
+        assert line in message
+    assert "Traceback (most recent call last)" not in message
+    if native_shape:
         assert message.startswith(_WRAPPER_PREFIX)
 
 

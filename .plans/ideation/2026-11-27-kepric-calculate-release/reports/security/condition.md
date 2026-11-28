@@ -1,0 +1,14 @@
+<!-- regen: uv run python scripts/generation/kumi_views.py -->
+# Packet Report — security/condition
+
+**Route:** kepric-calculate-release (executing) | **Events:** 2 | **Reports:** 1
+
+## The packet's chain (ledger order)
+
+| # | Op | Actor | Timestamp |
+|---|---|---|---|
+| 1 | dispatch | shinko | 2026-11-28T17:55:00Z |
+| 2 | report | shindan | 2026-11-28T18:14:17Z |
+## Reported by shindan — 2026-11-28T18:14:17Z
+
+security/condition REPORT (shindan, 2026-11-28 — the honest posture, the records read first-hand, nothing re-derived): PROVEN — the certifications on disk: the port byte-parity (kensho's re-certification, 1,229 lines both trees, divergence 0, reports/port/reverify.md); the KAT 87 rows green at runtime (the collaborator's 98/98 + kensho's fresh re-fire, reports/mcp/verify.md — the port's ultimate runtime proof); the MCP gate three-source (the collaborator + kensho 4.84s + hyoka 5.10s, 98 each, the line member byte-equal across all three emit forms, reports/mcp/assess.md); the packaging field-by-field (dependencies = [] the zero-dep law as identity, pyproject:61; the mcp extra :73; both entry forms :79-80, reports/packaging/verify.md); the docs byte-diff (the quickstart trace + the doctrine block + the five table rows, 0 bytes differ, reports/docs/verify.md). CLAIMED — the README priced: the zero-dep law PAID (pyproject:61 + hyoka's grep — the core's import graph zero mcp references); the refusal doctrine PAID (the block byte-diffed to the engine's own stderr; the exit-1 rider pinned by the KAT); the trace-line contract PAID (the quickstart line byte-equal the fired output; the determinism green); the MCP surface honesty PAID (the census-checked catalog, the envelope's chrome named at serve.py, never hidden). LIMITS — NOT proven, named never hidden: (a) ouncemcp's own posture — 1.0.0rc3 the pre-1.0 rc, THEIR datum '1.0 ships after an external security review' pending at their repo; OUR supply chain rides THEIR maturity; (b) the CI receipts not yet fired (the ci stage not composed; the local bars certified — 98/98, pyright 0/0/0, lint clean; the {3.11-3.14} matrix bars pending; the ouncemcp check leg rides the same stage); (c) the wheel interior priced on config (the read instruments refuse binary, reports/packaging/artifacts.md; the standing proof release.yml's test-the-wheel job); (d) the supply chain's future (the major-tag pins; the SHA-pinning a named hardening, not yet taken); (e) the wave-1 lenses in flight beside this one (referenced, not waited on). THE HONEST VERDICT: a consumer can trust the pure stdlib engine, the byte-certified ports (CLI = -m = hikari's canonical), the refusal doctrine, and the byte-equal surfaces — that trust local and proven; what rides the ecosystem: the ouncemcp rc (their external review pending) and the CI matrix (pending) — borrowed trust, named honestly.
