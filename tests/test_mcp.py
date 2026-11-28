@@ -11,8 +11,9 @@ the byte-identity across both layers (call_tool's extracted line — the Trace
 envelope's line member when the payload parses as the model's JSON, the raw text
 otherwise — vs run_op's stdout: the identity law held at the line level, the
 envelope named), the refusal doctrine (the four lines, engine.py:86-89's shape,
-byte-contained and — where the result's native shape allows — byte-equal to
-run_op's stderr).
+byte-contained — and, where the result's native shape allows, the wrapper's
+chrome named: U3 answered (the port/kat receipt) — the "[ouncemcp] Invalid
+input: " prefix added, the newlines flattened, the content never redacted).
 Refuses when: any assertion fails — the smoke's failure the honest datum (U1/U3
 surfacing; the unpinned shapes answering empirically at the run, never assumed here).
 Re-run: the test wrapper (pytest).
@@ -51,6 +52,12 @@ _REFUSAL_STDERR = (
     "Found: a='abc' — a non-numeric string (prose, not a number)\n"
     "Next-action: pass a as a number — arithmetic and counting only, never prose\n"
 )
+
+# The wrapper's chrome — U3's empirical answer (the port/kat receipt's run):
+# OunceMCP wraps the engine's refusal with this prefix, the doctrine's
+# newlines flattened; the content never redacted (the envelope carries the
+# bytes, the wrapper adds its chrome).
+_WRAPPER_PREFIX = "[ouncemcp] Invalid input: "
 
 
 def _extract_text(result: object) -> tuple[str, bool]:
@@ -166,24 +173,27 @@ def _find_tool(tools: object, tool_name: str) -> object | None:
 
 
 def _input_schema(tool: object) -> dict[str, object]:
-    """Input-schema read — inputSchema or input_schema, the empty dict on a miss.
+    """Input-schema read — input_schema or inputSchema, the empty dict on a miss.
 
-    Purpose: read the tool definition's input schema generically — the inputSchema
-    attribute first (the walked JSON-object form), input_schema second, the dict
-    members the third chance; the empty dict when none carries the schema.
+    Purpose: read the tool definition's input schema generically — the
+    input_schema attribute first (the SDK v2 rename; the installed rc's
+    deprecation warning named Tool.inputSchema — the deprecated name touched
+    only on a v2 miss keeps the warning clear), the inputSchema legacy
+    attribute the lazy fallback, the dict members the third chance; the empty
+    dict when none carries the schema.
     Refuses when: never — the empty-dict-on-miss the honest divergence.
     Re-run: deterministic — the same definition, the same schema.
     Touches: the definition, read-only.
     Provenance: the corpus's testing shapes — the definition's shape unpinned (the
-    enum spot-checks' blind reader).
+    enum spot-checks' blind reader); the deprecation cure (mcp/verify-prep,
+    2026-11-28): the eager candidates tuple touched the deprecated name
+    unconditionally, the lazy fallback touches it only on a v2 miss.
     """
-    candidates = (
-        getattr(tool, "inputSchema", None),
-        getattr(tool, "input_schema", None),
-    )
-    for candidate in candidates:
-        if isinstance(candidate, dict):
-            return cast("dict[str, object]", candidate)
+    schema = getattr(tool, "input_schema", None)
+    if schema is None:
+        schema = getattr(tool, "inputSchema", None)
+    if isinstance(schema, dict):
+        return cast("dict[str, object]", schema)
     for key in ("inputSchema", "input_schema"):
         member = _dict_member(tool, key)
         if isinstance(member, dict):
@@ -303,9 +313,11 @@ def test_call_tool_shuffle_identity() -> None:
 def test_call_tool_refusal_doctrine() -> None:
     """Test the refusal at the seam — kepric_add with a='abc': isError True, the
     extracted message byte-containing the engine's four doctrine lines, and —
-    where the result's native shape allows — byte-equal to run_op's stderr (U3:
-    the redaction mangling fails here, never silently)."""
-    exit_code, _, stderr_text = run_op("add", {"a": "abc", "b": "3"})
+    where the result's native shape allows — the wrapper's chrome named (U3
+    answered, the port/kat receipt: the "[ouncemcp] Invalid input: " prefix
+    added, the newlines flattened, the content never redacted — the envelope
+    carries the bytes, the wrapper adds its chrome)."""
+    exit_code, _, _ = run_op("add", {"a": "abc", "b": "3"})
     assert exit_code == 1
     result = asyncio.run(mcp_server.call_tool("kepric_add", {"a": "abc", "b": "3"}))
     assert _error_flag(result) is True
@@ -313,10 +325,15 @@ def test_call_tool_refusal_doctrine() -> None:
     for line in _REFUSAL_STDERR.splitlines():
         assert line in message
     if native_shape:
-        # The native attribute paths carry the payload unmangled — byte-identity
-        # the law here; the str() fallback cannot claim it (the shape named at
-        # the run, the containment above the unconditional probe).
-        assert message == stderr_text
+        # U3's empirical answer (the port/kat receipt's run): OunceMCP wraps
+        # the refusal — the prefix added, the doctrine's newlines flattened;
+        # the content never redacted. The strict branch prices that reality:
+        # the containment loop above the unmangled carriage (each doctrine
+        # line's text — the newlines named as flattened, not the raw bytes),
+        # the wrapper's stable chrome asserted here; the raw byte-equality
+        # the chrome breaks (run_op's stderr bytes pinned at
+        # test_add_refusal_doctrine_bytes) — the carriage never weakened.
+        assert message.startswith(_WRAPPER_PREFIX)
 
 
 def test_list_tools_census() -> None:

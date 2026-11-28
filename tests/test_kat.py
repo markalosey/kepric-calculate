@@ -11,13 +11,21 @@ tool).
 
 THE FORM (the S603 fixed-argv subprocess battery, the U-5 seat-composed
 precedent): every row fires the engine as a subprocess — subprocess.run over
-[sys.executable, the engine path, the op, the --flag=value argv] — and
+[sys.executable, -m, kepric_calculate, the op, the --flag=value argv] — and
 asserts stdout BYTES. The positive rows build the expected trace line by
 json.dumps of the expected {"op","args","result"} object, reproducing the
 engine's exact bytes (the compact shape, the raw flag values as sent, the
 int coercion at result — 4, never 4.0); the refusal rows pin the doctrine
 shape (exit 1, stdout byte-empty, REFUSED / Expected / Found / Next-action
 on stderr — never a traceback).
+
+THE PORT/KAT ADAPTATION (2026-11-28): the battery was born at hikari's birth
+home (scripts/calculate.py — a path that never existed at this tree); the
+invocation alone adapts to the installed artifact — python -m kepric_calculate
+(__main__.py → main(): the shipped parse path, cwd-independent, no PATH
+dependence) — the rows, the expected bytes, the assertions, the refusal
+signatures verbatim (bytes verbatim, location adapted — the same class as
+the engine's location adaptation at the port).
 
 THE HONEST BOUNDARY (FR-MEM-0488): the wrapper channel (the calculate tool
 at the seat) serves main's stale engine — this battery's subprocess fire IS
@@ -54,12 +62,15 @@ from typing import Any
 import pytest
 
 ROOT = Path(__file__).resolve().parents[1]
-ENGINE = ROOT / "scripts" / "calculate.py"
+# The port/kat adaptation's engine home: this tree's engine SOURCE (the
+# birth-home scripts/calculate.py never existed here) — _fire targets the
+# installed artifact via -m below; the floor's lint legs target this file.
+ENGINE = ROOT / "src" / "kepric_calculate" / "engine.py"
 
 
 def _fire(*argv: str) -> subprocess.CompletedProcess[bytes]:
-    """The S603 fixed-argv fire — [sys.executable, the engine path, the op, the flags]."""
-    return subprocess.run([sys.executable, str(ENGINE), *argv], capture_output=True, check=False)
+    """The S603 fixed-argv fire — [sys.executable, -m, kepric_calculate, the op, the flags]."""
+    return subprocess.run([sys.executable, "-m", "kepric_calculate", *argv], capture_output=True, check=False)
 
 
 def _assert_trace(argv: tuple[str, ...], expected: dict[str, Any]) -> None:
@@ -389,9 +400,11 @@ def test_the_floor_ruff_and_pyright_zero_and_zero() -> None:
     """The floor fired from the battery's own lane — ruff + pyright, zero findings each.
 
     The kensho pack carries no lint tool (FR-MEM-0434's class), so the floor
-    rides the same fixed-argv subprocess form: ruff check under the worktree's
+    rides the same fixed-argv subprocess form: ruff check under the tree's
     [tool.ruff] config; pyright --outputjson with the filesAnalyzed guard
-    (the 0-files false-clean class, RN-TLDH-05) at the engine and this file.
+    (the 0-files false-clean class, RN-TLDH-05) at the engine and this file
+    (the port/kat adaptation: the engine src/kepric_calculate/engine.py, the
+    battery tests/test_kat.py — the birth-home legs re-pointed).
     """
     battery = Path(__file__).resolve()
     ruff = shutil.which("ruff") or str(Path(sys.executable).parent / "ruff")
@@ -404,7 +417,7 @@ def test_the_floor_ruff_and_pyright_zero_and_zero() -> None:
     assert linted.returncode == 0, (linted.stdout + linted.stderr).decode("utf-8")
     pyright = shutil.which("pyright") or str(Path(sys.executable).parent / "pyright")
     typed = subprocess.run(
-        [pyright, "--outputjson", "scripts/calculate.py", "tests/test_calculate_expansion_kat.py"],
+        [pyright, "--outputjson", str(ENGINE), str(battery)],
         capture_output=True,
         check=False,
         cwd=str(ROOT),

@@ -1,0 +1,14 @@
+<!-- regen: uv run python scripts/generation/kumi_views.py -->
+# Packet Report — mcp/verify
+
+**Route:** kepric-calculate-release (executing) | **Events:** 2 | **Reports:** 1
+
+## The packet's chain (ledger order)
+
+| # | Op | Actor | Timestamp |
+|---|---|---|---|
+| 1 | dispatch | shinko | 2026-11-28T16:52:27Z |
+| 2 | report | kensho | 2026-11-28T16:54:02Z |
+## Reported by kensho — 2026-11-28T16:54:02Z
+
+mcp/verify REPORT (kensho, 2026-11-28 — the tree untouched, instruments only): THE FRESH RECEIPTS: the suite through the test wrapper — 98 PASSED IN 4.84s, ZERO WARNINGS (the prior 1-deprecation-warning receipt cured — the lazy fallback held); make typecheck 0 errors, 0 warnings, 0 informations; make lint All checks passed. THE FIVE CONDITIONS, PER-VERDICT: (1) THE TRACE BYTES VERBATIM — VERIFIED: the three identity tests green in the fresh run (assert line == stdout_text — add :277-286 the single form, wilson :289-298 the pair, shuffle :301-310 the list — the Trace envelope's line member byte-equal run_op's stdout across all three emit forms); (2) THE DOCTRINE BLOCK VERBATIM — VERIFIED: test_call_tool_refusal_doctrine (:313-336) — isError True (:323); containment the unconditional law (:325-326 — every doctrine line assert line in message, the content never redacted); the prefix asserted startswith(_WRAPPER_PREFIX) (:336), the constant at :60; (3) THE DETERMINISM LAW — VERIFIED: the KAT's re-run row (:367-378 — second.stdout == first.stdout, identical trace bytes) + the smoke's wilson (:247-256) and shuffle (:262-271) determinism tests — all green in the 98; (4) THE SHAPE RULED THROUGH Q-MCP-SURFACE — VERIFIED: the catalog generated at import (catalog.py:278 CATALOG = _census(_walk()), the census refusing !=30 doctrine-shaped :233-241; the census test green :339-343, len(tools) == 30); stdio (serve.py:213 server.run(), the default at :204); the optional extra (pyproject.toml:73 mcp = ["ouncemcp"]); (5) THE STANDING BARS — VERIFIED: typecheck 0/0/0, lint clean (the receipts above); the registration at import (serve.py:195-196 — the 30 _register_tool loop at module level; the smoke's module-head import firing it at collection :33-39). THE WARNING CURE'S READ-BACK: :192-194 — input_schema (the v2 name) first, inputSchema touched only on the None miss; the provenance :188-190 names mcp/verify-prep; the fresh receipt confirms the cure held. NAMED HONESTLY: (a) the import-level registration probe — no fixed-argv python act at this seat (the no-shell law), the suite's census test carrying it (:339-343) plus the collection-time import (a registration refusal erroring the collection itself); (b) the lint receipt's scope the Makefile's wired target as fired (.opencode/scripts), clean as run. NO OTHER DIVERGENCE: 98 = the KAT's 87 + the smoke's 11, zero warnings, all five conditions green. GATE VERDICT: ALL FIVE CONDITIONS VERIFIED.
