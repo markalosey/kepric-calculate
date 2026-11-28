@@ -1,6 +1,6 @@
 """test_mcp.py — the MCP surface's smoke test: the registration, the census, the
 byte-identity across both layers, the refusal doctrine (mcp/smoke — durable
-evidence, the CI stage's future MCP leg).
+evidence, the ci workflow's test job the runner).
 
 Purpose: the MCP surface's smoke test — the registration (the module-head import
 below: serve.py's import-time registration of the 30 catalog records under the
@@ -19,23 +19,36 @@ caught at the seam's dispatch boundary — kepric_factorial with n='2000' (wave
 1's receipt: the 5736-digit result over the 4300-digit int-to-str cap),
 isError True, the composed doctrine contained line-by-line (the class named,
 the emission range and the int64 bounds named), the wrapper's chrome as to
-every InvalidInput, and never a traceback.
+every InvalidInput, and never a traceback; the int64-bound lane (the same
+catch's second class, amendment #84's carried rider, smoked this sitting):
+kepric_factorial with n='99999999999999999999' (math.factorial's huge-int guard
+raising OverflowError at the CLI — the raw class the blind walk watched leak),
+converted at the seam, the doctrine contained at the same budget-priced head
+form; the README's tool-name line (amendment #86's rider): the 30 kepric_<op>
+names parsed from the README's MCP-section line, set-equal the live catalog's
+tool_names — doc == disk, no second hardcoded list (content-in-configuration;
+the count's pin (30) riding the census test).
 Refuses when: any assertion fails — the smoke's failure the honest datum (U1/U3
 surfacing; the unpinned shapes answering empirically at the run, never assumed here).
 Re-run: the test wrapper (pytest).
-Touches: nothing — read-only assertions over the born modules.
+Touches: nothing written — read-only assertions over the born modules + the
+README's tool-name line (read, never written).
 Provenance: the mcp stage — the smoke packet (mcp/smoke), the pinned corpus at
 .plans/ideation/2026-11-27-kepric-calculate-release/.junro/evidence/Q-mcp-surface/
 ouncemcp-corpus.md, the build's reports; the U1 adaptation (mcp/build) — the Trace
 envelope priced, the extraction sharpened; the escape envelope's coverage —
 packet security/hardening (2026-11-28), wave 1's blind-walk receipt (the
-big-integer finding).
+big-integer finding); the ci stage's composition — packet ci/workflow
+(2026-11-28), the two pins (amendment #86's rider; the int64-bound lane the
+class amendment #84 carried): the README-equality pin + the OverflowError lane.
 """
 
 from __future__ import annotations
 
 import asyncio
 import json
+import re
+from pathlib import Path
 from typing import cast
 
 # The registration fires HERE — serve.py's import-time registration of the 30 catalog
@@ -43,7 +56,7 @@ from typing import cast
 # registration, TypeError at ouncemcp/core/server.py:1273 — the (d)-fallback composed;
 # any future registration refusal still errors the collection itself — the smoke's
 # first and loudest signal).
-from kepric_calculate.mcp.catalog import run_op
+from kepric_calculate.mcp.catalog import CATALOG, run_op
 from kepric_calculate.mcp.serve import server as mcp_server
 
 # The known-correct trace line — hardcoded, never computed-with (the KAT's own
@@ -399,6 +412,33 @@ def test_call_tool_factorial_escape_envelope() -> None:
         assert message.startswith(_WRAPPER_PREFIX)
 
 
+def test_call_tool_factorial_int64_escape_envelope() -> None:
+    """Test the escape envelope's second lane at the seam — kepric_factorial with
+    n='99999999999999999999' (the int64-bound class: math.factorial's huge-int guard
+    raises OverflowError at the CLI, the raw traceback the blind walk watched leak;
+    the seam's same catch converts it — serve.py's (ValueError, OverflowError)
+    clause, this lane's own row): isError True through call_tool, the composed
+    doctrine contained at the budget's price — the same head form as the
+    emission-cap lane (REFUSED; the full Expected line; Found carrying the guard's
+    own text, priced first-hand this sitting and by wave 1's walk receipt; and
+    Next-action at its stable head through '(log-factorial/', the bytes that
+    precede any trim mark), the wrapper's chrome as to every InvalidInput, and
+    never a traceback."""
+    result = asyncio.run(mcp_server.call_tool("kepric_factorial", {"n": "99999999999999999999"}))
+    assert _error_flag(result) is True
+    message, native_shape = _extract_text(result)
+    assert "REFUSED" in message
+    assert (
+        "Expected: a result within the representable emission range — "
+        "the 4300-digit cap and the int64 argument bounds" in message
+    )
+    assert "Found: factorial() argument should not exceed 9223372036854775807" in message
+    assert "Next-action: the log-space lane (log-factorial/" in message
+    assert "Traceback (most recent call last)" not in message
+    if native_shape:
+        assert message.startswith(_WRAPPER_PREFIX)
+
+
 def test_list_tools_census() -> None:
     """Test the registration's census — list_tools' thirty definitions (the 30-op
     law; discovery='direct' the ruled client-visible shape)."""
@@ -424,3 +464,22 @@ def test_variance_form_enum() -> None:
     tool = _find_tool(tools, "kepric_variance")
     assert tool is not None, "kepric_variance not among list_tools' definitions"
     assert _schema_enum(_input_schema(tool), "form") == ["population", "sample"]
+
+
+def test_readme_tool_names_equal_catalog() -> None:
+    """Test the README's tool-name line against the live catalog — set equality,
+    the doc == disk law (amendment #86's rider): the 30 kepric_<op> names parsed
+    from the README's MCP-section line (README.md:47 at this sitting; the marker
+    'census-checked at 30:' the line's anchor — exactly one line carries it),
+    the names set-equal the live catalog's tool_names. NO second hardcoded list
+    (content-in-configuration: the enumeration in ONE place, the README; this
+    test holds doc == disk); the count's pin (30) rides the census test above —
+    the set equality catches the rename class a count-only pin misses."""
+    readme = Path(__file__).resolve().parent.parent / "README.md"
+    marker = "census-checked at 30:"
+    name_lines = [line for line in readme.read_text(encoding="utf-8").splitlines() if marker in line]
+    assert len(name_lines) == 1, "expected exactly one tool-name line carrying the census marker"
+    enumeration = name_lines[0].split(marker, 1)[1]
+    readme_names = set(re.findall(r"kepric_[a-z0-9_]+", enumeration))
+    catalog_names = {record["tool_name"] for record in CATALOG}
+    assert readme_names == catalog_names, "the README's tool-name line diverged from the live catalog (doc != disk)"

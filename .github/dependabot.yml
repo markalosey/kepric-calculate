@@ -1,0 +1,11 @@
+# Dependabot — the SHA-pinning rider's watch (amendment #84, the security
+# stage's rider; composed at the ci stage, packet ci/workflow, 2026-11-28):
+# the actions pinned to exact SHAs with the tag as the trailing comment (the
+# Dependabot-recognized form) — this config the weekly hand that proposes the
+# pin updates; the rulings the collaborator's at the PRs.
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: "/"
+    schedule:
+      interval: weekly

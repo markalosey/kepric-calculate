@@ -1,0 +1,154 @@
+# ci.yml — the ci stage's composition: the matrix + all the riders (packet
+# ci/workflow, the release effort's store, 2026-11-28).
+#
+# THE RIDERS NAMED:
+# - Amendment #84 (the security stage's growth — the SHA-pinning rider): every
+#   action pinned to its exact SHA, the tag the trailing comment (the
+#   Dependabot-recognized form — .github/dependabot.yml the weekly watch over
+#   the pins); release.yml's five actions re-pinned at the same sitting.
+# - Amendment #86 (the documentation stage's growth — the ci riders): the
+#   lint-scope ruling named at the lint job (the CI the symmetric whole-tree
+#   surface; the Makefile's local target the wrapper's invocation contract —
+#   named, never silently diverged); the pyright-include question named at
+#   the typecheck job (tests/ a NAMED omission, never a default — the ruling
+#   the collaborator's at the gate); the no-extra leg (the guard's proof);
+#   the two test pins (tests/test_mcp.py — the README's 30-name line held
+#   against the live catalog; the OverflowError lane smoked through the seam).
+# - The ouncemcp corpus's check leg (Q-mcp-surface): ouncemcp check over
+#   serve.py — the token-budget lint + the discovery report, the datum priced
+#   before the tag.
+#
+# THE CI-GATE'S CONDITIONS (the route's record, the gate an assessment):
+# (1) the workflow per the ruled shape — the matrix {3.11, 3.12, 3.13, 3.14}
+# running the suite via pytest (THE gate job) + the ruff and pyright static
+# jobs; (2) the suite green locally BEFORE the push (the rows never
+# hand-edited; a refusal routed to a ruling, never silenced); (3) the suite
+# green at the matrix — the push firing the workflow, the run's outcome read
+# through the collaborator's relay, the receipt priced at the store; (4) the
+# static jobs clean at the matrix — ruff zero findings, pyright 0 errors,
+# 0 warnings, 0 informations.
+#
+# THE COMPOSITION CHOICES (named, never silent): the non-matrix jobs pin
+# python 3.13 — a settled stable within the ruled floor matrix (release.yml's
+# test-the-wheel pin, the same choice); the test job's matrix covers the set.
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test:
+    # THE GATE JOB — the full suite (the KAT + the MCP smoke + the two pins)
+    # at the ruled floor matrix; the editable install carries the [mcp] extra
+    # (the smoke's ouncemcp import) + pytest.
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python-version: ["3.11", "3.12", "3.13", "3.14"]
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: ${{ matrix.python-version }}
+      - name: Install the package with the mcp extra + pytest
+        run: pip install -e ".[mcp]" pytest
+      - name: Run the full suite
+        run: python -m pytest tests -q
+
+  lint:
+    # THE WHOLE TREE — src/ + tests/ + .opencode/scripts under the [tool.ruff]
+    # auto-discovered from pyproject.toml (line-length 120, the ruled select
+    # set, py311). THE CI THE SYMMETRIC SURFACE: the Makefile's local lint
+    # target stays the wrapper's invocation contract (uv run ruff check
+    # .opencode/scripts — the narrower argv, priced and standing per
+    # amendment #86's ruling); this job names the wider tree, never silently
+    # diverged.
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: "3.13"
+      - name: Install ruff
+        run: pip install ruff
+      - name: Lint the whole tree
+        run: ruff check .
+
+  typecheck:
+    # PYRIGHT AS-CONFIGURED — [tool.pyright] include = .opencode/scripts + src
+    # (pyproject.toml), strict, the 0/0/0 bar. THE TESTS/ OMISSION A NAMED
+    # OMISSION: the pyright-include question (amendment #86's rider) stands
+    # open — tests/ joins the include under a ruling or the omission stands
+    # priced (the wheel never ships tests), never a default; the ruling the
+    # collaborator's at the ci-gate.
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: "3.13"
+      - name: Install pyright
+        run: pip install pyright
+      - name: Typecheck as configured
+        run: pyright
+
+  no-extra:
+    # THE GUARD'S PROOF — amendment #86's rider: the bare wheel (no [mcp]) must
+    # REFUSE loud — kepric-calculate-mcp's doctrine guard (serve.py's import
+    # guard), the four-line REFUSED block + exit 2. THE LEG'S OWN LAW: the row
+    # cannot fire where ouncemcp is installed (every local seat carries it) —
+    # this job the only live proof of the no-extra refusal.
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: "3.13"
+      - name: Install uv
+        run: pip install uv
+      - name: Build the distributions
+        run: uv build
+      # THE EXACT FILENAME, NEVER A GLOB — the bare wheel, no [mcp] extra:
+      # the quoted exact path (the version riding pyproject.toml; a glob the
+      # shell's to eat).
+      - name: Install the bare wheel
+        run: pip install "dist/kepric_calculate-0.1.0-py3-none-any.whl"
+      # The guard fired: the four doctrine lines each asserted on the captured
+      # stderr, the exit code 2 — set +e so the refusing command's exit is
+      # captured; the final chain the step's verdict (any miss fails the step).
+      - name: Fire the guard — the four-line REFUSED block + exit 2
+        run: |
+          set +e
+          kepric-calculate-mcp 2>err.txt
+          code=$?
+          grep -q REFUSED err.txt && \
+          grep -q "Expected: the ouncemcp extra" err.txt && \
+          grep -q "Found: ouncemcp not installed" err.txt && \
+          grep -q "Next-action: pip install kepric-calculate\[mcp\]" err.txt && \
+          test "$code" -eq 2
+
+  mcp-check:
+    # THE CORPUS'S RIDER — the datum priced before the tag: ouncemcp check
+    # over serve.py (the token-budget lint + the discovery report — the
+    # corpus: "counts definition tokens as the host receives them; fails CI
+    # on over-budget or lint; reports the discovery mode and why").
+    # THE MODULE-FORM FIX (the collaborator's receipt): the file form
+    # (`ouncemcp check src/kepric_calculate/mcp/serve.py`) is dead on any
+    # runner — the check imports its target with no parent package, and
+    # serve.py:40's relative import (`from .catalog import`) breaks with
+    # ImportError. Ouncemcp's loader takes both forms (its both-forms
+    # docstring, loader.py:1; the module form dispatched to import_module,
+    # loader.py:27) — the module form the cure: `pip install -e ".[mcp]"`
+    # (the extra carries ouncemcp, pyproject:73) makes the package
+    # importable, the relative imports whole.
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: "3.13"
+      - name: Install the package — the mcp extra (ouncemcp rides it)
+        run: pip install -e ".[mcp]"
+      - name: The ouncemcp check — the module form
+        run: ouncemcp check kepric_calculate.mcp.serve

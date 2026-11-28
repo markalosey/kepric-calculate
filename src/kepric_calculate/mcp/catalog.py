@@ -2,13 +2,18 @@
 MCP catalog (Q-mcp-surface).
 
 Purpose: the catalog walk — the engine's subparser table rendered as the neutral 30-tool
-MCP catalog at import time.
+MCP catalog at import time, each record's description the engine's help joined with its
+usage-guidance clause (the side-table below — the ouncemcp check's teaching law held at
+composition).
 Refuses when: the census fails — the table drifted from the 30-op law — the refusal naming
-the divergence.
+the divergence; a walked op missing from the usage-guidance side-table refuses at the
+walk, the drift named.
 Re-run: import-time — the walk at every server start.
 Touches: the engine's parser table, read-only introspection (the argparse privates —
 stable in practice, scoped to the floor matrix {3.11-3.14}, the census the drift guard).
-Provenance: the mcp stage's design — content in data, code renders.
+Provenance: the mcp stage's design — content in data, code renders; the usage-guidance
+side-table the ci stage's lint cure (packet ci/workflow, 2026-11-28 — the engine
+untouched, the guidance an MCP-layer concern).
 """
 
 from __future__ import annotations
@@ -70,6 +75,47 @@ _ENUMS: dict[str, _EnumConstraint] = {
     "binom-test": {"flag": "sided", "values": ["two", "one"]},
 }
 
+# The usage-guidance side-table — one clause per op, keyed by the bare engine name,
+# composed from each op's actual contract (the refusals' own vocabulary): when to reach
+# for the tool, what to use instead. The CI's ouncemcp check demands the guidance at
+# this layer — a description among siblings must carry a guidance token (the
+# missing-usage-guidance warning) and at least five whitespace words
+# (description-too-short) — and every clause unique keeps the audit's duplicated-text
+# rule quiet by construction. The engine untouched (the port-parity law); the guidance
+# composes here (packet ci/workflow, 2026-11-28).
+_USAGE_GUIDANCE: dict[str, str] = {
+    "add": "Use kepric_sum instead when the values arrive as an array.",
+    "subtract": "The pairwise difference only — a minus b, never b minus a.",
+    "multiply": "Two factors; use kepric_power when one repeats as an exponent.",
+    "divide": "The divisor must be nonzero; use only with two numbers.",
+    "sum": "Totals only — use kepric_mean when the average is wanted.",
+    "count": "Counts elements only, never their values — use kepric_sum for the total.",
+    "sqrt": "A nonnegative radicand only — the negative domain refuses.",
+    "power": "When the base is e, use kepric_exp instead.",
+    "factorial": "Use kepric_log_factorial when n is huge (the emission cap).",
+    "combination": "Exact at k <= n; use kepric_log_combination for huge n.",
+    "proportion": "The whole must be nonzero; the part may exceed it only as a ratio.",
+    "mean": "Outliers skew it — use kepric_median instead.",
+    "variance": "Use form sample when the data is a sample; population otherwise.",
+    "stddev": "Choose form sample unless the whole population is given.",
+    "max": "The upper end; use kepric_min for the least element.",
+    "min": "The lower end; use kepric_max for the greatest element.",
+    "median": "Robust to outliers — use it instead of kepric_mean when they skew.",
+    "quantile": "Keep p in [0, 1] only — the median is the p 0.5 case.",
+    "wilson": "A proportion's confidence interval — use when k of n are successes.",
+    "binom-test": "Use sided two unless a one-sided hypothesis is tested.",
+    "normal-cdf": "The probability below x; use kepric_normal_ppf for the inverse.",
+    "normal-ppf": "The inverse of kepric_normal_cdf — use only with q strictly inside (0, 1).",
+    "log": "The log-space front door; use only on a positive a.",
+    "exp": "The log-space chains' return step; use kepric_power when the base is not e.",
+    "log-factorial": "The large-m route — use it instead of kepric_factorial when n is huge.",
+    "log-combination": "The far-ladder route — use it when the exact int overflows.",
+    "log-beta": "Positive shapes only — the Bayes-factor chain's core term.",
+    "chisquare": "Equal-length arrays; the p-value composes stepwise, not here.",
+    "shuffle": "The seed is required — use kepric_derive_seed first to derive one from any handle.",
+    "derive-seed": "A pure function of the text — use it first, then pass the seed to kepric_shuffle.",
+}
+
 
 def run_op(op: str, args: dict[str, str]) -> tuple[int, str, str]:
     """Run the op in-process through the engine's shipped parse path.
@@ -128,14 +174,17 @@ def _walk() -> list[ToolRecord]:
     required (bool), help (the description) — into the record: tool_name
     (kepric_<op>, hyphens normalized), op (the bare name), description (the table's
     own help text, read from the subparsers action's _choices_actions pseudo-helps),
+    joined with the op's usage-guidance clause — the side-table above, the ouncemcp
+    check's teaching law held at composition),
     inputSchema ({"type": "object", "properties": {flag: {"type": "string",
     "description": help, "enum": values where the side-table owns it}}, "required":
     [the required flags], "additionalProperties": False} — every flag typed string,
     the engine's parsing owning validation), handler (the thunk's closure over the
     in-process run).
     Refuses when: the seam drifted — the engine's builder or the subparsers action
-    missing on the built parser (doctrine-shaped, the drift named); the census
-    refuses on the walk's divergences.
+    missing on the built parser (doctrine-shaped, the drift named); a walked op
+    missing from the usage-guidance side-table (doctrine-shaped, the drift named);
+    the census refuses on the walk's divergences.
     Re-run: deterministic — the same table, the same records (import-time, every
     server start; no generator, no regen step, no checked-in artifact to go
     silently stale — content in data, code renders).
@@ -197,11 +246,27 @@ def _walk() -> list[ToolRecord]:
             properties[flag] = flag_schema
             if action.required:
                 required.append(flag)
+        # The description's composition — the engine's help joined with the op's
+        # usage-guidance clause (the ouncemcp check's CAP-5 lints cured at this layer:
+        # the guidance token present, the five-word floor cleared by construction;
+        # the engine untouched — the port-parity law, the guidance an MCP-layer
+        # concern).
+        guidance = _USAGE_GUIDANCE.get(op)
+        if guidance is None:
+            raise RuntimeError(
+                "REFUSED\n"
+                f"Expected: a usage-guidance clause for the walked op '{op}' (the "
+                "ouncemcp check's teaching law)\n"
+                f"Found: no '{op}' entry in the usage-guidance side-table — the table "
+                "drifted from the engine's subparser table\n"
+                "Next-action: re-align the usage-guidance side-table with the engine's "
+                "subparser table (src/kepric_calculate/engine.py:1089-1216)"
+            )
         records.append(
             ToolRecord(
                 tool_name="kepric_" + op.replace("-", "_"),
                 op=op,
-                description=descriptions.get(op) or "",
+                description=f"{descriptions.get(op) or ''}. {guidance}",
                 inputSchema=_InputSchema(
                     type="object",
                     properties=properties,
