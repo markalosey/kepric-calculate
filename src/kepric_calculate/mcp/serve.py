@@ -13,8 +13,8 @@ int64 argument bound), caught at the handler's dispatch boundary and converted
 to the same doctrine-shaped InvalidInput — the MCP surface never leaking a
 traceback (the port-parity law: the engine untouched, the CLI surface's cure
 hikari's lane).
-Re-run: python -m kepric_calculate.mcp, or kepric-calculate-mcp once the packaging stage
-lands the script.
+Re-run: python -m kepric_calculate.mcp, or kepric-calculate-mcp (the script landed,
+pyproject:80); the no-extra guard's exit-2 refusal unchanged.
 Touches: the catalog's records + run_op, read-only; the ouncemcp framework (the extra,
 never the core's import graph).
 Provenance: the release effort's mcp stage — Q-mcp-surface's rulings, the fetched corpus

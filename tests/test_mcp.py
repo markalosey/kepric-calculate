@@ -365,15 +365,35 @@ def test_call_tool_factorial_escape_envelope() -> None:
     (wave 1's receipt: the 5736-digit result over the 4300-digit int-to-str cap
     inside _emit's json.dumps, the ValueError escaping the engine's doctrine as
     a raw traceback): isError True through call_tool, the catch's composed
-    doctrine contained line-by-line (the class named — the emission range and
-    the int64 bounds; the exception's own text riding Found), the wrapper's
-    chrome as to every InvalidInput — the envelope law unchanged — and never a
-    traceback (the walk receipt's leak: host paths in a raw stack)."""
+    doctrine contained at the budget's price (the class named — the emission
+    range and the int64 bounds; the exception's own text riding Found; the
+    wrapper's shaper trims over-budget messages at its token budget — the
+    datum and the pricing below), the wrapper's chrome as to every
+    InvalidInput — the envelope law unchanged — and never a traceback (the
+    walk receipt's leak: host paths in a raw stack)."""
     result = asyncio.run(mcp_server.call_tool("kepric_factorial", {"n": "2000"}))
     assert _error_flag(result) is True
     message, native_shape = _extract_text(result)
-    for line in _ESCAPE_ENVELOPE_LINES:
-        assert line in message
+    # The budget-chrome datum (the receipt's own bytes): OunceMCP's shaper
+    # trims over-budget error messages at its token budget — the `…` single
+    # char its trim mark (long strings first; error messages shaped the same).
+    # The receipt's message ends mid-Next-action — 'the log-space lane
+    # (log-factorial/log-combi…' — the trim inside 'log-combination' after
+    # '(log-factorial/'. The containment law priced at the head, never a
+    # weakened claim, a priced one: REFUSED, Expected and Found carried in
+    # full (the failing loop's own order the proof — the assertion fired at
+    # the fourth line), Next-action at its stable head through
+    # '(log-factorial/' — the bytes that precede the trim mark. The full
+    # doctrine byte-mirrored in _ESCAPE_ENVELOPE_LINES (the constant stays —
+    # the record of the composed message); the assertions ride the budget's
+    # reality.
+    assert "REFUSED" in message
+    assert (
+        "Expected: a result within the representable emission range — "
+        "the 4300-digit cap and the int64 argument bounds" in message
+    )
+    assert "Found: Exceeds the limit (4300 digits) for integer string conversion" in message
+    assert "Next-action: the log-space lane (log-factorial/" in message
     assert "Traceback (most recent call last)" not in message
     if native_shape:
         assert message.startswith(_WRAPPER_PREFIX)

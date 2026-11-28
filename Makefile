@@ -6,7 +6,8 @@
 # lint:       ruff over the tree's .py (the five derived engines at
 #             .opencode/scripts) — the zero-findings bar; the zero-ignore LAW
 #             stands (a lint ignore is a ruling, never a convenience): ruff runs
-#             at its defaults, no config.
+#             under the tree's [tool.ruff] (pyproject.toml — line-length 120,
+#             the ruled select set, py311), auto-discovered from the tree root.
 # typecheck:  pyright over the [tool.pyright] include set (the same five engines)
 #             — the 0/0/0 bar's config rides pyproject.toml, its strictness home.
 

@@ -4,6 +4,8 @@ To make every number carry its proof: zero-dependency arithmetic and statistics 
 
 Every op answers with the trace line — one JSON object on stdout carrying the op, the args, and the result together: the provenance inseparable from the number.
 
+One file here is written by a human: [HUMAN.md](HUMAN.md) — the collaborator's note, and the only human-written file in the repository. Everything else is machine-composed through the governed route: the seats' work, the records at `.plans/`, the engine — the verbatim port of hikari's canonical home.
+
 ## Quickstart
 
 ```console
@@ -32,6 +34,8 @@ Next-action: pass a nonzero b, or reformulate the derivation (the boundary is ar
 ```
 
 The refusals teach the route forward: every error names its fix, never a stack trace.
+
+A third envelope shape exists by design — exit 2, the argparse usage error: an unusable invocation (a dropped flag, an unknown op) prints argparse's two-line usage message on stderr, stdout stays empty, exit 2 — never a traceback, never the four-line block.
 
 ## The MCP surface
 
