@@ -51,8 +51,13 @@ jobs:
       - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
         with:
           python-version: ${{ matrix.python-version }}
+      # THE THIRD-RUN DATUM (the 3.12 leg): the KAT's floor test fires
+      # ruff + pyright as subprocesses from inside the battery
+      # (tests/test_kat.py:399) — the runner's bare python never carried
+      # them, the which-fallback path missed → FileNotFoundError; the
+      # floor's own tools ride the install.
       - name: Install the package with the mcp extra + pytest
-        run: pip install -e ".[mcp]" pytest
+        run: pip install -e ".[mcp]" pytest ruff pyright
       - name: Run the full suite
         run: python -m pytest tests -q
 
