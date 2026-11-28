@@ -90,6 +90,13 @@ jobs:
           python-version: "3.13"
       - name: Install pyright
         run: pip install pyright
+      # THE FIRST-RUN DATUM (ci/workflow's fix): the typecheck needs the
+      # package for the import resolution — pyright on a bare runner cannot
+      # resolve ouncemcp/pydantic/typing_extensions (reportMissingImports
+      # under strict, the 1-second failure); the same install as the test
+      # job (:55), the dependencies resolve.
+      - name: Install the package with the mcp extra — the import resolution
+        run: pip install -e ".[mcp]"
       - name: Typecheck as configured
         run: pyright
 

@@ -35,8 +35,6 @@ block's byte-verbatim law priced at mcp/verify.
 import sys
 from typing import Any, Literal, cast
 
-from typing_extensions import TypeForm
-
 from .catalog import CATALOG, ToolRecord, run_op
 
 try:
@@ -48,6 +46,12 @@ try:
     # it from there under TYPE_CHECKING).
     from pydantic import BaseModel, Field, create_model
     from pydantic.fields import FieldInfo
+
+    # TypeForm rides the guard: typing_extensions travels pydantic's dependency
+    # tree (present whenever the extra is) — at module level the bare wheel's
+    # import died BEFORE the guard fired (ModuleNotFoundError, exit 1, the doctrine
+    # block never reached); inside, the no-extra path reaches REFUSED + exit 2.
+    from typing_extensions import TypeForm
 except ImportError:
     sys.stderr.write(
         "REFUSED\n"
