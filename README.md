@@ -1,4 +1,5 @@
 # kepric-calculate
+[![CI](https://github.com/markalosey/kepric-calculate/actions/workflows/ci.yml/badge.svg)](https://github.com/markalosey/kepric-calculate/actions/workflows/ci.yml)
 
 To make every number carry its proof: zero-dependency arithmetic and statistics where the trace line {"op","args","result"} returns the provenance with the number, the refusals teach the route forward, and the same inputs always yield the same bytes.
 
