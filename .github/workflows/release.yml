@@ -1,0 +1,90 @@
+# The release workflow — the publish leg (REL-4): the three-job canon per the
+# trusted-publishing corpus (.plans/ideation/2026-11-27-kepric-calculate-release/
+# .junro/evidence/Q-package-organization/trusted-publishing-corpus.md — the PyPA
+# guide + the pypa/gh-action-pypi-publish README, fetched 2026-11-28) and the
+# GitHub OIDC evaluation at the same home (github-oidc-evaluation.md — the shape
+# confirmed, the environment load-bearing at the token's sub claim).
+# Amendment #78 (THE PUBLISH LEG JOINS THE RELEASE): the trusted-publishing
+# integration, the zero-secret law — no API token in the tree, the workflow's
+# id-token the credential, PyPI verifying the repository/workflow/environment
+# triple (kepric-calculate / markalosey / kepric-calculate / release.yml / pypi).
+# Amendment #79 (THE RESEARCH CORRECTION): the single-job reading corrected to
+# the canon's hard shape — the build/publish separation (the publish job the
+# ONLY job with id-token: write) + the suite against the built wheel (the
+# artifact that ships is the artifact tested; the publish job needing BOTH
+# green).
+#
+# THE WALK-GATES-THE-TAG LAW: no tag precedes moho's walk at the released
+# surface; this workflow's trigger is the tag, the tag's authority the
+# walk-gate's green.
+
+# The trigger: push — tags are pushes (the guide's form); the tag filter lives
+# at the publish job.
+on: push
+
+jobs:
+  build:
+    # No permissions block — the restricted default; id-token: write lives
+    # ONLY on the publish job (the corpus's scoping law).
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.x"
+      - name: Install pypa/build
+        run: python3 -m pip install build --user
+      - name: Build the sdist and the wheel
+        run: python3 -m build
+      - uses: actions/upload-artifact@v5
+        with:
+          name: python-package-distributions
+          path: dist/
+
+  test-the-wheel:
+    # The artifact that ships is the artifact tested: the tests ride the repo
+    # (the sdist-only law — the wheel never carries them), the package under
+    # test the built wheel.
+    needs: build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
+        with:
+          # The pin: 3.13 — a settled stable within the ruled floor matrix
+          # {3.11-3.14}; the ci matrix covers the floor set, this job one version.
+          python-version: "3.13"
+      - uses: actions/download-artifact@v6
+        with:
+          name: python-package-distributions
+          path: dist/
+      # THE EXACT FILENAME, NEVER A GLOB: the [mcp] extra is pip's syntax — a
+      # shell glob would eat the brackets; the quoted exact path carries the
+      # extra to pip's parser.
+      - name: Install the built wheel with the mcp extra + pytest
+        run: python3 -m pip install "dist/kepric_calculate-0.1.0-py3-none-any.whl[mcp]" pytest
+      - name: Run the full suite against the installed wheel
+        run: python3 -m pytest tests -q
+
+  publish-to-pypi:
+    # The tag filter here, not at the trigger (tags are pushes); the tag's
+    # authority the walk-gate's green (THE WALK-GATES-THE-TAG LAW above).
+    needs: [build, test-the-wheel]
+    if: startsWith(github.ref, 'refs/tags/')
+    runs-on: ubuntu-latest
+    environment:
+      name: pypi
+      url: "https://pypi.org/p/kepric-calculate/"
+    # The ONLY job carrying id-token: write — the OIDC hand; the token's sub
+    # claim carries repo:markalosey/kepric-calculate:environment:pypi.
+    permissions:
+      id-token: write
+    steps:
+      - uses: actions/download-artifact@v6
+        with:
+          name: python-package-distributions
+          path: dist/
+      - name: Publish to PyPI
+        uses: pypa/gh-action-pypi-publish@release/v1
