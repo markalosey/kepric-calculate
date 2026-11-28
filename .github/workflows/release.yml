@@ -63,8 +63,16 @@ jobs:
       # THE EXACT FILENAME, NEVER A GLOB: the [mcp] extra is pip's syntax — a
       # shell glob would eat the brackets; the quoted exact path carries the
       # extra to pip's parser.
-      - name: Install the built wheel with the mcp extra + pytest
-        run: python3 -m pip install "dist/kepric_calculate-0.1.0-py3-none-any.whl[mcp]" pytest
+      # THE SUITE'S-TOOLS LAW (amendment #90), THE SECOND SURFACE: the suite
+      # rides this job too, and the KAT's floor test (tests/test_kat.py:399-431)
+      # fires ruff + pyright as subprocesses — the install set must carry the
+      # floor's tools wherever the suite runs. The earlier fix (ci.yml's test
+      # job, ci.yml:60) cured the first surface and missed this sibling — the
+      # collaborator's catch: "we are still not passing the release cause of
+      # the ruff thing". The cure here the same as ci.yml's: ruff and pyright
+      # join the install set.
+      - name: Install the built wheel with the mcp extra + pytest ruff pyright
+        run: python3 -m pip install "dist/kepric_calculate-0.1.0-py3-none-any.whl[mcp]" pytest ruff pyright
       - name: Run the full suite against the installed wheel
         run: python3 -m pytest tests -q
 
