@@ -1,21 +1,115 @@
-# kepric-calculate — the tools-only pyproject (the pre-commit hook's pyright leg and
-# the lint wrapper's typecheck home; NOT the packaging home — the release effort's
-# own store grows [project] with name/version/description/scripts; no packaging
-# fields live here).
+# kepric-calculate — the pyproject, composed: the birth's tools tables + the
+# packaging home grown per the ruling (the composition pulled forward by
+# amendment #72 — the MCP's distribution shape known, the whole [project]
+# composing now). The birth was the tools-only table — the pre-commit hook's
+# pyright leg and the lint wrapper's typecheck home; [project] with
+# name/version/description/scripts landed here (the release effort's own
+# store's ruled shape, Q-package-organization's ruling).
 
 # The floor-3.8 law (the founding directive: zero-dependency, pure stdlib, floor
 # 3.8): the interpreter floor, declared at this file's top level — the release
 # effort's [project] table absorbs it as real project metadata when it lands.
 requires-python = ">=3.8"
 
+[build-system]
+# Hatchling — the corpus §4's recommendation adopted: uv-native, light,
+# PEP 621-first, first-class src support.
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+# The dist name (PEP 503 — the import name kepric_calculate, the directory
+# src/kepric_calculate/); the ruled shape per Q-package-organization's ruling
+# and the conventions corpus (the effort's evidence home,
+# .junro/evidence/Q-package-organization/conventions-corpus.md).
+name = "kepric-calculate"
+version = "0.1.0"
+# The goal line's first clause (AGENTS.md, the cut at the first comma, per
+# REL-1) — the trace line's JSON braces carried verbatim in a TOML literal
+# string: the single quotes hold the inner double quotes unescaped, the
+# parse never breaking.
+description = 'To make every number carry its proof: zero-dependency arithmetic and statistics where the trace line {"op","args","result"} returns the provenance with the number'
+readme = "README.md"
+# The ruled package floor — the matrix {3.11-3.14}, the oldest still-supported
+# release (the corpus §7's recommendation adopted): the birth's floor-3.8 guard
+# absorbed and re-judged here ("the floor-3.8 guard absorbed for the package");
+# the top-level tools floor above stands as its marker, the history preserved.
+requires-python = ">=3.11"
+# The PEP 639 form (the corpus §3): the SPDX expression + the license file.
+license = "MIT"
+license-files = ["LICENSE"]
+# The LICENSE's copyright line ("Copyright (c) 2026 Mark A Losey").
+authors = [{ name = "Mark A Losey" }]
+# The ruled set: the floor matrix {3.11-3.14}, the license, the Typed marker
+# (PEP 561 — py.typed ships in the wheel), the base Python line, the topic.
+classifiers = [
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
+    "Topic :: Scientific/Engineering :: Mathematics",
+    "Typing :: Typed",
+]
+# The identity words (the judgment per the corpus's canon): the calculator,
+# the domains, the proof carried, the determinism.
+keywords = ["calculator", "arithmetic", "statistics", "provenance", "deterministic"]
+# ZERO runtime dependencies BY LAW — the empty list the identity carried
+# explicitly, never omitted: the package pure-stdlib by construction (the
+# mcp surface behind the extra; the core's import graph never touches it).
+dependencies = []
+
+[project.urls]
+# The repo's origin, found in .git/config (remote "origin":
+# git@github.com:markalosey/kepric-calculate.git — the SSH form) — the HTTPS
+# form composed.
+Homepage = "https://github.com/markalosey/kepric-calculate"
+
+[project.optional-dependencies]
+# The MCP surface's distribution (Q-mcp-surface's ruling): the ouncemcp
+# extra — the core zero-dep by construction; the hand-rolled fallback held,
+# the separate distribution priced out.
+mcp = ["ouncemcp"]
+
+[project.scripts]
+# The two console forms. kepric-calculate-mcp without the extra installed
+# REFUSES loud — mcp/serve.py's doctrine guard (exit 2, the install line
+# named) — the teaching refusal, never a traceback.
+kepric-calculate = "kepric_calculate.__main__:main"
+kepric-calculate-mcp = "kepric_calculate.mcp.serve:main"
+
 [dependency-groups]
 # Dev tooling ONLY: pyright (the hook's 0/0/0 leg) + ruff (the lint wrapper's check).
 # pytest NEVER — the test channel is unborn by ruling (the KAT port is the release
 # effort's act). ZERO runtime dependencies by law — the system is pure stdlib.
+# THE GROWTH (the packaging composition): pytest joins dev — the test channel
+# BORN (the port landed, the smoke at tests/ landed; the durable form of the
+# collaborator's pip install; the KAT copy the collaborator's hand) — the
+# "pytest NEVER" clause above superseded by the composition's ruling; the ZERO
+# runtime dependencies law unchanged (the [project] table above carries
+# dependencies = [], the identity explicit).
 dev = [
     "pyright",
     "ruff",
+    "pytest",
 ]
+
+[tool.hatch.build.targets.wheel]
+# The wheel: the package alone (the corpus §9) — kepric_calculate/ + py.typed
+# + the mcp subpackage (its guard the no-extra refusal); the tests never
+# ride the wheel.
+packages = ["src/kepric_calculate"]
+exclude = [".plans", ".opencode", ".github"]
+
+[tool.hatch.build.targets.sdist]
+# The sdist: the package + README + LICENSE + tests (the corpus §9's
+# downstream courtesy — the wheel never carries them); pyproject.toml
+# rides by hatchling's own law. EXCLUDED from both distributions (the
+# ruled three): .plans (the record home), .opencode (the harness),
+# .github (the CI) — never in the distributions.
+include = ["src", "tests", "README.md", "LICENSE"]
+exclude = [".plans", ".opencode", ".github"]
 
 [tool.pyright]
 # The strictness that holds the 0/0/0 bar — the pre-commit hook greps the literal
@@ -23,5 +117,22 @@ dev = [
 # waiting to happen; the tane precedent's shape). The include set = the five
 # derived engines at .opencode/scripts, the tree's only .py — they pass
 # UNMODIFIED or the finding is named, never edited.
+# THE GROWTH (the packaging composition, the ruling's rider): the born
+# package at src/ joins the include — the 0/0/0 bar over the package (the
+# port + the mcp surface); the derived engines' law above unchanged
+# (UNMODIFIED or named, never edited — the emission's own act).
 typeCheckingMode = "strict"
-include = [".opencode/scripts"]
+include = [".opencode/scripts", "src"]
+
+[tool.ruff]
+# The ruff adjudication's ruled bytes (the 12 config-delta findings
+# resolving by config; the zero-ignore law stands — an ignore is a
+# ruling, never a convenience).
+line-length = 120
+target-version = "py311"
+
+[tool.ruff.lint]
+# The ruled select set, moved to ruff 0.17's canonical home (the top-level
+# form deprecated — the rider's warning over this very file, fixed
+# same-turn; the set's bytes unchanged).
+select = ["E", "F", "I", "N", "UP", "B", "SIM", "RUF"]

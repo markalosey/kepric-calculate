@@ -1,0 +1,346 @@
+"""test_mcp.py — the MCP surface's smoke test: the registration, the census, the
+byte-identity across both layers, the refusal doctrine (mcp/smoke — durable
+evidence, the CI stage's future MCP leg).
+
+Purpose: the MCP surface's smoke test — the registration (the module-head import
+below: serve.py's import-time registration of the 30 catalog records under the
+Trace-return form — U1 answered: the str return refused at registration, TypeError
+at ouncemcp/core/server.py:1273; a registration refusal still errors the collection
+itself, the first and loudest signal), the census (list_tools' thirty definitions),
+the byte-identity across both layers (call_tool's extracted line — the Trace
+envelope's line member when the payload parses as the model's JSON, the raw text
+otherwise — vs run_op's stdout: the identity law held at the line level, the
+envelope named), the refusal doctrine (the four lines, engine.py:86-89's shape,
+byte-contained and — where the result's native shape allows — byte-equal to
+run_op's stderr).
+Refuses when: any assertion fails — the smoke's failure the honest datum (U1/U3
+surfacing; the unpinned shapes answering empirically at the run, never assumed here).
+Re-run: the test wrapper (pytest).
+Touches: nothing — read-only assertions over the born modules.
+Provenance: the mcp stage — the smoke packet (mcp/smoke), the pinned corpus at
+.plans/ideation/2026-11-27-kepric-calculate-release/.junro/evidence/Q-mcp-surface/
+ouncemcp-corpus.md, the build's reports; the U1 adaptation (mcp/build) — the Trace
+envelope priced, the extraction sharpened.
+"""
+
+from __future__ import annotations
+
+import asyncio
+import json
+from typing import cast
+
+# The registration fires HERE — serve.py's import-time registration of the 30 catalog
+# records under the Trace-return form (U1 answered: the str return refused at
+# registration, TypeError at ouncemcp/core/server.py:1273 — the (d)-fallback composed;
+# any future registration refusal still errors the collection itself — the smoke's
+# first and loudest signal).
+from kepric_calculate.mcp.catalog import run_op
+from kepric_calculate.mcp.serve import server as mcp_server
+
+# The known-correct trace line — hardcoded, never computed-with (the KAT's own
+# discipline): add a=2 b=3, the single emit form (engine.py:130's json.dumps at its
+# defaults), print's trailing newline riding run_op's captured stdout byte-verbatim.
+_ADD_TRACE_STDOUT = '{"op": "add", "args": {"a": "2", "b": "3"}, "result": 5}\n'
+
+# The known-correct refusal block — hardcoded from the born engine's own bytes
+# (engine.py:86-89's _refuse shape carrying :161-167's _refuse_operand text): add
+# a='abc' b='3', the doctrine's four lines, each newline-terminated.
+_REFUSAL_STDERR = (
+    "REFUSED\n"
+    "Expected: a as a number (as a string) — the type contract\n"
+    "Found: a='abc' — a non-numeric string (prose, not a number)\n"
+    "Next-action: pass a as a number — arithmetic and counting only, never prose\n"
+)
+
+
+def _extract_text(result: object) -> tuple[str, bool]:
+    """Extract the call_tool result's text payload — the shape unpinned, the paths
+    tried in the corpus's order.
+
+    Purpose: extract the text payload from a call_tool result generically — the
+    result's `text` attribute first, then `content[0].text`, then the str() fallback;
+    return (text, native) where native marks the two attribute paths (the fallback
+    the blind composition's last resort, never a byte-identity claim).
+    Refuses when: never — the fallback the shape's honest answer.
+    Re-run: deterministic — the same result object, the same pair.
+    Touches: the result object, read-only.
+    Provenance: the corpus's testing shapes — call_tool(name, arguments) pinned, the
+    attribute shape unpinned (U3's instrument rides the native paths).
+    """
+    text = getattr(result, "text", None)
+    if isinstance(text, str) and text != "":
+        return text, True
+    content = getattr(result, "content", None)
+    if isinstance(content, list) and content:
+        first = cast("object", content[0])
+        first_text = getattr(first, "text", None)
+        if isinstance(first_text, str) and first_text != "":
+            return first_text, True
+    return str(result), False
+
+
+def _error_flag(result: object) -> bool:
+    """Error-flag read — isError or is_error, the honest False on a miss.
+
+    Purpose: read the call_tool result's error flag generically — isError (the MCP
+    SDK's camelCase) first, is_error second, False when neither exists.
+    Refuses when: never — the False-on-miss the shape's honest answer.
+    Re-run: deterministic — the same result object, the same flag.
+    Touches: the result object, read-only.
+    Provenance: the corpus's testing shapes — the result envelope's attribute shape
+    unpinned (the isError assertion the refusal test's datum).
+    """
+    for name in ("isError", "is_error"):
+        flag = getattr(result, name, None)
+        if isinstance(flag, bool):
+            return flag
+    return False
+
+
+def _dict_member(container: object, key: str) -> object | None:
+    """Dict-member read — the container's key when a dict, None otherwise.
+
+    Purpose: read a dict member from an object generically — the isinstance narrow
+    contained inside this one function (the caller's variable never widens to a
+    partially-unknown union); None when the container is not a dict.
+    Refuses when: never — the None-on-miss the shape's honest answer.
+    Re-run: deterministic — the same container, the same member.
+    Touches: the container, read-only.
+    Provenance: the corpus's testing shapes — the definitions' shape unpinned (the
+    blind reader's dict half).
+    """
+    if isinstance(container, dict):
+        return cast("dict[str, object]", container).get(key)
+    return None
+
+
+def _extract_trace_line(result: object) -> tuple[str, bool]:
+    """Extract the trace line from the call_tool result — the Trace envelope's
+    "line" member when the payload parses as the model's JSON, the raw text
+    otherwise.
+
+    Purpose: the identity law's subject at the seam — the call_tool layer now
+    serializes the handler's Trace model (U1's adaptation), so the wire's text
+    content carries the envelope: the model's JSON, the "line" member's value the
+    trace line itself; parse the payload, read the "line" member — that string
+    byte-equal to run_op's stdout. When the parse fails or the member is absent
+    (the shape a surprise — the next datum), the raw text the comparison's
+    subject, the returned flag False naming the raw path.
+    Refuses when: never — the fallback the shape's honest answer; both paths
+    return the byte-equality subject, never a skip.
+    Re-run: deterministic — the same result object, the same pair.
+    Touches: the result object, read-only.
+    Provenance: the U1 adaptation's dispatch (mcp/build) — SEAM 4's envelope
+    priced honestly; the identity law held at the line level, the envelope named.
+    """
+    payload, _ = _extract_text(result)
+    try:
+        envelope: object = json.loads(payload)
+    except json.JSONDecodeError:
+        return payload, False
+    line = _dict_member(envelope, "line")
+    if isinstance(line, str):
+        return line, True
+    return payload, False
+
+
+def _find_tool(tools: object, tool_name: str) -> object | None:
+    """Find-tool walk over list_tools' definitions — the one carrying the name.
+
+    Purpose: find the tool definition by name, generically — the definition's
+    `name` attribute first, the dict member second (the shape unpinned), None when
+    no definition carries the name.
+    Refuses when: never — the None-on-miss the honest divergence.
+    Re-run: deterministic — the same definitions, the same tool.
+    Touches: the definitions, read-only.
+    Provenance: the corpus's testing shapes — list_tools' return shape unpinned
+    (the spot-checks' blind reader).
+    """
+    for tool in cast("list[object]", tools):
+        name = getattr(tool, "name", None)
+        if name is None:
+            name = _dict_member(tool, "name")
+        if isinstance(name, str) and name == tool_name:
+            return tool
+    return None
+
+
+def _input_schema(tool: object) -> dict[str, object]:
+    """Input-schema read — inputSchema or input_schema, the empty dict on a miss.
+
+    Purpose: read the tool definition's input schema generically — the inputSchema
+    attribute first (the walked JSON-object form), input_schema second, the dict
+    members the third chance; the empty dict when none carries the schema.
+    Refuses when: never — the empty-dict-on-miss the honest divergence.
+    Re-run: deterministic — the same definition, the same schema.
+    Touches: the definition, read-only.
+    Provenance: the corpus's testing shapes — the definition's shape unpinned (the
+    enum spot-checks' blind reader).
+    """
+    candidates = (
+        getattr(tool, "inputSchema", None),
+        getattr(tool, "input_schema", None),
+    )
+    for candidate in candidates:
+        if isinstance(candidate, dict):
+            return cast("dict[str, object]", candidate)
+    for key in ("inputSchema", "input_schema"):
+        member = _dict_member(tool, key)
+        if isinstance(member, dict):
+            return cast("dict[str, object]", member)
+    return {}
+
+
+def _schema_enum(schema: dict[str, object], flag: str) -> list[str] | None:
+    """Schema-enum read — the flag's `enum` constraint, None on a miss.
+
+    Purpose: read the flag's enum constraint from the input schema's properties —
+    the census-checked value-sets the adapter renders into the framework's schema
+    natively (the Literal annotations); None when the flag or its enum is absent.
+    Refuses when: never — the None-on-miss the honest divergence.
+    Re-run: deterministic — the same schema, the same values.
+    Touches: the schema, read-only.
+    Provenance: the corpus's SEAM 1 — typed inputs, Field descriptions; the enum
+    side-table's values (catalog._ENUMS) the spot-check's expectation.
+    """
+    properties = schema.get("properties")
+    if not isinstance(properties, dict):
+        return None
+    flag_schema = cast("dict[str, object]", properties).get(flag)
+    if not isinstance(flag_schema, dict):
+        return None
+    enum_values = cast("dict[str, object]", flag_schema).get("enum")
+    if not isinstance(enum_values, list):
+        return None
+    return [str(value) for value in cast("list[object]", enum_values)]
+
+
+def test_add_single_form_trace_line() -> None:
+    """Test the single emit form at the engine layer — run_op's stdout byte-equal
+    to the hardcoded known-correct trace line, stderr byte-empty on success."""
+    exit_code, stdout_text, stderr_text = run_op("add", {"a": "2", "b": "3"})
+    assert exit_code == 0
+    assert stdout_text == _ADD_TRACE_STDOUT
+    assert stderr_text == ""
+
+
+def test_add_refusal_doctrine_bytes() -> None:
+    """Test the refusal's doctrine bytes at the engine layer — run_op's stderr
+    byte-equal to the hardcoded block (the four lines, engine.py:86-89's shape),
+    stdout byte-empty on the refusal path."""
+    exit_code, stdout_text, stderr_text = run_op("add", {"a": "abc", "b": "3"})
+    assert exit_code == 1
+    assert stdout_text == ""
+    assert stderr_text == _REFUSAL_STDERR
+
+
+def test_wilson_pair_form_determinism() -> None:
+    """Test the pair emit form at the engine layer — run_op twice byte-equal (the
+    determinism law), the trace's result a two-element list; no expected pair
+    invented here — the identity law below carries the byte check."""
+    args = {"k": "10", "n": "20", "z": "1.96"}
+    first = run_op("wilson", args)
+    second = run_op("wilson", args)
+    assert first[0] == 0
+    assert second[0] == 0
+    assert first[1] == second[1]
+    pair = cast("list[object]", json.loads(first[1])["result"])
+    assert isinstance(pair, list)
+    assert len(pair) == 2
+
+
+def test_shuffle_list_form_determinism() -> None:
+    """Test the list emit form at the engine layer — run_op twice byte-equal under
+    the fixed seed (the determinism law), the trace's result the five-element
+    permutation; no expected order invented here."""
+    args = {"values": "[1,2,3,4,5]", "seed": "42"}
+    first = run_op("shuffle", args)
+    second = run_op("shuffle", args)
+    assert first[0] == 0
+    assert second[0] == 0
+    assert first[1] == second[1]
+    permutation = cast("list[object]", json.loads(first[1])["result"])
+    assert isinstance(permutation, list)
+    assert len(permutation) == 5
+
+
+def test_call_tool_add_identity() -> None:
+    """Test the identity law across both layers, the single form — kepric_add's
+    extracted line byte-equal to run_op's stdout (the trace line rides the seam
+    verbatim: the Trace envelope's line member when the payload parses, the raw
+    text otherwise — the envelope named in the assertion's failure message)."""
+    args = {"a": "2", "b": "3"}
+    _, stdout_text, _ = run_op("add", args)
+    result = asyncio.run(mcp_server.call_tool("kepric_add", args))
+    line, envelope_parsed = _extract_trace_line(result)
+    assert line == stdout_text, f"identity broken at the line level (envelope parsed: {envelope_parsed})"
+
+
+def test_call_tool_wilson_identity() -> None:
+    """Test the identity law across both layers, the pair form — kepric_wilson's
+    extracted line byte-equal to run_op's stdout (the trace line rides the seam
+    verbatim: the Trace envelope's line member when the payload parses, the raw
+    text otherwise — the envelope named in the assertion's failure message)."""
+    args = {"k": "10", "n": "20", "z": "1.96"}
+    _, stdout_text, _ = run_op("wilson", args)
+    result = asyncio.run(mcp_server.call_tool("kepric_wilson", args))
+    line, envelope_parsed = _extract_trace_line(result)
+    assert line == stdout_text, f"identity broken at the line level (envelope parsed: {envelope_parsed})"
+
+
+def test_call_tool_shuffle_identity() -> None:
+    """Test the identity law across both layers, the list form — kepric_shuffle's
+    extracted line byte-equal to run_op's stdout (the trace line rides the seam
+    verbatim: the Trace envelope's line member when the payload parses, the raw
+    text otherwise — the envelope named in the assertion's failure message)."""
+    args = {"values": "[1,2,3,4,5]", "seed": "42"}
+    _, stdout_text, _ = run_op("shuffle", args)
+    result = asyncio.run(mcp_server.call_tool("kepric_shuffle", args))
+    line, envelope_parsed = _extract_trace_line(result)
+    assert line == stdout_text, f"identity broken at the line level (envelope parsed: {envelope_parsed})"
+
+
+def test_call_tool_refusal_doctrine() -> None:
+    """Test the refusal at the seam — kepric_add with a='abc': isError True, the
+    extracted message byte-containing the engine's four doctrine lines, and —
+    where the result's native shape allows — byte-equal to run_op's stderr (U3:
+    the redaction mangling fails here, never silently)."""
+    exit_code, _, stderr_text = run_op("add", {"a": "abc", "b": "3"})
+    assert exit_code == 1
+    result = asyncio.run(mcp_server.call_tool("kepric_add", {"a": "abc", "b": "3"}))
+    assert _error_flag(result) is True
+    message, native_shape = _extract_text(result)
+    for line in _REFUSAL_STDERR.splitlines():
+        assert line in message
+    if native_shape:
+        # The native attribute paths carry the payload unmangled — byte-identity
+        # the law here; the str() fallback cannot claim it (the shape named at
+        # the run, the containment above the unconditional probe).
+        assert message == stderr_text
+
+
+def test_list_tools_census() -> None:
+    """Test the registration's census — list_tools' thirty definitions (the 30-op
+    law; discovery='direct' the ruled client-visible shape)."""
+    tools = asyncio.run(mcp_server.list_tools())
+    assert len(tools) == 30
+
+
+def test_binom_test_sided_enum() -> None:
+    """Test kepric_binom_test's input schema — the sided flag's enum
+    ["two", "one"] (the doctrine's alternatives riding the framework's schema
+    natively, the census-checked side-table's order)."""
+    tools = asyncio.run(mcp_server.list_tools())
+    tool = _find_tool(tools, "kepric_binom_test")
+    assert tool is not None, "kepric_binom_test not among list_tools' definitions"
+    assert _schema_enum(_input_schema(tool), "sided") == ["two", "one"]
+
+
+def test_variance_form_enum() -> None:
+    """Test kepric_variance's input schema — the form flag's enum
+    ["population", "sample"] (the doctrine's alternatives riding the framework's
+    schema natively, the census-checked side-table's order)."""
+    tools = asyncio.run(mcp_server.list_tools())
+    tool = _find_tool(tools, "kepric_variance")
+    assert tool is not None, "kepric_variance not among list_tools' definitions"
+    assert _schema_enum(_input_schema(tool), "form") == ["population", "sample"]
