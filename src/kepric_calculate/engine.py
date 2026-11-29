@@ -111,6 +111,21 @@ def _refuse(expected: str, found: str, next_action: str) -> int:
     return 1
 
 
+def _error(exc: Exception) -> int:
+    """Error the unruled crash — print the doctrine-shaped ERROR envelope on stderr
+    (exit 3); stdout stays empty, the traceback never rides (host paths never
+    leak); the exception type + message verbatim the provenance."""
+    sys.stderr.write(
+        "ERROR\n"
+        "Expected: the engine's own contract to hold (never the caller's input's fault)\n"
+        f"Found: {type(exc).__name__}: {exc}\n"
+        "Next-action: report at the repo's issues "
+        "(https://github.com/markalosey/kepric-calculate/issues) with this block + the exact "
+        "inputs; do not retry (no input change fixes this)\n"
+    )
+    return 3
+
+
 class _RefusedError(Exception):
     """RefusedError — the already-printed refusal's unwind signal (the block printed
     at the raise site; main's catch exits 1 silent — one block per refusal)."""
@@ -1482,7 +1497,7 @@ def _build_parser() -> argparse.ArgumentParser:
 
 
 def main(argv: list[str] | None = None) -> int:
-    """The dispatch — the belt at the handler (the never-a-traceback backstop).
+    """The dispatch — the belt at the handler, the total guard under it (the closed exit set 0|1|2|3).
 
     Purpose: every op's handler under the belt — the float lane's range
     classes (ValueError/OverflowError -> the float64 range doctrine: the
@@ -1490,27 +1505,43 @@ def main(argv: list[str] | None = None) -> int:
     conversion subclass) and the deep-nesting class (RecursionError ->
     the nesting doctrine) refuse doctrine-shaped at every unruled site;
     the masking risk named — a handler bug can present as a refusal,
-    the KAT's rows the guard.
+    the KAT's rows the guard. THE GUARD: the belt precedes, the total
+    guard after — every other Exception (the try widened over parse_args:
+    argparse-internal crashes gain the envelope) renders the four-line
+    ERROR envelope (_error) and exits 3 — KeyboardInterrupt passes,
+    SystemExit passes by construction (argparse's exit-2 and --version's
+    exit-0 — BaseException, never Exception's child).
     Refuses when: the handler raises the two classes (the float lane's
     belt — the int lane's 4300-digit cap pre-gated at the doors, the
     emit-side json ValueErrors caught inside the emit helpers, the
     parse ValueErrors already refused via _RefusedError); the parse
     layer raises _RefusedError (the block ALREADY printed at the raise
     site — the catch exits 1 silent, the double-refusal class dead);
-    the site arms' bytes byte-identical, the doctrine the same.
+    the site arms' bytes byte-identical, the doctrine the same. The ERROR
+    lane (exit 3): the unruled Exception classes — the engine's own
+    contract broken, never the caller's input's fault (no traceback
+    rides; the exception type + message verbatim the provenance). The
+    belt's residue stands — a handler bug (or, the try widened, an
+    argparse-internal crash) raising ValueError/OverflowError/
+    RecursionError still masquerades as a refusal (exit 1, the guard
+    blind to the belt's classes — the residue priced and named in the
+    README act).
     Re-run: deterministic — same argv, same bytes.
-    Touches: stdout/stderr via the handlers.
+    Touches: stdout/stderr via the handlers; stderr via _error on the crash lane.
     Provenance: kepric-calculate's security stage (their amendment
     #84, the standing ask; the catches at the canonical home — the
     :244 precedent's chain); engine-patch/mis-hint (2026-11-29): the
     float lane's doctrine truthed — the power operand's Next-action
     taught (the log+exp chain at positive bases, the smaller operand
-    at negative ones), the int-cap clause retired from this belt.
+    at negative ones), the int-cap clause retired from this belt;
+    Q-refusal-error-split (ruled C, 2026-11-29): the guard act — the
+    ERROR envelope emitter _error, the try widened over parse_args,
+    exit 3 the guard's return (the closed set 0|1|2|3).
     """
     parser = _build_parser()
-    args = parser.parse_args(argv)
-    handler: Callable[[argparse.Namespace], int] = args.handler
     try:
+        args = parser.parse_args(argv)
+        handler: Callable[[argparse.Namespace], int] = args.handler
         return handler(args)
     except _RefusedError:  # the already-printed refusal — exit silent, one block per refusal
         return 1
@@ -1531,6 +1562,8 @@ def main(argv: list[str] | None = None) -> int:
             found=str(exc),
             next_action="flatten the array or reduce the nesting",
         )
+    except Exception as exc:  # the total guard — the unruled crash lane: the ERROR envelope, exit 3
+        return _error(exc)
 
 
 if __name__ == "__main__":
