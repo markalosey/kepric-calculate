@@ -1,0 +1,14 @@
+<!-- regen: uv run python scripts/generation/kumi_views.py -->
+# Packet Report — error-split/kat-lanes
+
+**Route:** kepric-calculate-release (executing) | **Events:** 2 | **Reports:** 1
+
+## The packet's chain (ledger order)
+
+| # | Op | Actor | Timestamp |
+|---|---|---|---|
+| 1 | dispatch | shinko | 2026-11-29T20:18:36Z |
+| 2 | report | jikko | 2026-11-29T20:27:06Z |
+## Reported by jikko — 2026-11-29T20:27:06Z
+
+error-split/kat-lanes REPORT (jikko, 2026-11-29 — the KAT lanes act, complete): ONE FILE: tests/test_kat.py only. THE THREE ROWS (tests/test_kat.py:605-653): test_the_version_flag (:605) — _fire("--version"): exit 0; stdout byte-equal f"kepric-calculate {__version__}\n" reading the module's __version__ (from kepric_calculate import __version__ — the engine.py:102 source re-exported at __init__.py:13, NEVER the literal, the row VERSION-INDEPENDENT); stderr byte-empty. test_the_unknown_op_exit_2 (:617) — _fire("no-such-op"): exit 2; stdout byte-empty; stderr carries "usage:" + "invalid choice" (argparse's own block) and "REFUSED" asserted NOT present — never the four-line block. test_the_no_extra_guard (:634) — the tmp-dir stub: tmp_path/ouncemcp/__init__.py carrying raise ImportError('stub: no extra'), tmp_path prepended to a subprocess-local PYTHONPATH (any inherited PYTHONPATH preserved behind it), then [sys.executable, "-m", "kepric_calculate.mcp"]: exit 2; stdout byte-empty; stderr the four-line REFUSED block asserted by head (startswith("REFUSED\n")) + the full Expected / Found / Next-action lines (serve.py:65-70's install line named) + never a traceback; the stub shadows any installed ouncemcp via PYTHONPATH precedence — the row fires deterministically whether or not the extra is installed. CHOICES (conservative, reported): the module docstring truthed — "THE FORM" claimed "every row fires the engine", stale once the mcp seam row landed — gains THE ERROR-SPLIT LANES paragraph (:53-63) naming the three lanes, their exits, and the sibling-files boundary (the in-process pins -> test_error_lane.py; the wire -> test_mcp.py); the unknown-op row's REFUSED-absent assert rides the decoded text (the standing pattern — semantically identical to the bytes form); one patch-loop fix: UP012 (.encode("utf-8") on the f-string -> .encode(), byte-identical, applied after re-reading the landed region per the discipline). THE READ-BACK: tests/test_kat.py 110 passed (107 standing + the 3 new rows — includes the floor row, itself firing ruff + pyright over engine.py + test_kat.py with the filesAnalyzed guard: zero findings over my file); the whole battery 133 passed (110 + 4 error-lane + 19 mcp — nothing regressed); ruff all checks passed; pyright 0 errors, 0 warnings, 0 informations. NOT DONE: the README (the stage's LAST build act); the version bump (engine.py:102 still "0.2.0" — the records stage's act; the version row priced version-independent, closes green before it lands); no other files touched. GAPS FOUND: none.

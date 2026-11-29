@@ -49,6 +49,18 @@ copied whole over this battery — the 13 cure rows (the emission-cap class,
 the wall pair, the parse doors, the deep-nesting pair) riding verbatim; the
 same adaptation class applied again — the invocation adapted, the rows
 verbatim.
+
+THE ERROR-SPLIT LANES (Q-refusal-error-split, ruled C, point 6 — the error-split
+build stage's KAT rows, 2026-11-29): the three exit lanes the census named —
+--version (exit 0, the single source's "prog version" line on stdout, the
+module's __version__ read in-process, NEVER the literal — the row
+VERSION-INDEPENDENT, the bump the records stage's act), the unknown op
+(argparse's own exit 2: usage + "invalid choice" on stderr, stdout byte-empty,
+NEVER the four-line block), and the no-extra guard (the mcp seam's exit 2: a
+tmp-dir ouncemcp stub whose import raises ImportError, prepended to PYTHONPATH,
+the -m kepric_calculate.mcp subprocess → the four-line REFUSED block — the KAT
+stays black-box subprocess by law; the in-process pins ride test_error_lane.py,
+the wire's rows test_mcp.py).
 """
 
 from __future__ import annotations
@@ -66,6 +78,11 @@ from pathlib import Path
 from typing import Any
 
 import pytest
+
+# The version single source, read in-process (engine.py:102, re-exported at
+# __init__:13) — the --version row's expectation derives from the module, NEVER
+# the literal: the bump the records stage's act, the row VERSION-INDEPENDENT.
+from kepric_calculate import __version__
 
 ROOT = Path(__file__).resolve().parents[1]
 ENGINE = ROOT / "src" / "kepric_calculate" / "engine.py"
@@ -583,3 +600,55 @@ def test_the_deep_nest_catch() -> None:
     assert ("carries a non-number element" in text) or (
         "values parseable within the engine's nesting bound" in text
     ), text
+
+
+def test_the_version_flag() -> None:
+    """The version flag — the single source's print: exit 0, the "prog version"
+    line on stdout (the module's __version__ read in-process, NEVER the literal —
+    the row VERSION-INDEPENDENT, the bump the records stage's act), stderr
+    byte-empty (SystemExit(0) a BaseException, passing the widened try's
+    except Exception uncaught)."""
+    proc = _fire("--version")
+    assert proc.returncode == 0, (proc.stdout, proc.stderr)
+    assert proc.stdout == f"kepric-calculate {__version__}\n".encode(), proc.stdout
+    assert proc.stderr == b"", proc.stderr
+
+
+def test_the_unknown_op_exit_2() -> None:
+    """The unknown op — argparse's own exit 2: the usage + "invalid choice" block
+    on stderr, stdout byte-empty, NEVER the four-line REFUSED block (SystemExit(2)
+    a BaseException, passing the widened try's except Exception uncaught — the
+    four-line block reserved to the engine's own ThreePart refusals, never the
+    parser's change-your-call lane)."""
+    proc = _fire("no-such-op")
+    assert proc.returncode == 2, (proc.stdout, proc.stderr)
+    assert proc.stdout == b"", (proc.stdout, proc.stderr)
+    text = proc.stderr.decode("utf-8")
+    assert "usage:" in text, text
+    assert "invalid choice" in text, text
+    assert "REFUSED" not in text, text
+
+
+def test_the_no_extra_guard(tmp_path: Path) -> None:
+    """The no-extra guard — the mcp seam's exit-2 refusal: a tmp-dir ouncemcp stub
+    (its __init__ raising ImportError at import) prepended to PYTHONPATH — shading
+    any installed extra, the row deterministic in EITHER environment — the -m
+    kepric_calculate.mcp subprocess hitting serve.py's guard: exit 2, the four-line
+    REFUSED block on stderr (the REFUSED head + the Expected/Next-action shape,
+    the install line named), stdout byte-empty, never a traceback."""
+    stub = tmp_path / "ouncemcp"
+    stub.mkdir()
+    (stub / "__init__.py").write_text("raise ImportError('stub: no extra')\n", encoding="utf-8")
+    inherited = os.environ.get("PYTHONPATH", "")
+    env = {**os.environ, "PYTHONPATH": str(tmp_path) + (os.pathsep + inherited if inherited else "")}
+    proc = subprocess.run(
+        [sys.executable, "-m", "kepric_calculate.mcp"], capture_output=True, check=False, env=env
+    )
+    assert proc.returncode == 2, (proc.stdout, proc.stderr)
+    assert proc.stdout == b"", (proc.stdout, proc.stderr)
+    text = proc.stderr.decode("utf-8")
+    assert text.startswith("REFUSED\n"), text
+    assert "\nExpected: the ouncemcp extra (pip install kepric-calculate[mcp])" in text, text
+    assert "\nFound: ouncemcp not installed" in text, text
+    assert "\nNext-action: pip install kepric-calculate[mcp]" in text, text
+    assert "Traceback" not in text, text
