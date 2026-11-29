@@ -94,7 +94,15 @@ def _parse_number(raw: str) -> int | float | None:
     """Strict numeric parse — a number, or None (prose never passes)."""
     text = raw.strip()
     if _INT_RE.fullmatch(text):
-        return int(text)
+        try:
+            return int(text)
+        except ValueError as exc:
+            _refuse(
+                expected="a representable operand (within the 4300-digit integer-literal cap)",
+                found=str(exc),
+                next_action="pass a smaller operand, or route the chain through the log-space lane",
+            )
+            return None
     if _FLOAT_RE.fullmatch(text):
         value = float(text)
         if math.isinf(value):
@@ -128,7 +136,16 @@ def _emit(op: str, args: argparse.Namespace, result: int | float) -> int:
             next_action=("rescale the operands (smaller magnitudes), or reformulate the derivation"),
         )
     raw_args = {key: value for key, value in vars(args).items() if key not in ("handler", "subcommand")}
-    print(json.dumps({"op": op, "args": raw_args, "result": _coerce_result(result)}))
+    try:
+        print(json.dumps({"op": op, "args": raw_args, "result": _coerce_result(result)}))
+    except (ValueError, OverflowError) as exc:
+        return _refuse(
+            expected=(
+                "a result within the representable emission range (the 4300-digit cap and the int64 argument bounds)"
+            ),
+            found=str(exc),
+            next_action="the log-space lane (log-factorial/log-combination) or the smaller argument",
+        )
     return 0
 
 
@@ -155,7 +172,16 @@ def _emit_pair(op: str, args: argparse.Namespace, values: tuple[float, float]) -
                 next_action="rescale the operands (smaller magnitudes), or reformulate the derivation",
             )
     raw_args = {key: value for key, value in vars(args).items() if key not in ("handler", "subcommand")}
-    print(json.dumps({"op": op, "args": raw_args, "result": coerced}))
+    try:
+        print(json.dumps({"op": op, "args": raw_args, "result": coerced}))
+    except (ValueError, OverflowError) as exc:
+        return _refuse(
+            expected=(
+                "a result within the representable emission range (the 4300-digit cap and the int64 argument bounds)"
+            ),
+            found=str(exc),
+            next_action="the log-space lane (log-factorial/log-combination) or the smaller argument",
+        )
     return 0
 
 
@@ -235,6 +261,22 @@ def _require_array(raw: str) -> list[object] | None:
             next_action=("pass a JSON array — bracket it and quote its strings"),
         )
         return None
+    except ValueError as exc:
+        _refuse(
+            expected=(
+                "a result within the representable emission range (the 4300-digit cap and the int64 argument bounds)"
+            ),
+            found=str(exc),
+            next_action="the log-space lane (log-factorial/log-combination) or the smaller argument",
+        )
+        return None
+    except RecursionError as exc:
+        _refuse(
+            expected="values parseable within the engine's nesting bound",
+            found=str(exc),
+            next_action="flatten the array or reduce the nesting",
+        )
+        return None
     if not isinstance(parsed, list):
         _refuse(
             expected=expected,
@@ -281,12 +323,106 @@ def _require_int(name: str, raw: str) -> int | None:
     """Strict integer parse — an int, or None (never a fraction)."""
     text = raw.strip()
     if _INT_RE.fullmatch(text):
-        return int(text)
+        try:
+            return int(text)
+        except ValueError as exc:
+            _refuse(
+                expected="a representable integer (within the 4300-digit integer-literal cap)",
+                found=str(exc),
+                next_action="pass a smaller operand, or route the chain through the log-space lane",
+            )
+            return None
     _refuse(
         expected=f"{name} as an integer (as a string) — the int contract",
         found=(f"{name}='{raw}' — a non-integer string (whole counts only, never fractions)"),
         next_action=f"pass {name} as an integer — whole counts only",
     )
+    return None
+
+
+_EMISSION_CAP_DIGITS = 4300
+_GUARD_BAND = 1e-6
+
+
+def _refuse_doomed(op: str, echo: str, digits: str) -> int:
+    """The deterministic pre-gate's refusal — the doomed result named at the door.
+
+    Purpose: Q-COST-GUARD's ruled shape (2026-11-28) — the emission cap
+    enforced BEFORE the compute at the doomed-input sites; the estimate a
+    pure function of the args (the trace-line contract held; estimates
+    inside the boundary band route to the compute-then-catch lane).
+    """
+    return _refuse(
+        expected=(
+            "a result within the representable emission range (the 4300-digit cap and the int64 argument bounds)"
+        ),
+        found=(f"{echo} — the {op}'s result carries an estimated {digits} digits, past the 4300-digit emission cap"),
+        next_action="the log-space lane (log-factorial/log-combination) or the smaller argument",
+    )
+
+
+def _gate_factorial(args: argparse.Namespace, n: int) -> int | None:
+    """Refuse n! past the emission cap BEFORE the compute (the pre-gate).
+
+    Purpose: the digit estimate lgamma(n+1)/ln(10) — past the cap plus the
+    guard band refuses at the door; inside the band the compute proceeds
+    and the catch arbitrates (the band's compute-before-refuse window the
+    ruled acceptance, named here).
+    """
+    try:
+        estimate = math.lgamma(n + 1) / math.log(10)
+    except (OverflowError, ValueError):
+        return _refuse_doomed("factorial", f"n='{args.n}'", ">1e300")
+    if math.isinf(estimate):
+        return _refuse_doomed("factorial", f"n='{args.n}'", ">1e300")
+    if estimate >= _EMISSION_CAP_DIGITS + _GUARD_BAND:
+        return _refuse_doomed("factorial", f"n='{args.n}'", f"{math.floor(estimate) + 1:.2g}")
+    return None
+
+
+def _gate_combination(args: argparse.Namespace, n: int, k: int) -> int | None:
+    """Refuse C(n, k) past the emission cap BEFORE the compute (tiered).
+
+    Purpose: the edge selections skip (the result 1 or n — within the
+    parse cap by construction); the lgamma difference prices the interior;
+    the crude self-consistent bound prices what lgamma cannot; the band
+    rule as _gate_factorial's.
+    """
+    echo = f"n='{args.n}', k='{args.k}'"
+    if k in (0, 1, n - 1, n):
+        return None
+    try:
+        estimate = (math.lgamma(n + 1) - math.lgamma(k + 1) - math.lgamma(n - k + 1)) / math.log(10)
+    except (OverflowError, ValueError):
+        lo = min(k, n - k)
+        if lo * (len(str(n)) - len(str(lo))) >= _EMISSION_CAP_DIGITS + 1:
+            return _refuse_doomed("combination", echo, f">={_EMISSION_CAP_DIGITS + 1}")
+        return None
+    if math.isinf(estimate):
+        return _refuse_doomed("combination", echo, ">1e300")
+    if estimate >= _EMISSION_CAP_DIGITS + _GUARD_BAND:
+        return _refuse_doomed("combination", echo, f"{math.floor(estimate) + 1:.2g}")
+    return None
+
+
+def _gate_power(args: argparse.Namespace, a: int | float, b: int | float) -> int | None:
+    """Refuse a^b past the emission cap BEFORE the compute (the int lane only).
+
+    Purpose: the int lane only (an int base at a whole positive int
+    exponent); the float lane rides the belt (its OverflowError caught at
+    main); the estimate b * log10|a| under the band rule.
+    """
+    if not (isinstance(a, int) and isinstance(b, int) and b >= 1 and abs(a) >= 2):
+        return None
+    echo = f"a='{args.a}', b='{args.b}'"
+    try:
+        estimate = b * math.log10(abs(a))
+    except (OverflowError, ValueError):
+        return _refuse_doomed("power", echo, ">1e300")
+    if math.isinf(estimate):
+        return _refuse_doomed("power", echo, ">1e300")
+    if estimate >= _EMISSION_CAP_DIGITS + _GUARD_BAND:
+        return _refuse_doomed("power", echo, f"{math.floor(estimate) + 1:.2g}")
     return None
 
 
@@ -383,7 +519,10 @@ def _cmd_power(args: argparse.Namespace) -> int:
     Refuses when: an operand is non-numeric; a = 0 with b <= 0 (0^0
     indeterminate, 0^negative is 1/0); a < 0 with a non-integer b
     (no real value — Python's complex result is outside the type
-    contract); the result unrepresentable (the range guard at _emit).
+    contract); the result unrepresentable (the range guard at _emit);
+    the int-lane digit estimate past the 4300-digit emission cap
+    (the deterministic pre-gate — the compute-before-refuse window
+    closed at the door).
     Re-run: deterministic — same operands, same trace bytes.
     Touches: stdout only.
     Provenance: Q-CALC-EXPANSION Q4 + hyoka A6 (2026-11-25): the
@@ -410,6 +549,9 @@ def _cmd_power(args: argparse.Namespace) -> int:
             ),
             next_action="pass a >= 0, or a whole exponent b",
         )
+    doomed = _gate_power(args, a, b)
+    if doomed is not None:
+        return doomed
     return _emit("power", args, a**b)
 
 
@@ -420,7 +562,9 @@ def _cmd_factorial(args: argparse.Namespace) -> int:
     unbounded; the 171! float boundary rides any downstream float
     conversion, never this op).
     Refuses when: n is non-numeric or non-integer (the int contract
-    — '5.0' refuses), or n < 0.
+    — '5.0' refuses), or n < 0; the result's digit estimate past the
+    4300-digit emission cap (the deterministic pre-gate — the
+    compute-before-refuse window closed at the door).
     Re-run: deterministic — same n, same trace bytes.
     Touches: stdout only.
     Provenance: Q-CALC-EXPANSION Q4 (the collaborator's ruling,
@@ -435,6 +579,9 @@ def _cmd_factorial(args: argparse.Namespace) -> int:
             found=f"n='{args.n}' — the factorial of a negative count is undefined",
             next_action="pass n >= 0",
         )
+    doomed = _gate_factorial(args, n)
+    if doomed is not None:
+        return doomed
     return _emit("factorial", args, math.factorial(n))
 
 
@@ -445,7 +592,9 @@ def _cmd_combination(args: argparse.Namespace) -> int:
     Refuses when: n or k is non-numeric or non-integer; n < 0; k < 0;
     k > n (the selection is empty — the stdlib returns 0; the engine
     refuses instead: an impossible selection is a domain error,
-    never a silent zero).
+    never a silent zero); the result's digit estimate past the
+    4300-digit emission cap (the deterministic pre-gate — the
+    compute-before-refuse window closed at the door).
     Re-run: deterministic — same n, k — same trace bytes.
     Touches: stdout only.
     Provenance: Q-CALC-EXPANSION Q4 + keisan's pricing (2026-11-25):
@@ -472,6 +621,9 @@ def _cmd_combination(args: argparse.Namespace) -> int:
             ),
             next_action="pass k <= n (an impossible selection is a domain error, never a silent zero)",
         )
+    doomed = _gate_combination(args, n, k)
+    if doomed is not None:
+        return doomed
     return _emit("combination", args, math.comb(n, k))
 
 
@@ -792,7 +944,16 @@ def _emit_list(op: str, args: argparse.Namespace, values: list[object]) -> int:
     2026-11-25).
     """
     raw_args = {key: value for key, value in vars(args).items() if key not in ("handler", "subcommand")}
-    print(json.dumps({"op": op, "args": raw_args, "result": values}))
+    try:
+        print(json.dumps({"op": op, "args": raw_args, "result": values}))
+    except (ValueError, OverflowError) as exc:
+        return _refuse(
+            expected=(
+                "a result within the representable emission range (the 4300-digit cap and the int64 argument bounds)"
+            ),
+            found=str(exc),
+            next_action="the log-space lane (log-factorial/log-combination) or the smaller argument",
+        )
     return 0
 
 
@@ -1219,10 +1380,41 @@ def _build_parser() -> argparse.ArgumentParser:
 
 
 def main(argv: list[str] | None = None) -> int:
+    """The dispatch — the belt at the handler (the never-a-traceback backstop).
+
+    Purpose: every op's handler under the belt — the two big-integer
+    classes (ValueError/OverflowError -> the range doctrine) and the
+    deep-nesting class (RecursionError -> the nesting doctrine) refuse
+    doctrine-shaped at every unruled site (the float64-conversion
+    subclass included); the masking risk named — a handler bug can
+    present as a refusal, the KAT's rows the guard.
+    Refuses when: the handler raises the two classes; the site arms'
+    bytes byte-identical, the doctrine the same.
+    Re-run: deterministic — same argv, same bytes.
+    Touches: stdout/stderr via the handlers.
+    Provenance: kepric-calculate's security stage (their amendment
+    #84, the standing ask; the catches at the canonical home — the
+    :244 precedent's chain).
+    """
     parser = _build_parser()
     args = parser.parse_args(argv)
     handler: Callable[[argparse.Namespace], int] = args.handler
-    return handler(args)
+    try:
+        return handler(args)
+    except (ValueError, OverflowError) as exc:
+        return _refuse(
+            expected=(
+                "a result within the representable emission range (the 4300-digit cap and the int64 argument bounds)"
+            ),
+            found=str(exc),
+            next_action="the log-space lane (log-factorial/log-combination) or the smaller argument",
+        )
+    except RecursionError as exc:
+        return _refuse(
+            expected="values parseable within the engine's nesting bound",
+            found=str(exc),
+            next_action="flatten the array or reduce the nesting",
+        )
 
 
 if __name__ == "__main__":

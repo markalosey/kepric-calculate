@@ -80,20 +80,26 @@ _REFUSAL_STDERR = (
 # bytes, the wrapper adds its chrome).
 _WRAPPER_PREFIX = "[ouncemcp] Invalid input: "
 
-# The escape envelope's composed doctrine — pinned from the seam's catch
-# (serve.py's handler, security/hardening): wave 1's receipt bytes riding Found
-# (the ValueError's own text — the pin the stable prefix: the floor matrix's
-# version-tails differ, and the wrapper redacts URLs per U3); the Expected
-# line naming both bounds (the 4300-digit emission cap, the int64 argument
-# bounds); the log-space lane the same guidance the engine's shaped refusals
-# carry.
+# The escape envelope's door doctrine — byte-mirrored from the cured engine
+# (engine.py's _refuse_doomed, Q-COST-GUARD's pre-gate, 2026-11-28): the
+# doomed input refused BEFORE the compute, the parenthesized Expected form
+# naming both bounds (the 4300-digit emission cap, the int64 argument
+# bounds); Found riding the pre-gate's own estimate at the doomed input
+# (this row the emission-cap lane's — n='2000' at an estimated 5.7e+03
+# digits; the int64 lane's own row, n='99999999999999999999' at an estimated
+# 2e+21 digits, priced in that test); the log-space lane the engine's own
+# guidance. The seam's composed message (serve.py's catch) stays
+# byte-distinct — the defense-in-depth backstop behind the door, correct as
+# born; the wrapper's shaper may still trim over-budget messages, the
+# tests' assertions riding the untrimmed heads.
 _ESCAPE_ENVELOPE_LINES = (
     "REFUSED",
-    "Expected: a result within the representable emission range — the 4300-digit "
-    "cap and the int64 argument bounds",
-    "Found: Exceeds the limit (4300 digits) for integer string conversion",
-    "Next-action: the log-space lane (log-factorial/log-combination) or the smaller "
-    "argument — the same guidance the engine's refusals carry",
+    "Expected: a result within the representable emission range (the 4300-digit "
+    "cap and the int64 argument bounds)",
+    "Found: n='2000' — the factorial's result carries an estimated 5.7e+03 "
+    "digits, past the 4300-digit emission cap",
+    "Next-action: the log-space lane (log-factorial/log-combination) or the "
+    "smaller argument",
 )
 
 
@@ -376,37 +382,47 @@ def test_call_tool_refusal_doctrine() -> None:
 def test_call_tool_factorial_escape_envelope() -> None:
     """Test the escape envelope at the seam — kepric_factorial with n='2000'
     (wave 1's receipt: the 5736-digit result over the 4300-digit int-to-str cap
-    inside _emit's json.dumps, the ValueError escaping the engine's doctrine as
-    a raw traceback): isError True through call_tool, the catch's composed
-    doctrine contained at the budget's price (the class named — the emission
-    range and the int64 bounds; the exception's own text riding Found; the
-    wrapper's shaper trims over-budget messages at its token budget — the
-    datum and the pricing below), the wrapper's chrome as to every
-    InvalidInput — the envelope law unchanged — and never a traceback (the
-    walk receipt's leak: host paths in a raw stack)."""
+    once escaping the engine's doctrine as a raw ValueError at _emit's
+    json.dumps — the cured engine now refuses at the door, Q-COST-GUARD's
+    pre-gate pricing the result at an estimated 5.7e+03 digits BEFORE the
+    compute): the engine's own doctrine the front line, the seam's catch
+    (serve.py's (ValueError, OverflowError) clause) the defense-in-depth
+    backstop that never fires for this lane — the belt still correct as born,
+    this test proving the envelope's outer shape: isError True through
+    call_tool, the door's doctrine contained at the budget's price (the
+    parenthesized Expected form naming both bounds; the estimated-digits
+    Found; the log-space Next-action at its stable head — the wrapper's
+    shaper trims over-budget messages at its token budget, the datum and the
+    pricing below), the wrapper's chrome as to every InvalidInput — the
+    envelope law unchanged — and never a traceback (the walk receipt's leak:
+    host paths in a raw stack)."""
     result = asyncio.run(mcp_server.call_tool("kepric_factorial", {"n": "2000"}))
     assert _error_flag(result) is True
     message, native_shape = _extract_text(result)
-    # The budget-chrome datum (the receipt's own bytes): OunceMCP's shaper
-    # trims over-budget error messages at its token budget — the `…` single
-    # char its trim mark (long strings first; error messages shaped the same).
-    # The receipt's message ends mid-Next-action — 'the log-space lane
-    # (log-factorial/log-combi…' — the trim inside 'log-combination' after
-    # '(log-factorial/'. The containment law priced at the head, never a
-    # weakened claim, a priced one: REFUSED, Expected and Found carried in
-    # full (the failing loop's own order the proof — the assertion fired at
-    # the fourth line), Next-action at its stable head through
-    # '(log-factorial/' — the bytes that precede the trim mark. The full
-    # doctrine byte-mirrored in _ESCAPE_ENVELOPE_LINES (the constant stays —
-    # the record of the composed message); the assertions ride the budget's
-    # reality.
+    # The budget-chrome datum (this sitting's receipt bytes, priced
+    # first-hand): OunceMCP's shaper trims over-budget error messages at its
+    # token budget — the `…` single char its trim mark (long strings first;
+    # error messages shaped the same). This lane's message ends '...the
+    # log-space lane (log-factorial/log-combination) or the…' — the trim
+    # inside 'smaller argument', past the closed paren. The containment law
+    # priced at the head, never a weakened claim, a priced one: REFUSED, the
+    # parenthesized Expected and the estimated-digits Found carried in full
+    # (the trim the only cut, at the message's tail — far past their lines),
+    # Next-action at its stable head through the closed paren
+    # '(log-factorial/log-combination)' — the clean token boundary, the trim
+    # safely after it. The full doctrine byte-mirrored in
+    # _ESCAPE_ENVELOPE_LINES (the constant stays — the record of the door's
+    # refusal); the assertions ride the budget's reality.
     assert "REFUSED" in message
     assert (
-        "Expected: a result within the representable emission range — "
-        "the 4300-digit cap and the int64 argument bounds" in message
+        "Expected: a result within the representable emission range "
+        "(the 4300-digit cap and the int64 argument bounds)" in message
     )
-    assert "Found: Exceeds the limit (4300 digits) for integer string conversion" in message
-    assert "Next-action: the log-space lane (log-factorial/" in message
+    assert (
+        "Found: n='2000' — the factorial's result carries an estimated "
+        "5.7e+03 digits, past the 4300-digit emission cap" in message
+    )
+    assert "Next-action: the log-space lane (log-factorial/log-combination)" in message
     assert "Traceback (most recent call last)" not in message
     if native_shape:
         assert message.startswith(_WRAPPER_PREFIX)
@@ -415,24 +431,30 @@ def test_call_tool_factorial_escape_envelope() -> None:
 def test_call_tool_factorial_int64_escape_envelope() -> None:
     """Test the escape envelope's second lane at the seam — kepric_factorial with
     n='99999999999999999999' (the int64-bound class: math.factorial's huge-int guard
-    raises OverflowError at the CLI, the raw traceback the blind walk watched leak;
-    the seam's same catch converts it — serve.py's (ValueError, OverflowError)
-    clause, this lane's own row): isError True through call_tool, the composed
-    doctrine contained at the budget's price — the same head form as the
-    emission-cap lane (REFUSED; the full Expected line; Found carrying the guard's
-    own text, priced first-hand this sitting and by wave 1's walk receipt; and
-    Next-action at its stable head through '(log-factorial/', the bytes that
-    precede any trim mark), the wrapper's chrome as to every InvalidInput, and
-    never a traceback."""
+    — OverflowError past 9223372036854775807, the raw traceback the blind walk
+    watched leak — never raised anymore: the cured engine's pre-gate prices
+    this input at an estimated 2e+21 digits and refuses at the door BEFORE the
+    compute; the engine's own doctrine the front line, the seam's same catch
+    the defense-in-depth backstop, this lane's own row): isError True through
+    call_tool, the door's doctrine contained at the budget's price — the same
+    head form as the emission-cap lane (REFUSED; the full parenthesized
+    Expected line; the estimated-digits Found at this input, priced
+    first-hand this sitting; and Next-action at its stable head through
+    '(log-factorial/' — this lane's longer n echo moving the trim inside
+    'log-combination', the same cut as the budget-chrome datum), the
+    wrapper's chrome as to every InvalidInput, and never a traceback."""
     result = asyncio.run(mcp_server.call_tool("kepric_factorial", {"n": "99999999999999999999"}))
     assert _error_flag(result) is True
     message, native_shape = _extract_text(result)
     assert "REFUSED" in message
     assert (
-        "Expected: a result within the representable emission range — "
-        "the 4300-digit cap and the int64 argument bounds" in message
+        "Expected: a result within the representable emission range "
+        "(the 4300-digit cap and the int64 argument bounds)" in message
     )
-    assert "Found: factorial() argument should not exceed 9223372036854775807" in message
+    assert (
+        "Found: n='99999999999999999999' — the factorial's result carries "
+        "an estimated 2e+21 digits, past the 4300-digit emission cap" in message
+    )
     assert "Next-action: the log-space lane (log-factorial/" in message
     assert "Traceback (most recent call last)" not in message
     if native_shape:

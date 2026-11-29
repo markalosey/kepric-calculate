@@ -70,7 +70,9 @@ Homepage = "https://github.com/markalosey/kepric-calculate"
 # The MCP surface's distribution (Q-mcp-surface's ruling): the ouncemcp
 # extra — the core zero-dep by construction; the hand-rolled fallback held,
 # the separate distribution priced out.
-mcp = ["ouncemcp"]
+# The family pin-hygiene lane (Q-OUNCEMCP Q-4, ruled 2026-11-28): the exact pin / bounded range at the family's ouncemcp/fastmcp substrate; the lockfile hashes hold the reproducibility;
+# the external-security-review watch rides before any 1.0 bump; upgrades DELIBERATE (the three-way drift class measured live: fastmcp 3.4.4/4.2.4/4.2.6 under identical rc3 bytes)
+mcp = ["ouncemcp==1.0.0rc3"]
 
 [project.scripts]
 # The two console forms. kepric-calculate-mcp without the extra installed

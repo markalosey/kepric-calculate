@@ -736,7 +736,7 @@ dev = [
 ]
 
 [package.metadata]
-requires-dist = [{ name = "ouncemcp", marker = "extra == 'mcp'" }]
+requires-dist = [{ name = "ouncemcp", marker = "extra == 'mcp'", specifier = "==1.0.0rc3" }]
 provides-extras = ["mcp"]
 
 [package.metadata.requires-dev]
