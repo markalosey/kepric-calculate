@@ -119,7 +119,7 @@ The error content reflects the caller's own argument: the only caller-supplied b
 | `median` | the middle value of a JSON array of finite numbers |
 | `quantile` | the p-quantile by fixed (n-1)-based linear interpolation |
 | `wilson` | the Wilson score interval [lo, hi] of k in n at z |
-| `binom-test` | the exact binomial tail p of k in n at p (one or two sided) |
+| `binom-test` | the exact binomial tail p of k in n at p (one or two sided); two-sided = the likelihood method — the sum of P(X = j) over ALL j with P(X = j) <= P(X = k), capped at 1; the exact-int lane's n within the compute-cost ceiling (n <= 10000) |
 | `normal-cdf` | the standard normal CDF at x |
 | `normal-ppf` | the standard normal inverse CDF at q |
 | `log` | the natural logarithm of a |
