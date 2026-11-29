@@ -1460,21 +1460,28 @@ def _build_parser() -> argparse.ArgumentParser:
 def main(argv: list[str] | None = None) -> int:
     """The dispatch — the belt at the handler (the never-a-traceback backstop).
 
-    Purpose: every op's handler under the belt — the two big-integer
-    classes (ValueError/OverflowError -> the range doctrine) and the
-    deep-nesting class (RecursionError -> the nesting doctrine) refuse
-    doctrine-shaped at every unruled site (the float64-conversion
-    subclass included); the masking risk named — a handler bug can
-    present as a refusal, the KAT's rows the guard.
-    Refuses when: the handler raises the two classes; the parse layer
-    raises _RefusedError (the block ALREADY printed at the raise site — the
-    catch exits 1 silent, the double-refusal class dead); the site arms'
-    bytes byte-identical, the doctrine the same.
+    Purpose: every op's handler under the belt — the float lane's range
+    classes (ValueError/OverflowError -> the float64 range doctrine: the
+    float pow's errno-tuple OverflowError, the huge-int->float64
+    conversion subclass) and the deep-nesting class (RecursionError ->
+    the nesting doctrine) refuse doctrine-shaped at every unruled site;
+    the masking risk named — a handler bug can present as a refusal,
+    the KAT's rows the guard.
+    Refuses when: the handler raises the two classes (the float lane's
+    belt — the int lane's 4300-digit cap pre-gated at the doors, the
+    emit-side json ValueErrors caught inside the emit helpers, the
+    parse ValueErrors already refused via _RefusedError); the parse
+    layer raises _RefusedError (the block ALREADY printed at the raise
+    site — the catch exits 1 silent, the double-refusal class dead);
+    the site arms' bytes byte-identical, the doctrine the same.
     Re-run: deterministic — same argv, same bytes.
     Touches: stdout/stderr via the handlers.
     Provenance: kepric-calculate's security stage (their amendment
     #84, the standing ask; the catches at the canonical home — the
-    :244 precedent's chain).
+    :244 precedent's chain); engine-patch/mis-hint (2026-11-29): the
+    float lane's doctrine truthed — the power operand's Next-action
+    taught (the log+exp chain at positive bases, the smaller operand
+    at negative ones), the int-cap clause retired from this belt.
     """
     parser = _build_parser()
     args = parser.parse_args(argv)
@@ -1486,10 +1493,13 @@ def main(argv: list[str] | None = None) -> int:
     except (ValueError, OverflowError) as exc:
         return _refuse(
             expected=(
-                "a result within the representable emission range (the 4300-digit cap and the int64 argument bounds)"
+                "a result within the representable emission range (the float lane's float64 bound)"
             ),
             found=str(exc),
-            next_action="the log-space lane (log-factorial/log-combination) or the smaller argument",
+            next_action=(
+                "the smaller operand (the float lane's representable range), or the log+exp "
+                "chain exp(b*ln(a)) where the base is positive (a negative base has no ln)"
+            ),
         )
     except RecursionError as exc:
         return _refuse(
