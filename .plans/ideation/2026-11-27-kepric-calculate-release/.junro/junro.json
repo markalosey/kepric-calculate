@@ -5,7 +5,7 @@
   "type": "build_route",
   "methodology": "MPIR",
   "instance": 1,
-  "status": "executing",
+  "status": "done",
   "worktree": "kepric-calculate",
   "stages": [],
   "gates": {
@@ -1357,6 +1357,19 @@
       "actor": "keikaku",
       "timestamp": "2026-11-29T19:31:50Z",
       "op": "add-increment"
+    },
+    {
+      "what": "set-route-status {\"from\": \"executing\", \"status\": \"done\"}",
+      "ruled_at": "2026-11-29",
+      "why": "junro route-op provenance stamp (design-spec §6: every route op stamps actor, timestamp, and arguments into the route's amendments)",
+      "actor": "shinko",
+      "timestamp": "2026-11-29T21:29:40Z",
+      "op": "set-route-status"
+    },
+    {
+      "what": "the 0.3.0 publish recorded — the release-0.3.0-gate closed green at its receipts: the tag v0.3.0 at b9bab33 (the collaborator's hand, the rewalk-0.3.0-gate's green the authority — the walk-gates-the-tag law satisfied at 0.3.0); the release run #65 (head_branch v0.3.0) SUCCESS — the build, the wheel-tested suite, the publish, the pypi approval; 0.3.0 live at the index, fetched first-hand (the wheel 38,588 bytes sha256 25587fda..., the sdist 58,971 bytes sha256 8aea8d10..., uploaded 2026-11-29T21:27:24Z; three releases standing; the description the 0.3.0 README whole — the ERROR paragraph live at the public index); the route's status done. THE 0.3.0 ARC CLOSED — the REFUSAL/ERROR split shipped: the fourth outcome live, the closed exit set 0|1|2|3, the wire honest, every failure teaching its own route. The essay's evolution implemented at its home.",
+      "ruled_at": "2026-11-29",
+      "why": "the sitting's terminal event belongs to the route's memory — the amendment ledger carries what the spine narrates; the 0.3.0 publish is the REFUSAL/ERROR split sitting's close"
     }
   ],
   "structure": [
