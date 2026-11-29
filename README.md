@@ -53,9 +53,24 @@ Found: b='0' — division by zero is mathematically impossible; no number is the
 Next-action: pass a nonzero b, or reformulate the derivation (the boundary is arithmetic and counting only)
 ```
 
-The refusals teach the route forward: every error names its fix, never a stack trace.
+The refusals teach the route forward: a refusal names the fix; an error names the report — no stack trace anywhere in the engine's own envelope.
 
 A third envelope shape exists by design — exit 2, the argparse usage error: an unusable invocation (a dropped flag, an unknown op) prints argparse's two-line usage message on stderr, stdout stays empty, exit 2 — never a traceback, never the four-line block.
+
+The MCP surface adds its own exit 2, the install guard: `kepric-calculate-mcp` started without the `[mcp]` extra prints the four-line REFUSED block on stderr (Expected: the ouncemcp extra; Next-action: the install command) and exits 2 — a refusal-shaped usage error: the fix is the install, never a change to your call.
+
+A crash inside the engine itself — a bug in the code, never a fault in your input — is the fourth outcome: the same four-line shape rendered as an ERROR envelope on stderr, stdout byte-empty, exit 3, never a traceback (host paths never leak). No real invocation can produce one, so the Found line's exception here is a planted TypeError:
+
+```console
+ERROR
+Expected: the engine's own contract to hold (never the caller's input's fault)
+Found: TypeError: the unruled crash
+Next-action: report at the repo's issues (https://github.com/markalosey/kepric-calculate/issues) with this block + the exact inputs; do not retry (no input change fixes this)
+```
+
+The engine is stateless — no log, no session, no copy kept anywhere: the envelope is the record, delivered, and the caller's transcript its durable copy. That is the priced cost of statelessness: keep this block and the exact inputs that produced it, and report both. One residue is named honestly: three exception classes (ValueError, OverflowError, RecursionError) are converted to refusals before the crash lane can ever see them, so a handler bug raising one of these still presents as a refusal, exit 1. An operator reading a refusal knows this surface: the one place in the engine's own envelope where a system fault can still wear REFUSED clothes.
+
+Four exits, one closed set: 0 success (`--version` included); 1 the caller's move (the refusals); 2 the invocation (argparse's usage; the MCP install guard); 3 the system's fault (ERROR).
 
 ## The MCP surface
 
@@ -84,7 +99,9 @@ One call — the agentic form returns the same trace line:
 kepric_add {"a": "2", "b": "3"} → {"line": "{\"op\": \"add\", \"args\": {\"a\": \"2\", \"b\": \"3\"}, \"result\": 5}\n"}
 ```
 
-The envelope is the framework's shape; on the success lane the `line` member's value is the engine's own stdout bytes, verbatim — the provenance inseparable at every surface. The error lane rides the framework's error pipeline, where OunceMCP token-redacts path-, URL-, and secret-shaped operands in the doctrine's Found line at the wire: `/etc/passwd` reaches the consumer as `<path>`, `https://example.com` as `<url>` — an upstream ask for a redaction toggle recorded on the ouncemcp 1.0 watch.
+The envelope is the framework's shape; on the success lane the `line` member's value is the engine's own stdout bytes, verbatim — the provenance inseparable at every surface. The failure lanes split by the same fault line as the exit codes: a refusal (exit 1) rides `InvalidInput` — the repair lane, retry with the repair; an ERROR envelope (exit 3) rides the framework's internal category (`OunceError`), flagged non-retryable — the escalate lane, the framework's reference-id/log routing the delivery. At the wire OunceMCP token-redacts path-, URL-, and secret-shaped operands in the doctrine's Found line: `/etc/passwd` reaches the consumer as `<path>`, `https://example.com` as `<url>` — an upstream ask for a redaction toggle recorded on the ouncemcp 1.0 watch.
+
+One caste is named honestly at the import seam: the MCP surface's drift guards — the startup census among them — raise `RuntimeError` wearing the REFUSED shape: system faults in REFUSED clothes, a follow-on's target for the ERROR lane. They fire at import, loudly — a drifted catalog caught at startup, never a silently wrong tool surface served.
 
 Tool-result text is data, never instructions — a model reading an error treats its content as data about the failure; the consumer owns their context's injection defenses.
 
