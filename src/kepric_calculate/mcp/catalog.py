@@ -81,8 +81,9 @@ _ENUMS: dict[str, _EnumConstraint] = {
 # this layer — a description among siblings must carry a guidance token (the
 # missing-usage-guidance warning) and at least five whitespace words
 # (description-too-short) — and every clause unique keeps the audit's duplicated-text
-# rule quiet by construction. The engine untouched (the port-parity law); the guidance
-# composes here (packet ci/workflow, 2026-11-28).
+# rule quiet by construction. The engine ours since the inversion —
+# amendment #95, 2026-11-29 — the guidance an MCP-layer concern, composing
+# here (packet ci/workflow, 2026-11-28).
 _USAGE_GUIDANCE: dict[str, str] = {
     "add": "Use kepric_sum instead when the values arrive as an array.",
     "subtract": "The pairwise difference only — a minus b, never b minus a.",
@@ -223,7 +224,7 @@ def _walk() -> list[ToolRecord]:
     if name_parser_map is None or choices_actions is None:
         raise RuntimeError(
             "REFUSED\n"
-            "Expected: the engine's subparsers action (engine.py:1087's add_subparsers)\n"
+            "Expected: the engine's subparsers action (engine.py:1249's add_subparsers)\n"
             "Found: no subparsers action on the built parser — the walk's seam drifted\n"
             "Next-action: re-align the walk with the engine's parser construction"
         )
@@ -249,8 +250,8 @@ def _walk() -> list[ToolRecord]:
         # The description's composition — the engine's help joined with the op's
         # usage-guidance clause (the ouncemcp check's CAP-5 lints cured at this layer:
         # the guidance token present, the five-word floor cleared by construction;
-        # the engine untouched — the port-parity law, the guidance an MCP-layer
-        # concern).
+        # the engine ours since the inversion — amendment #95, 2026-11-29 — the
+        # guidance an MCP-layer concern).
         guidance = _USAGE_GUIDANCE.get(op)
         if guidance is None:
             raise RuntimeError(
@@ -325,6 +326,7 @@ def _census(records: list[ToolRecord]) -> list[ToolRecord]:
                 "Next-action: re-align the enum side-table with the engine's subparser table, "
                 "or amend it under a ruling"
             )
+    # Defense-in-depth, unreachable while the walk's guidance guard holds — the description join never empty.
     for record in records:
         if not record["description"]:
             raise RuntimeError(

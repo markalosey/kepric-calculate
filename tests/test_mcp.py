@@ -13,7 +13,9 @@ otherwise — vs run_op's stdout: the identity law held at the line level, the
 envelope named), the refusal doctrine (the four lines, engine.py:86-89's shape,
 byte-contained — and, where the result's native shape allows, the wrapper's
 chrome named: U3 answered (the port/kat receipt) — the "[ouncemcp] Invalid
-input: " prefix added, the newlines flattened, the content never redacted); the
+input: " prefix added, the newlines flattened, the content never redacted
+on this alphanumeric lane; the path lane's Found operand token-redacted at
+the wire, the regression lane the 0.2.0 backlog); the
 escape envelope (security/hardening): the engine's uncaught big-integer classes
 caught at the seam's dispatch boundary — kepric_factorial with n='2000' (wave
 1's receipt: the 5736-digit result over the 4300-digit int-to-str cap),
@@ -76,8 +78,10 @@ _REFUSAL_STDERR = (
 
 # The wrapper's chrome — U3's empirical answer (the port/kat receipt's run):
 # OunceMCP wraps the engine's refusal with this prefix, the doctrine's
-# newlines flattened; the content never redacted (the envelope carries the
-# bytes, the wrapper adds its chrome).
+# newlines flattened; the content never redacted on this alphanumeric lane
+# (the envelope carries the bytes, the wrapper adds its chrome); the path
+# lane's Found operand token-redacted at the wire, the regression lane the
+# 0.2.0 backlog.
 _WRAPPER_PREFIX = "[ouncemcp] Invalid input: "
 
 # The escape envelope's door doctrine — byte-mirrored from the cured engine
@@ -358,8 +362,10 @@ def test_call_tool_refusal_doctrine() -> None:
     extracted message byte-containing the engine's four doctrine lines, and —
     where the result's native shape allows — the wrapper's chrome named (U3
     answered, the port/kat receipt: the "[ouncemcp] Invalid input: " prefix
-    added, the newlines flattened, the content never redacted — the envelope
-    carries the bytes, the wrapper adds its chrome)."""
+    added, the newlines flattened, the content never redacted on this
+    alphanumeric lane — the envelope carries the bytes, the wrapper adds its
+    chrome; the path lane's Found operand token-redacted at the wire, the
+    regression lane the 0.2.0 backlog)."""
     exit_code, _, _ = run_op("add", {"a": "abc", "b": "3"})
     assert exit_code == 1
     result = asyncio.run(mcp_server.call_tool("kepric_add", {"a": "abc", "b": "3"}))
@@ -370,9 +376,13 @@ def test_call_tool_refusal_doctrine() -> None:
     if native_shape:
         # U3's empirical answer (the port/kat receipt's run): OunceMCP wraps
         # the refusal — the prefix added, the doctrine's newlines flattened;
-        # the content never redacted. The strict branch prices that reality:
-        # the containment loop above the unmangled carriage (each doctrine
-        # line's text — the newlines named as flattened, not the raw bytes),
+        # the content never redacted on this alphanumeric lane (a='abc' the
+        # scope this test pins). The path lane's redaction confirmed at the
+        # wire — the Found operand token-redacted (/etc/passwd → <path>) —
+        # the regression lane the 0.2.0 backlog. The strict branch prices
+        # that reality: the containment loop above the unmangled carriage
+        # (each doctrine line's text — the newlines named as flattened, not
+        # the raw bytes),
         # the wrapper's stable chrome asserted here; the raw byte-equality
         # the chrome breaks (run_op's stderr bytes pinned at
         # test_add_refusal_doctrine_bytes) — the carriage never weakened.

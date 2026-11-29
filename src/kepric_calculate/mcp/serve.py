@@ -11,8 +11,9 @@ big-integer classes wave 1's blind walk found (the ValueError at the 4300-digit
 emission cap inside _emit's json.dumps; the OverflowError at math.factorial's
 int64 argument bound), caught at the handler's dispatch boundary and converted
 to the same doctrine-shaped InvalidInput — the MCP surface never leaking a
-traceback (the port-parity law: the engine untouched, the CLI surface's cure
-hikari's lane).
+traceback (the engine ours since the inversion — amendment #95, 2026-11-29 —
+the CLI surface's cure the 0.2.0 backlog; the seam's catch the
+defense-in-depth backstop).
 Re-run: python -m kepric_calculate.mcp, or kepric-calculate-mcp (the script landed,
 pyproject:80); the no-extra guard's exit-2 refusal unchanged.
 Touches: the catalog's records + run_op, read-only; the ouncemcp framework (the extra,
@@ -188,7 +189,8 @@ def _register_tool(server: OunceServer, record: ToolRecord) -> None:
         ValueError at the 4300-digit emission cap, the OverflowError at the int64
         argument bound) caught at the dispatch boundary and converted
         doctrine-shaped — the traceback never leaking at the MCP surface (the
-        engine untouched, the port-parity law; U3's datum: OunceMCP redacts
+        engine ours since the inversion — amendment #95, 2026-11-29 — the
+        seam's catch the defense-in-depth backstop; U3's datum: OunceMCP redacts
         handler messages for URLs/paths/etc. — the block's byte-verbatim law
         priced at mcp/verify)."""
         arguments = args.model_dump()
@@ -200,8 +202,9 @@ def _register_tool(server: OunceServer, record: ToolRecord) -> None:
             # paths (the 4300-digit cap at _emit's json.dumps; math.factorial's
             # int64 ceiling). The seam converts: the exception's own text
             # riding Found, the chain severed (from None) — the traceback
-            # never reaching the surface (the engine untouched, the
-            # port-parity law; the CLI's cure hikari's lane).
+            # never reaching the surface (the engine ours since the inversion —
+            # amendment #95, 2026-11-29 — the CLI's cure the 0.2.0 backlog;
+            # the seam's catch the defense-in-depth backstop).
             raise InvalidInput(
                 "REFUSED\n"
                 "Expected: a result within the representable emission range — "

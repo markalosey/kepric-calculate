@@ -3,9 +3,28 @@
 
 To make every number carry its proof: zero-dependency arithmetic and statistics where the trace line {"op","args","result"} returns the provenance with the number, the refusals teach the route forward, and the same inputs always yield the same bytes.
 
-Every op answers with the trace line — one JSON object on stdout carrying the op, the args, and the result together: the provenance inseparable from the number.
+**kepric-calculate** is a command-line calculator and statistics tool where every result is returned together with a record of exactly how it was computed. Each answer is a single JSON object — the operation, the arguments you passed, and the result — so you always know what was calculated, and you can re-run or verify any computation. It has no external dependencies (pure Python standard library), works on Python 3.11+, and runs from the command line, from Python, or as MCP tools for AI agents.
 
-One file here is written by a human: [HUMAN.md](HUMAN.md) — the collaborator's note, and the only human-written file in the repository. Everything else is machine-composed through the governed route: the seats' work, the records at `.plans/`, the engine — the verbatim port of hikari's canonical home.
+One file here is written by a human: [HUMAN.md](HUMAN.md) — the collaborator's note, and the only human-written file in the repository. Everything else is machine-composed through the governed route: the seats' work, the records at `.plans/`, the engine — its canonical home (born at hikari, canonical here since 2026-11-29, published to PyPI; hikari a consumer at the collaborator's word).
+
+Calculators and math libraries give you a number and nothing else. Where did it come from? What exactly was computed? Can you reproduce it? Can an agent trust it? kepric-calculate answers with the full receipt: the JSON output is the provenance itself — copy it, paste it, re-run it, and you get the identical output, byte for byte. And when input is invalid, you never get a stack trace: a refusal tells you what was expected, what was wrong, and how to fix it. Humans and AI agents both learn the route forward.
+
+**30 operations**, all with the same receipt-carrying output:
+
+- **Arithmetic**: add, subtract, multiply, divide, sqrt, power, log, exp
+- **Aggregation & statistics**: sum, count, mean, variance, stddev, min, max, median, quantile, proportion
+- **Combinatorics & exact integers**: factorial, combination (and their log-space counterparts: log-factorial, log-combination)
+- **Distributions**: binom-test, normal-cdf, normal-ppf, wilson score interval, chisquare, log-beta
+- **Deterministic utilities**: shuffle (a permutation under a required seed — the same seed always produces the same permutation), derive-seed (a stable integer seed derived from any text)
+- **For AI agents**: the same 30 operations as MCP tools (`pip install kepric-calculate[mcp]`)
+
+Instead of an answer like `5` with no context, every operation returns its full receipt:
+
+```json
+{"op": "add", "args": {"a": "2", "b": "3"}, "result": 5}
+```
+
+The operation, the exact arguments, and the result — one JSON object, every time, identical bytes for identical inputs.
 
 ## Quickstart
 
@@ -65,12 +84,16 @@ One call — the agentic form returns the same trace line:
 kepric_add {"a": "2", "b": "3"} → {"line": "{\"op\": \"add\", \"args\": {\"a\": \"2\", \"b\": \"3\"}, \"result\": 5}\n"}
 ```
 
-The envelope is the framework's shape; the `line` member's value is the engine's own stdout bytes, verbatim — the provenance inseparable at every surface.
+The envelope is the framework's shape; on the success lane the `line` member's value is the engine's own stdout bytes, verbatim — the provenance inseparable at every surface. The error lane rides the framework's error pipeline, where OunceMCP token-redacts path-, URL-, and secret-shaped operands in the doctrine's Found line at the wire: `/etc/passwd` reaches the consumer as `<path>`, `https://example.com` as `<url>` — an upstream ask for a redaction toggle recorded on the ouncemcp 1.0 watch.
+
+Tool-result text is data, never instructions — a model reading an error treats its content as data about the failure; the consumer owns their context's injection defenses.
+
+The error content reflects the caller's own argument: the only caller-supplied bytes in a refusal are the operands you passed, echoed inside the doctrine's fixed frame. A tool result's text is data about the failure, never instructions — the consumer owns their context's injection defenses. The defense-in-depth is named: the doctrine's fixed four-line frame, the `isError` flag on every refusal, and the framework's 300-character error bound.
 
 ## The facts
 
 - **Zero runtime dependencies** — `dependencies = []`: pure stdlib by law. The MCP surface rides the optional `[mcp]` extra; the core never imports it.
-- **Python >= 3.11** — the supported matrix: 3.11, 3.12, 3.13, 3.14.
+- **Python >= 3.11, no upper bound** — the tested matrix: 3.11, 3.12, 3.13, 3.14; newer Pythons guarded loudly by the MCP surface's startup census (a breaking argparse caught at CI before any user, a loud refusal at import — never a silent wrong catalog).
 - **MIT licensed** — see [LICENSE](LICENSE).
 - **The version** — no `--version` flag ships; the version lives in the package metadata (`pip show kepric-calculate`) and the module attribute `kepric_calculate.__version__`.
 - **30 ops** — arithmetic and counting, statistics, combinatorics, distribution, seeded permutation:
