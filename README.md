@@ -47,6 +47,18 @@ $ kepric-calculate-mcp
 
 `kepric-calculate-mcp` serves the engine over stdio. All 30 ops ship as tools named `kepric_<op>` (hyphens normalized to underscores), generated at every server start from the engine's own subparser table and census-checked at 30: `kepric_add`, `kepric_subtract`, `kepric_multiply`, `kepric_divide`, `kepric_sum`, `kepric_count`, `kepric_sqrt`, `kepric_power`, `kepric_factorial`, `kepric_combination`, `kepric_proportion`, `kepric_mean`, `kepric_variance`, `kepric_stddev`, `kepric_max`, `kepric_min`, `kepric_median`, `kepric_quantile`, `kepric_wilson`, `kepric_binom_test`, `kepric_normal_cdf`, `kepric_normal_ppf`, `kepric_log`, `kepric_exp`, `kepric_log_factorial`, `kepric_log_combination`, `kepric_log_beta`, `kepric_chisquare`, `kepric_shuffle`, `kepric_derive_seed`.
 
+Client wiring — the conventional `mcpServers` block for a host's config (the bare `command` suffices: `pip install` puts the console script on `PATH`):
+
+```json
+{
+  "mcpServers": {
+    "kepric-calculate": {
+      "command": "kepric-calculate-mcp"
+    }
+  }
+}
+```
+
 One call — the agentic form returns the same trace line:
 
 ```text
@@ -60,6 +72,7 @@ The envelope is the framework's shape; the `line` member's value is the engine's
 - **Zero runtime dependencies** — `dependencies = []`: pure stdlib by law. The MCP surface rides the optional `[mcp]` extra; the core never imports it.
 - **Python >= 3.11** — the supported matrix: 3.11, 3.12, 3.13, 3.14.
 - **MIT licensed** — see [LICENSE](LICENSE).
+- **The version** — no `--version` flag ships; the version lives in the package metadata (`pip show kepric-calculate`) and the module attribute `kepric_calculate.__version__`.
 - **30 ops** — arithmetic and counting, statistics, combinatorics, distribution, seeded permutation:
 
 | op | the operation |
@@ -72,7 +85,7 @@ The envelope is the framework's shape; the `line` member's value is the engine's
 | `count` | the number of elements in a JSON array |
 | `sqrt` | the principal square root of a |
 | `power` | a raised to b (b real) |
-| `factorial` | n! in exact, arbitrary-precision int |
+| `factorial` | n! in exact int, within the 4300-digit emission cap (beyond: the log-space lane `log-factorial`) |
 | `combination` | C(n, k) in exact int |
 | `proportion` | the share part/whole |
 | `mean` | the arithmetic mean of a JSON array of finite numbers |

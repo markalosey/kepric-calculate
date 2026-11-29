@@ -1,0 +1,14 @@
+<!-- regen: uv run python scripts/generation/kumi_views.py -->
+# Packet Report — doc-sitting
+
+**Route:** kepric-calculate-release (done) | **Events:** 2 | **Reports:** 1
+
+## The packet's chain (ledger order)
+
+| # | Op | Actor | Timestamp |
+|---|---|---|---|
+| 1 | dispatch | shinko | 2026-11-29T01:46:59Z |
+| 2 | report | jikko | 2026-11-29T01:47:08Z |
+## Reported by jikko — 2026-11-29T01:47:08Z
+
+doc-sitting REPORT (jikko, 2026-11-29 — the post-release doc sitting; README.md alone, 99 → 112 lines, one patch, three hunks, no findings; the doc-truthing law's own sitting — the truthing riding the sitting that finds it): LANE 1 — THE MCP CLIENT-CONFIG SNIPPET (:50-60): the conventional mcpServers block placed ({"mcpServers": {"kepric-calculate": {"command": "kepric-calculate-mcp"}}}), between the stdio/tools paragraph and 'One call'; the shape provenance NAMED HONESTLY — composed from seat knowledge of the MCP client convention, no fetch possible from the seat (no fetch tool; the connected server carrying no OunceMCP host-wiring docs), the README claiming only 'the conventional mcpServers block' (the honest bound, never an OunceMCP shape-match); the claims priced (the bare command sufficing: pyproject:82's console script on PATH; the [mcp] extra at :75; the bare start already documented at README:46). LANE 2 — THE VERSION FACT (:75), the scope choice taken: the ZERO-CODE cure — 'The version — no --version flag ships; the version lives in the package metadata (pip show kepric-calculate) and the module attribute kepric_calculate.__version__'; the claims priced (the engine's argparse carrying op flags only — grep over add_argument: no version flag anywhere; the metadata at pyproject:26; the module attribute at __init__.py:13, exported in __all__); THE ENGINE LANE NAMED: a --version flag on the engine a code change to the ported file — HIKARI'S LANE under the port-parity law, NOT composed here, riding as a named rider on any future ask. LANE 3 — THE FACTORIAL ROW TRUTHED (:88, was :75): 'n! in exact int, within the 4300-digit emission cap (beyond: the log-space lane log-factorial)' — arbitrary-precision GONE, the row no longer overclaiming; the claims priced (the cap at engine.py:343, enforced pre-compute by _gate_factorial :364; the log-space lane the engine's own refusal next-action :360 and the table's own row). THE READ-BACKS: all three lanes verified on disk (the snippet :50-60, the version fact :75, the factorial row :88); the surrounding sections untouched. THE GAPS NAMED (out of the dispatched scope): combination and power also riding the 4300 cap (:383/:408) but their rows never overclaiming (left untouched); the OunceMCP docs fetch impossibility named (a fetch-lane rider for a future ask if a citable surface matters). NOT DONE: no engine change (the --version flag — hikari's lane); no store writes; no other files.
