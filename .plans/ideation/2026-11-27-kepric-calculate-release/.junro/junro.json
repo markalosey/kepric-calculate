@@ -5,7 +5,7 @@
   "type": "build_route",
   "methodology": "MPIR",
   "instance": 1,
-  "status": "executing",
+  "status": "done",
   "worktree": "kepric-calculate",
   "stages": [],
   "gates": {
@@ -797,6 +797,14 @@
       "what": "THE WALK-GATE CLOSED GREEN — THE EIGHTH AND FINAL GATE (shinko, 2026-11-29): moho's walk at the released, cured surface — THE VERDICT YES: the package usable from the README alone (the quickstart byte-matching; the security stage's HIGH input — factorial 2000 — firing the doctrine block, never a traceback, 'never a stack trace' TRUE at the live CLI; the taught lane followed and REALLY COMPUTING (log-factorial 2000 → 13206.524350513806, log-combination 1000000/500000 → 693140.0470130648); the replay byte-equal at the cured surface). THE STUMBLES PRICED (friction, never dead ends): the MCP client-config snippet still missing (the documentation stage's named gap, live at the released surface — the post-release doc sitting's lane); the version README-absent (the deliberate choice, a --version act the post-release sitting's candidate); the table's 'arbitrary-precision' overpromise against the now-enforced 4300-digit cap (one doc line's cure — the post-release sitting). THE ROUTE'S EIGHT GATES ALL GREEN: port → mcp → packaging → docs → security → documentation → ci → walk. THE TAG STANDS UNBLOCKED — the walk-gates-the-tag law satisfied: the walk at the cured surface green, no tag precedes it, the release stands ready. THE COLLABORATOR'S FINAL ACT: git tag v0.1.0 && git push origin v0.1.0 → the publish job → the pypi environment's manual approval → LIVE. THE RELEASE EFFORT'S CLOSE follows the tag: the store's status done, the final land of the records, the hansei retro (the post-release sitting).",
       "ruled_at": "2026-11-29",
       "why": "the final gate closed on the walk's YES — the cured surface proven cold, the promise true at the live CLI, the stumbles priced never padded; the tag unblocked by the route's own law; the collaborator's final act the only remaining hand"
+    },
+    {
+      "what": "set-route-status {\"from\": \"executing\", \"status\": \"done\"}",
+      "ruled_at": "2026-11-29",
+      "why": "junro route-op provenance stamp (design-spec §6: every route op stamps actor, timestamp, and arguments into the route's amendments)",
+      "actor": "shinko",
+      "timestamp": "2026-11-29T01:30:47Z",
+      "op": "set-route-status"
     }
   ],
   "structure": [
