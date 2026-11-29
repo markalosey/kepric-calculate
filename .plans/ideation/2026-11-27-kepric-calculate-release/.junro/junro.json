@@ -5,7 +5,7 @@
   "type": "build_route",
   "methodology": "MPIR",
   "instance": 1,
-  "status": "done",
+  "status": "executing",
   "worktree": "kepric-calculate",
   "stages": [],
   "gates": {
@@ -117,6 +117,43 @@
         "the tag v0.2.0 pushed by the collaborator's hand (the rewalk-gate's green the authority — one command) firing the standing release chain: the build → the wheel-tested suite → the publish — the release workflow's run green end-to-end (shinko verifies)",
         "the pypi environment's manual approval landed (the collaborator's hand — the last gate before PyPI, the zero-secret OIDC form standing) (shinko verifies)",
         "0.2.0 LIVE: the receipt priced first-hand (pypi.org/pypi/kepric-calculate/json carrying the 0.2.0 files + the metadata exactly as composed); the sitting's close lines appended, the route's status set done (shinko verifies)"
+      ]
+    },
+    "error-split-gate": {
+      "type": "deterministic-check",
+      "conditions": [
+        "the total guard + the ERROR envelope landed in engine.py's main(): the try widened to cover parse_args (argparse-internal crashes gain the envelope; argparse's exit-2 and --version's exit-0 keep their lanes); except Exception (NOT BaseException — KeyboardInterrupt and SystemExit pass by construction) placed after the three named catches; the envelope verbatim — ERROR / Expected: the engine's own contract to hold (never the caller's input's fault) / Found: the exception type + message verbatim (no traceback — host paths never leak) / Next-action: report at the repo's issues with this block + the exact inputs; do not retry — exit 3, the closed set 0|1|2|3 (kensho verifies)",
+        "the wire's honest mapping at the seam (serve.py + catalog.py's run_op, matched to the guard the same sitting): exit 1 → InvalidInput (the repair lane, unchanged); exit 3 → Internal (the framework's reference-id/log routing — the anti-thrash: refusals retry with the repair, errors escalate); the seam's catch widened to except Exception → Internal (kensho verifies)",
+        "the lanes pinned: tests/test_error_lane.py NEW (the in-process crash pin — a monkeypatched handler raising TypeError → the ERROR envelope + return 3; SystemExit/KeyboardInterrupt pass uncaught; the belt's precedence row — ValueError still exits 1); the seam rows in tests/test_mcp.py (exit 1 → InvalidInput; exit 3 → Internal; the widened catch); the KAT's unpinned-lane rows in tests/test_kat.py (--version → exit 0 + the stdout line + stderr empty; the unknown op → exit 2 + argparse's usage + stdout empty; the no-extra guard → exit 2 + the REFUSED block via the PYTHONPATH stub whose ouncemcp raises ImportError) — the suite green whole: uv run pytest tests -q (kensho verifies)",
+        "the standing bars: ruff zero findings, pyright 0 errors 0 warnings 0 informations, zero ignores (the zero-findings bar) (kensho verifies)",
+        "the README truthed: the ERROR paragraph as the fourth outcome (the belt's masquerade residue named — the three pre-converted classes stated); the exit-code set 0|1|2|3 stated; :56 re-scoped (refusals name the fix; errors name the report); the MCP section's wire story (InvalidInput vs Internal; the redaction datum inherited; the drift guards' caste named as a follow-on's target) (hyoka assesses)",
+        "the split's judgment true: the belt KEPT (its pre-converted classes stated, never hidden), the guard never masking a refusal lane (the precedence pinned — ValueError still exits 1), the envelope the engine's own contract never the caller's fault, no host path leaked (hyoka assesses)"
+      ]
+    },
+    "records-0.3.0-gate": {
+      "type": "deterministic-check",
+      "conditions": [
+        "the version bumped honestly: 0.2.0 → 0.3.0 at the single source engine.py:102 (the minor's reason: additive — the ERROR lane added, no lane removed or redefined), __init__'s re-export untouched, the literal ONCE in src (kensho verifies)",
+        "the riders fresh (the 0.2.0 precedent's own finding composed forward): pyproject :26 the dist-metadata literal; the wheel-filename pins at ci.yml + release.yml carrying 0.3.0 (the exact-filename-never-a-glob law; the stale-filename grep zero); the uv.lock re-resolution the collaborator's hand (the no-shell law — the lock never a wrapper target), its receipt priced at the verify (kensho verifies)",
+        "the suite green + the standing bars re-fired at the bumped tree: uv run pytest tests -q all green (no row pinning the version literal — the KAT's --version row reads the single source, version-independent), ruff zero findings, pyright 0/0/0 (kensho verifies)"
+      ]
+    },
+    "rewalk-0.3.0-gate": {
+      "type": "assessment",
+      "conditions": [
+        "the walk at the CANONICAL form (uv run python -m kepric_calculate — the walk rider standing, NEVER the wrapper): moho's walk exercising the evolved outcome set cold — --version → 'kepric-calculate 0.3.0' exit 0; a refusal lane → exit 1 (the doctrine block, the repair named); the unknown op → exit 2 (argparse's usage, stdout empty); the ERROR lane priced on-disk (the guard + the envelope + the crash pin — the class not stageable cold, the pin the proof, the 0.2.0 walk's F1 resolution the form); the seam's Internal mapping priced at the MCP rows — the walk log the evidence, the verdict named (moho walks)",
+        "the walk's traces byte-equal the canonical engine's outputs — the suite's rows corroborating (the KAT + the error lane + the seam rows the canonical engine's own proof), the walk log read back against them (kensho verifies)",
+        "the walk's friction surfaced honestly — any finding filed at the ledger, never silently absorbed (hyoka assesses)",
+        "no tag preceding the walk's close — the walk-gates-the-tag law held at 0.3.0 (hyoka assesses)"
+      ]
+    },
+    "release-0.3.0-gate": {
+      "type": "deterministic-check",
+      "conditions": [
+        "the CI-preflight fresh at the stage's front BEFORE any tag (#89): the bump + the pins re-verified at the tip — 0.3.0 at the single source, every rider carrying it, the tree anchored at main (shinko verifies)",
+        "the rewalk-0.3.0-gate's green fired the land (the discipline, amendment #73): the tag v0.3.0 pushed by the collaborator's hand (the walk's green the authority — one command) firing the standing release chain: the build → the wheel-tested suite → the publish — the release workflow's run green end-to-end (shinko verifies)",
+        "the pypi environment's manual approval landed (the collaborator's hand — the last gate before PyPI, the zero-secret OIDC form standing) (shinko verifies)",
+        "0.3.0 LIVE: the receipt priced first-hand (pypi.org/pypi/kepric-calculate/json carrying the 0.3.0 files + the metadata exactly as composed); the sitting's close lines appended, the route's status set done (shinko verifies)"
       ]
     }
   },
@@ -1120,6 +1157,206 @@
       "actor": "shinko",
       "timestamp": "2026-11-29T19:20:17Z",
       "op": "add-ruling"
+    },
+    {
+      "what": "set-route-status {\"from\": \"done\", \"status\": \"executing\"}",
+      "ruled_at": "2026-11-29",
+      "why": "junro route-op provenance stamp (design-spec §6: every route op stamps actor, timestamp, and arguments into the route's amendments)",
+      "actor": "keikaku",
+      "timestamp": "2026-11-29T19:26:27Z",
+      "op": "set-route-status"
+    },
+    {
+      "what": "add-gate {\"conditions\": \"[\\\"the total guard + the ERROR envelope landed in engine.py's main(): the try widened to cover parse_args (argparse-internal crashes gain the envelope; argparse's exit-2 and --version's exit-0 keep their lanes); except Exception (NOT BaseException — KeyboardInterrupt and SystemExit pass by construction) placed after the three named catches; the envelope verbatim — ERROR / Expected: the engine's own contract to hold (never the caller's input's fault) / Found: the exception type + message verbatim (no traceback — host paths never leak) / Next-action: report at the repo's issues with this block + the exact inputs; do not retry — exit 3, the closed set 0|1|2|3 (kensho verifies)\\\", \\\"the wire's honest mapping at the seam (serve.py + catalog.py's run_op, matched to the guard the same sitting): exit 1 → InvalidInput (the repair lane, unchanged); exit 3 → Internal (the framework's reference-id/log routing — the anti-thrash: refusals retry with the repair, errors escalate); the seam's catch widened to except Exception → Internal (kensho verifies)\\\", \\\"the lanes pinned: tests/test_error_lane.py NEW (the in-process crash pin — a monkeypatched handler raising TypeError → the ERROR envelope + return 3; SystemExit/KeyboardInterrupt pass uncaught; the belt's precedence row — ValueError still exits 1); the seam rows in tests/test_mcp.py (exit 1 → InvalidInput; exit 3 → Internal; the widened catch); the KAT's unpinned-lane rows in tests/test_kat.py (--version → exit 0 + the stdout line + stderr empty; the unknown op → exit 2 + argparse's usage + stdout empty; the no-extra guard → exit 2 + the REFUSED block via the PYTHONPATH stub whose ouncemcp raises ImportError) — the suite green whole: uv run pytest tests -q (kensho verifies)\\\", \\\"the standing bars: ruff zero findings, pyright 0 errors 0 warnings 0 informations, zero ignores (the zero-findings bar) (kensho verifies)\\\", \\\"the README truthed: the ERROR paragraph as the fourth outcome (the belt's masquerade residue named — the three pre-converted classes stated); the exit-code set 0|1|2|3 stated; :56 re-scoped (refusals name the fix; errors name the report); the MCP section's wire story (InvalidInput vs Internal; the redaction datum inherited; the drift guards' caste named as a follow-on's target) (hyoka assesses)\\\", \\\"the split's judgment true: the belt KEPT (its pre-converted classes stated, never hidden), the guard never masking a refusal lane (the precedence pinned — ValueError still exits 1), the envelope the engine's own contract never the caller's fault, no host path leaked (hyoka assesses)\\\"]\", \"gate\": \"error-split-gate\", \"type\": \"deterministic-check\"}",
+      "ruled_at": "2026-11-29",
+      "why": "junro route-op provenance stamp (design-spec §6: every route op stamps actor, timestamp, and arguments into the route's amendments)",
+      "actor": "keikaku",
+      "timestamp": "2026-11-29T19:29:29Z",
+      "op": "add-gate"
+    },
+    {
+      "what": "add-gate {\"conditions\": \"[\\\"the version bumped honestly: 0.2.0 → 0.3.0 at the single source engine.py:102 (the minor's reason: additive — the ERROR lane added, no lane removed or redefined), __init__'s re-export untouched, the literal ONCE in src (kensho verifies)\\\", \\\"the riders fresh (the 0.2.0 precedent's own finding composed forward): pyproject :26 the dist-metadata literal; the wheel-filename pins at ci.yml + release.yml carrying 0.3.0 (the exact-filename-never-a-glob law; the stale-filename grep zero); the uv.lock re-resolution the collaborator's hand (the no-shell law — the lock never a wrapper target), its receipt priced at the verify (kensho verifies)\\\", \\\"the suite green + the standing bars re-fired at the bumped tree: uv run pytest tests -q all green (no row pinning the version literal — the KAT's --version row reads the single source, version-independent), ruff zero findings, pyright 0/0/0 (kensho verifies)\\\"]\", \"gate\": \"records-0.3.0-gate\", \"type\": \"deterministic-check\"}",
+      "ruled_at": "2026-11-29",
+      "why": "junro route-op provenance stamp (design-spec §6: every route op stamps actor, timestamp, and arguments into the route's amendments)",
+      "actor": "keikaku",
+      "timestamp": "2026-11-29T19:29:34Z",
+      "op": "add-gate"
+    },
+    {
+      "what": "add-gate {\"conditions\": \"[\\\"the walk at the CANONICAL form (uv run python -m kepric_calculate — the walk rider standing, NEVER the wrapper): moho's walk exercising the evolved outcome set cold — --version → 'kepric-calculate 0.3.0' exit 0; a refusal lane → exit 1 (the doctrine block, the repair named); the unknown op → exit 2 (argparse's usage, stdout empty); the ERROR lane priced on-disk (the guard + the envelope + the crash pin — the class not stageable cold, the pin the proof, the 0.2.0 walk's F1 resolution the form); the seam's Internal mapping priced at the MCP rows — the walk log the evidence, the verdict named (moho walks)\\\", \\\"the walk's traces byte-equal the canonical engine's outputs — the suite's rows corroborating (the KAT + the error lane + the seam rows the canonical engine's own proof), the walk log read back against them (kensho verifies)\\\", \\\"the walk's friction surfaced honestly — any finding filed at the ledger, never silently absorbed (hyoka assesses)\\\", \\\"no tag preceding the walk's close — the walk-gates-the-tag law held at 0.3.0 (hyoka assesses)\\\"]\", \"gate\": \"rewalk-0.3.0-gate\", \"type\": \"assessment\"}",
+      "ruled_at": "2026-11-29",
+      "why": "junro route-op provenance stamp (design-spec §6: every route op stamps actor, timestamp, and arguments into the route's amendments)",
+      "actor": "keikaku",
+      "timestamp": "2026-11-29T19:29:39Z",
+      "op": "add-gate"
+    },
+    {
+      "what": "add-gate {\"conditions\": \"[\\\"the CI-preflight fresh at the stage's front BEFORE any tag (#89): the bump + the pins re-verified at the tip — 0.3.0 at the single source, every rider carrying it, the tree anchored at main (shinko verifies)\\\", \\\"the rewalk-0.3.0-gate's green fired the land (the discipline, amendment #73): the tag v0.3.0 pushed by the collaborator's hand (the walk's green the authority — one command) firing the standing release chain: the build → the wheel-tested suite → the publish — the release workflow's run green end-to-end (shinko verifies)\\\", \\\"the pypi environment's manual approval landed (the collaborator's hand — the last gate before PyPI, the zero-secret OIDC form standing) (shinko verifies)\\\", \\\"0.3.0 LIVE: the receipt priced first-hand (pypi.org/pypi/kepric-calculate/json carrying the 0.3.0 files + the metadata exactly as composed); the sitting's close lines appended, the route's status set done (shinko verifies)\\\"]\", \"gate\": \"release-0.3.0-gate\", \"type\": \"deterministic-check\"}",
+      "ruled_at": "2026-11-29",
+      "why": "junro route-op provenance stamp (design-spec §6: every route op stamps actor, timestamp, and arguments into the route's amendments)",
+      "actor": "keikaku",
+      "timestamp": "2026-11-29T19:29:43Z",
+      "op": "add-gate"
+    },
+    {
+      "what": "compose-stage {\"entry_condition\": \"the route executing (the 0.3.0 sitting re-opened the done route — the 0.2.0 arc's own precedent) + Q-refusal-error-split RULED (2026-11-29 — the collaborator's C: the minimal split + the wire's honest mapping, both surfaces one sitting) + the decomposition law standing (FR-MEM-0013: one act = one primary work product) + no collaborator hand blocking the build\", \"purpose\": \"the 0.3.0 REFUSAL/ERROR split built (Q-refusal-error-split, ruled 2026-11-29 — the collaborator's C): the total guard in main() + the ERROR envelope + exit 3 in engine.py, the seam's honest wire (serve.py + catalog.py's run_op matched to the guard the same sitting), the crash pin (tests/test_error_lane.py NEW) + the seam rows (tests/test_mcp.py) + the KAT's unpinned-lane rows (tests/test_kat.py), the README truthed — the belt KEPT with its masquerade residue named; class 7 deferred with cause, the six bare handlers out of scope, no record lane (the statelessness law governs)\", \"stage\": \"error-split\"}",
+      "ruled_at": "2026-11-29",
+      "why": "junro route-op provenance stamp (design-spec §6: every route op stamps actor, timestamp, and arguments into the route's amendments)",
+      "actor": "keikaku",
+      "timestamp": "2026-11-29T19:29:48Z",
+      "op": "compose-stage"
+    },
+    {
+      "what": "compose-stage {\"entry_condition\": \"error-split-gate green — the split built, the lanes pinned, the suite green at the evolved tree; the riders priced at the act (the pins' lines read fresh, never composed stale — the 0.2.0 finding); the uv.lock re-resolution the collaborator's hand\", \"purpose\": \"the 0.3.0 version record lands — the bump at the single source engine.py:102 (the honest minor: additive — the ERROR lane added, no lane removed or redefined) with the riders fresh (the 0.2.0 precedent's own finding): pyproject :26, the wheel-filename pins ci.yml + release.yml, the uv.lock re-resolution — one sitting, the record never half-landed\", \"stage\": \"records-0.3.0\"}",
+      "ruled_at": "2026-11-29",
+      "why": "junro route-op provenance stamp (design-spec §6: every route op stamps actor, timestamp, and arguments into the route's amendments)",
+      "actor": "keikaku",
+      "timestamp": "2026-11-29T19:29:53Z",
+      "op": "compose-stage"
+    },
+    {
+      "what": "compose-stage {\"entry_condition\": \"records-0.3.0-gate green — the version record landed whole (the bump + the riders, the lock receipt priced); the walk at the CANONICAL form (the walk rider standing); NO tag before the walk's green (the walk-gates-the-tag law)\", \"purpose\": \"moho's 0.3.0 rewalk at the canonical form (uv run python -m kepric_calculate, never the wrapper — the walk rider standing): the evolved outcome set verified cold (the four exits distinguished live — 0 at --version, 1 at a refusal, 2 at the unknown op; the ERROR lane read on-disk, the crash pin the proof), the walk log the evidence, the friction surfaced honestly, the tag's authority (the walk-gates-the-tag law held at 0.3.0)\", \"stage\": \"rewalk-0.3.0\"}",
+      "ruled_at": "2026-11-29",
+      "why": "junro route-op provenance stamp (design-spec §6: every route op stamps actor, timestamp, and arguments into the route's amendments)",
+      "actor": "keikaku",
+      "timestamp": "2026-11-29T19:29:57Z",
+      "op": "compose-stage"
+    },
+    {
+      "what": "compose-stage {\"entry_condition\": \"rewalk-0.3.0-gate green — the walk's close the tag's authority (the walk-gates-the-tag law: NO tag before the walk's green); the CI-preflight composed at the stage's front (#89); the tag + the pypi approval the collaborator's hands\", \"purpose\": \"the 0.3.0 publish — the standing chain fired: the CI-preflight at the front (#89 — the bump + the pins fresh before any tag) → the tag v0.3.0 (the collaborator's hand, the rewalk-0.3.0-gate's green the authority) → the build → the wheel-tested suite → the publish → the pypi approval (the collaborator's hand) → LIVE; the receipts priced first-hand, the sitting closed (the fold — the route's status set done)\", \"stage\": \"release-0.3.0\"}",
+      "ruled_at": "2026-11-29",
+      "why": "junro route-op provenance stamp (design-spec §6: every route op stamps actor, timestamp, and arguments into the route's amendments)",
+      "actor": "keikaku",
+      "timestamp": "2026-11-29T19:30:01Z",
+      "op": "compose-stage"
+    },
+    {
+      "what": "add-increment {\"gate\": \"error-split-gate\", \"increment\": \"error-split/guard\", \"owner\": \"jikko\", \"stage\": \"error-split\", \"steps\": \"[{\\\"id\\\": \\\"guard-patch\\\", \\\"executor\\\": \\\"deterministic\\\", \\\"verification\\\": \\\"gate\\\", \\\"member\\\": \\\"jikko\\\", \\\"tool\\\": \\\"patch\\\"}, {\\\"id\\\": \\\"guard-readback\\\", \\\"executor\\\": \\\"semantic\\\", \\\"verification\\\": \\\"assessment\\\", \\\"member\\\": \\\"jikko\\\"}]\"}",
+      "ruled_at": "2026-11-29",
+      "why": "junro route-op provenance stamp (design-spec §6: every route op stamps actor, timestamp, and arguments into the route's amendments)",
+      "actor": "keikaku",
+      "timestamp": "2026-11-29T19:30:12Z",
+      "op": "add-increment"
+    },
+    {
+      "what": "add-increment {\"gate\": \"error-split-gate\", \"increment\": \"error-split/wire\", \"owner\": \"jikko\", \"stage\": \"error-split\", \"steps\": \"[{\\\"id\\\": \\\"wire-patch\\\", \\\"executor\\\": \\\"deterministic\\\", \\\"verification\\\": \\\"gate\\\", \\\"member\\\": \\\"jikko\\\", \\\"tool\\\": \\\"patch\\\"}, {\\\"id\\\": \\\"wire-readback\\\", \\\"executor\\\": \\\"semantic\\\", \\\"verification\\\": \\\"assessment\\\", \\\"member\\\": \\\"jikko\\\"}]\"}",
+      "ruled_at": "2026-11-29",
+      "why": "junro route-op provenance stamp (design-spec §6: every route op stamps actor, timestamp, and arguments into the route's amendments)",
+      "actor": "keikaku",
+      "timestamp": "2026-11-29T19:30:17Z",
+      "op": "add-increment"
+    },
+    {
+      "what": "add-increment {\"gate\": \"error-split-gate\", \"increment\": \"error-split/crash-pin\", \"owner\": \"jikko\", \"stage\": \"error-split\", \"steps\": \"[{\\\"id\\\": \\\"crash-pin-patch\\\", \\\"executor\\\": \\\"deterministic\\\", \\\"verification\\\": \\\"gate\\\", \\\"member\\\": \\\"jikko\\\", \\\"tool\\\": \\\"patch\\\"}, {\\\"id\\\": \\\"crash-pin-readback\\\", \\\"executor\\\": \\\"semantic\\\", \\\"verification\\\": \\\"assessment\\\", \\\"member\\\": \\\"jikko\\\"}]\"}",
+      "ruled_at": "2026-11-29",
+      "why": "junro route-op provenance stamp (design-spec §6: every route op stamps actor, timestamp, and arguments into the route's amendments)",
+      "actor": "keikaku",
+      "timestamp": "2026-11-29T19:30:21Z",
+      "op": "add-increment"
+    },
+    {
+      "what": "add-increment {\"gate\": \"error-split-gate\", \"increment\": \"error-split/seam-rows\", \"owner\": \"jikko\", \"stage\": \"error-split\", \"steps\": \"[{\\\"id\\\": \\\"seam-rows-patch\\\", \\\"executor\\\": \\\"deterministic\\\", \\\"verification\\\": \\\"gate\\\", \\\"member\\\": \\\"jikko\\\", \\\"tool\\\": \\\"patch\\\"}, {\\\"id\\\": \\\"seam-rows-readback\\\", \\\"executor\\\": \\\"semantic\\\", \\\"verification\\\": \\\"assessment\\\", \\\"member\\\": \\\"jikko\\\"}]\"}",
+      "ruled_at": "2026-11-29",
+      "why": "junro route-op provenance stamp (design-spec §6: every route op stamps actor, timestamp, and arguments into the route's amendments)",
+      "actor": "keikaku",
+      "timestamp": "2026-11-29T19:30:25Z",
+      "op": "add-increment"
+    },
+    {
+      "what": "add-increment {\"gate\": \"error-split-gate\", \"increment\": \"error-split/kat-lanes\", \"owner\": \"jikko\", \"stage\": \"error-split\", \"steps\": \"[{\\\"id\\\": \\\"kat-lanes-patch\\\", \\\"executor\\\": \\\"deterministic\\\", \\\"verification\\\": \\\"gate\\\", \\\"member\\\": \\\"jikko\\\", \\\"tool\\\": \\\"patch\\\"}, {\\\"id\\\": \\\"kat-lanes-readback\\\", \\\"executor\\\": \\\"semantic\\\", \\\"verification\\\": \\\"assessment\\\", \\\"member\\\": \\\"jikko\\\"}]\"}",
+      "ruled_at": "2026-11-29",
+      "why": "junro route-op provenance stamp (design-spec §6: every route op stamps actor, timestamp, and arguments into the route's amendments)",
+      "actor": "keikaku",
+      "timestamp": "2026-11-29T19:30:29Z",
+      "op": "add-increment"
+    },
+    {
+      "what": "add-increment {\"gate\": \"error-split-gate\", \"increment\": \"error-split/readme\", \"owner\": \"jikko\", \"stage\": \"error-split\", \"steps\": \"[{\\\"id\\\": \\\"readme-patch\\\", \\\"executor\\\": \\\"deterministic\\\", \\\"verification\\\": \\\"gate\\\", \\\"member\\\": \\\"jikko\\\", \\\"tool\\\": \\\"patch\\\"}, {\\\"id\\\": \\\"readme-readback\\\", \\\"executor\\\": \\\"semantic\\\", \\\"verification\\\": \\\"assessment\\\", \\\"member\\\": \\\"jikko\\\"}]\"}",
+      "ruled_at": "2026-11-29",
+      "why": "junro route-op provenance stamp (design-spec §6: every route op stamps actor, timestamp, and arguments into the route's amendments)",
+      "actor": "keikaku",
+      "timestamp": "2026-11-29T19:30:33Z",
+      "op": "add-increment"
+    },
+    {
+      "what": "add-increment {\"gate\": \"error-split-gate\", \"increment\": \"error-split/verify\", \"owner\": \"kensho\", \"stage\": \"error-split\", \"steps\": \"[{\\\"id\\\": \\\"suite-fire\\\", \\\"executor\\\": \\\"deterministic\\\", \\\"verification\\\": \\\"gate\\\", \\\"member\\\": \\\"kensho\\\", \\\"tool\\\": \\\"test\\\"}, {\\\"id\\\": \\\"split-read\\\", \\\"executor\\\": \\\"deterministic\\\", \\\"verification\\\": \\\"gate\\\", \\\"member\\\": \\\"kensho\\\", \\\"tool\\\": \\\"read\\\"}, {\\\"id\\\": \\\"verify-record\\\", \\\"executor\\\": \\\"semantic\\\", \\\"verification\\\": \\\"assessment\\\", \\\"member\\\": \\\"kensho\\\"}]\"}",
+      "ruled_at": "2026-11-29",
+      "why": "junro route-op provenance stamp (design-spec §6: every route op stamps actor, timestamp, and arguments into the route's amendments)",
+      "actor": "keikaku",
+      "timestamp": "2026-11-29T19:30:37Z",
+      "op": "add-increment"
+    },
+    {
+      "what": "add-increment {\"gate\": \"error-split-gate\", \"increment\": \"error-split/assess\", \"owner\": \"hyoka\", \"stage\": \"error-split\", \"steps\": \"[{\\\"id\\\": \\\"split-read\\\", \\\"executor\\\": \\\"deterministic\\\", \\\"verification\\\": \\\"gate\\\", \\\"member\\\": \\\"hyoka\\\", \\\"tool\\\": \\\"read\\\"}, {\\\"id\\\": \\\"split-assess\\\", \\\"executor\\\": \\\"semantic\\\", \\\"verification\\\": \\\"assessment\\\", \\\"member\\\": \\\"hyoka\\\"}]\"}",
+      "ruled_at": "2026-11-29",
+      "why": "junro route-op provenance stamp (design-spec §6: every route op stamps actor, timestamp, and arguments into the route's amendments)",
+      "actor": "keikaku",
+      "timestamp": "2026-11-29T19:30:41Z",
+      "op": "add-increment"
+    },
+    {
+      "what": "add-increment {\"gate\": \"records-0.3.0-gate\", \"increment\": \"records-0.3.0/version-bump\", \"owner\": \"jikko\", \"stage\": \"records-0.3.0\", \"steps\": \"[{\\\"id\\\": \\\"version-bump-patch\\\", \\\"executor\\\": \\\"deterministic\\\", \\\"verification\\\": \\\"gate\\\", \\\"member\\\": \\\"jikko\\\", \\\"tool\\\": \\\"patch\\\"}, {\\\"id\\\": \\\"version-bump-readback\\\", \\\"executor\\\": \\\"semantic\\\", \\\"verification\\\": \\\"assessment\\\", \\\"member\\\": \\\"jikko\\\"}]\"}",
+      "ruled_at": "2026-11-29",
+      "why": "junro route-op provenance stamp (design-spec §6: every route op stamps actor, timestamp, and arguments into the route's amendments)",
+      "actor": "keikaku",
+      "timestamp": "2026-11-29T19:30:46Z",
+      "op": "add-increment"
+    },
+    {
+      "what": "add-increment {\"gate\": \"records-0.3.0-gate\", \"increment\": \"records-0.3.0/verify\", \"owner\": \"kensho\", \"stage\": \"records-0.3.0\", \"steps\": \"[{\\\"id\\\": \\\"suite-refire\\\", \\\"executor\\\": \\\"deterministic\\\", \\\"verification\\\": \\\"gate\\\", \\\"member\\\": \\\"kensho\\\", \\\"tool\\\": \\\"test\\\"}, {\\\"id\\\": \\\"riders-read\\\", \\\"executor\\\": \\\"deterministic\\\", \\\"verification\\\": \\\"gate\\\", \\\"member\\\": \\\"kensho\\\", \\\"tool\\\": \\\"read\\\"}, {\\\"id\\\": \\\"verify-record\\\", \\\"executor\\\": \\\"semantic\\\", \\\"verification\\\": \\\"assessment\\\", \\\"member\\\": \\\"kensho\\\"}]\"}",
+      "ruled_at": "2026-11-29",
+      "why": "junro route-op provenance stamp (design-spec §6: every route op stamps actor, timestamp, and arguments into the route's amendments)",
+      "actor": "keikaku",
+      "timestamp": "2026-11-29T19:30:51Z",
+      "op": "add-increment"
+    },
+    {
+      "what": "add-increment {\"gate\": \"rewalk-0.3.0-gate\", \"increment\": \"rewalk-0.3.0/walk\", \"owner\": \"moho\", \"stage\": \"rewalk-0.3.0\", \"steps\": \"[{\\\"id\\\": \\\"canonical-walk\\\", \\\"executor\\\": \\\"semantic\\\", \\\"verification\\\": \\\"assessment\\\", \\\"member\\\": \\\"moho\\\"}, {\\\"id\\\": \\\"walk-log\\\", \\\"executor\\\": \\\"semantic\\\", \\\"verification\\\": \\\"assessment\\\", \\\"member\\\": \\\"moho\\\"}]\"}",
+      "ruled_at": "2026-11-29",
+      "why": "junro route-op provenance stamp (design-spec §6: every route op stamps actor, timestamp, and arguments into the route's amendments)",
+      "actor": "keikaku",
+      "timestamp": "2026-11-29T19:30:55Z",
+      "op": "add-increment"
+    },
+    {
+      "what": "add-increment {\"gate\": \"rewalk-0.3.0-gate\", \"increment\": \"rewalk-0.3.0/verify\", \"owner\": \"kensho\", \"stage\": \"rewalk-0.3.0\", \"steps\": \"[{\\\"id\\\": \\\"suite-corroborate\\\", \\\"executor\\\": \\\"deterministic\\\", \\\"verification\\\": \\\"gate\\\", \\\"member\\\": \\\"kensho\\\", \\\"tool\\\": \\\"test\\\"}, {\\\"id\\\": \\\"walk-log-readback\\\", \\\"executor\\\": \\\"deterministic\\\", \\\"verification\\\": \\\"gate\\\", \\\"member\\\": \\\"kensho\\\", \\\"tool\\\": \\\"read\\\"}, {\\\"id\\\": \\\"verify-record\\\", \\\"executor\\\": \\\"semantic\\\", \\\"verification\\\": \\\"assessment\\\", \\\"member\\\": \\\"kensho\\\"}]\"}",
+      "ruled_at": "2026-11-29",
+      "why": "junro route-op provenance stamp (design-spec §6: every route op stamps actor, timestamp, and arguments into the route's amendments)",
+      "actor": "keikaku",
+      "timestamp": "2026-11-29T19:30:58Z",
+      "op": "add-increment"
+    },
+    {
+      "what": "add-increment {\"gate\": \"rewalk-0.3.0-gate\", \"increment\": \"rewalk-0.3.0/assess\", \"owner\": \"hyoka\", \"stage\": \"rewalk-0.3.0\", \"steps\": \"[{\\\"id\\\": \\\"walk-log-read\\\", \\\"executor\\\": \\\"deterministic\\\", \\\"verification\\\": \\\"gate\\\", \\\"member\\\": \\\"hyoka\\\", \\\"tool\\\": \\\"read\\\"}, {\\\"id\\\": \\\"walk-verdict-assess\\\", \\\"executor\\\": \\\"semantic\\\", \\\"verification\\\": \\\"assessment\\\", \\\"member\\\": \\\"hyoka\\\"}]\"}",
+      "ruled_at": "2026-11-29",
+      "why": "junro route-op provenance stamp (design-spec §6: every route op stamps actor, timestamp, and arguments into the route's amendments)",
+      "actor": "keikaku",
+      "timestamp": "2026-11-29T19:31:03Z",
+      "op": "add-increment"
+    },
+    {
+      "what": "add-increment {\"gate\": \"release-0.3.0-gate\", \"increment\": \"release-0.3.0/preflight\", \"owner\": \"shinko\", \"stage\": \"release-0.3.0\", \"steps\": \"[{\\\"id\\\": \\\"preflight-read\\\", \\\"executor\\\": \\\"deterministic\\\", \\\"verification\\\": \\\"gate\\\", \\\"member\\\": \\\"shinko\\\", \\\"tool\\\": \\\"read\\\"}, {\\\"id\\\": \\\"preflight-record\\\", \\\"executor\\\": \\\"semantic\\\", \\\"verification\\\": \\\"assessment\\\", \\\"member\\\": \\\"shinko\\\"}]\"}",
+      "ruled_at": "2026-11-29",
+      "why": "junro route-op provenance stamp (design-spec §6: every route op stamps actor, timestamp, and arguments into the route's amendments)",
+      "actor": "keikaku",
+      "timestamp": "2026-11-29T19:31:07Z",
+      "op": "add-increment"
+    },
+    {
+      "what": "add-increment {\"gate\": \"release-0.3.0-gate\", \"increment\": \"release-0.3.0/tag\", \"owner\": \"shinko\", \"stage\": \"release-0.3.0\", \"steps\": \"[{\\\"id\\\": \\\"walk-close-land\\\", \\\"executor\\\": \\\"deterministic\\\", \\\"verification\\\": \\\"gate\\\", \\\"member\\\": \\\"shinko\\\", \\\"tool\\\": \\\"git\\\"}, {\\\"id\\\": \\\"tag-hand-record\\\", \\\"executor\\\": \\\"semantic\\\", \\\"verification\\\": \\\"assessment\\\", \\\"member\\\": \\\"shinko\\\"}]\"}",
+      "ruled_at": "2026-11-29",
+      "why": "junro route-op provenance stamp (design-spec §6: every route op stamps actor, timestamp, and arguments into the route's amendments)",
+      "actor": "keikaku",
+      "timestamp": "2026-11-29T19:31:46Z",
+      "op": "add-increment"
+    },
+    {
+      "what": "add-increment {\"gate\": \"release-0.3.0-gate\", \"increment\": \"release-0.3.0/live\", \"owner\": \"shinko\", \"stage\": \"release-0.3.0\", \"steps\": \"[{\\\"id\\\": \\\"approval-receipt\\\", \\\"executor\\\": \\\"semantic\\\", \\\"verification\\\": \\\"assessment\\\", \\\"member\\\": \\\"shinko\\\"}, {\\\"id\\\": \\\"route-close\\\", \\\"executor\\\": \\\"semantic\\\", \\\"verification\\\": \\\"assessment\\\", \\\"member\\\": \\\"shinko\\\"}]\"}",
+      "ruled_at": "2026-11-29",
+      "why": "junro route-op provenance stamp (design-spec §6: every route op stamps actor, timestamp, and arguments into the route's amendments)",
+      "actor": "keikaku",
+      "timestamp": "2026-11-29T19:31:50Z",
+      "op": "add-increment"
     }
   ],
   "structure": [
@@ -2586,6 +2823,389 @@
           "id": "release/live",
           "owner": "shinko",
           "gate": "release-gate",
+          "revert": "one-increment",
+          "steps": [
+            {
+              "id": "approval-receipt",
+              "executor": "semantic",
+              "verification": "assessment",
+              "member": "shinko"
+            },
+            {
+              "id": "route-close",
+              "executor": "semantic",
+              "verification": "assessment",
+              "member": "shinko"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "error-split",
+      "purpose": "the 0.3.0 REFUSAL/ERROR split built (Q-refusal-error-split, ruled 2026-11-29 — the collaborator's C): the total guard in main() + the ERROR envelope + exit 3 in engine.py, the seam's honest wire (serve.py + catalog.py's run_op matched to the guard the same sitting), the crash pin (tests/test_error_lane.py NEW) + the seam rows (tests/test_mcp.py) + the KAT's unpinned-lane rows (tests/test_kat.py), the README truthed — the belt KEPT with its masquerade residue named; class 7 deferred with cause, the six bare handlers out of scope, no record lane (the statelessness law governs)",
+      "entry_condition": "the route executing (the 0.3.0 sitting re-opened the done route — the 0.2.0 arc's own precedent) + Q-refusal-error-split RULED (2026-11-29 — the collaborator's C: the minimal split + the wire's honest mapping, both surfaces one sitting) + the decomposition law standing (FR-MEM-0013: one act = one primary work product) + no collaborator hand blocking the build",
+      "increments": [
+        {
+          "id": "error-split/guard",
+          "owner": "jikko",
+          "gate": "error-split-gate",
+          "revert": "one-increment",
+          "steps": [
+            {
+              "id": "guard-patch",
+              "executor": "deterministic",
+              "verification": "gate",
+              "member": "jikko",
+              "tool": "patch"
+            },
+            {
+              "id": "guard-readback",
+              "executor": "semantic",
+              "verification": "assessment",
+              "member": "jikko"
+            }
+          ]
+        },
+        {
+          "id": "error-split/wire",
+          "owner": "jikko",
+          "gate": "error-split-gate",
+          "revert": "one-increment",
+          "steps": [
+            {
+              "id": "wire-patch",
+              "executor": "deterministic",
+              "verification": "gate",
+              "member": "jikko",
+              "tool": "patch"
+            },
+            {
+              "id": "wire-readback",
+              "executor": "semantic",
+              "verification": "assessment",
+              "member": "jikko"
+            }
+          ]
+        },
+        {
+          "id": "error-split/crash-pin",
+          "owner": "jikko",
+          "gate": "error-split-gate",
+          "revert": "one-increment",
+          "steps": [
+            {
+              "id": "crash-pin-patch",
+              "executor": "deterministic",
+              "verification": "gate",
+              "member": "jikko",
+              "tool": "patch"
+            },
+            {
+              "id": "crash-pin-readback",
+              "executor": "semantic",
+              "verification": "assessment",
+              "member": "jikko"
+            }
+          ]
+        },
+        {
+          "id": "error-split/seam-rows",
+          "owner": "jikko",
+          "gate": "error-split-gate",
+          "revert": "one-increment",
+          "steps": [
+            {
+              "id": "seam-rows-patch",
+              "executor": "deterministic",
+              "verification": "gate",
+              "member": "jikko",
+              "tool": "patch"
+            },
+            {
+              "id": "seam-rows-readback",
+              "executor": "semantic",
+              "verification": "assessment",
+              "member": "jikko"
+            }
+          ]
+        },
+        {
+          "id": "error-split/kat-lanes",
+          "owner": "jikko",
+          "gate": "error-split-gate",
+          "revert": "one-increment",
+          "steps": [
+            {
+              "id": "kat-lanes-patch",
+              "executor": "deterministic",
+              "verification": "gate",
+              "member": "jikko",
+              "tool": "patch"
+            },
+            {
+              "id": "kat-lanes-readback",
+              "executor": "semantic",
+              "verification": "assessment",
+              "member": "jikko"
+            }
+          ]
+        },
+        {
+          "id": "error-split/readme",
+          "owner": "jikko",
+          "gate": "error-split-gate",
+          "revert": "one-increment",
+          "steps": [
+            {
+              "id": "readme-patch",
+              "executor": "deterministic",
+              "verification": "gate",
+              "member": "jikko",
+              "tool": "patch"
+            },
+            {
+              "id": "readme-readback",
+              "executor": "semantic",
+              "verification": "assessment",
+              "member": "jikko"
+            }
+          ]
+        },
+        {
+          "id": "error-split/verify",
+          "owner": "kensho",
+          "gate": "error-split-gate",
+          "revert": "one-increment",
+          "steps": [
+            {
+              "id": "suite-fire",
+              "executor": "deterministic",
+              "verification": "gate",
+              "member": "kensho",
+              "tool": "test"
+            },
+            {
+              "id": "split-read",
+              "executor": "deterministic",
+              "verification": "gate",
+              "member": "kensho",
+              "tool": "read"
+            },
+            {
+              "id": "verify-record",
+              "executor": "semantic",
+              "verification": "assessment",
+              "member": "kensho"
+            }
+          ]
+        },
+        {
+          "id": "error-split/assess",
+          "owner": "hyoka",
+          "gate": "error-split-gate",
+          "revert": "one-increment",
+          "steps": [
+            {
+              "id": "split-read",
+              "executor": "deterministic",
+              "verification": "gate",
+              "member": "hyoka",
+              "tool": "read"
+            },
+            {
+              "id": "split-assess",
+              "executor": "semantic",
+              "verification": "assessment",
+              "member": "hyoka"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "records-0.3.0",
+      "purpose": "the 0.3.0 version record lands — the bump at the single source engine.py:102 (the honest minor: additive — the ERROR lane added, no lane removed or redefined) with the riders fresh (the 0.2.0 precedent's own finding): pyproject :26, the wheel-filename pins ci.yml + release.yml, the uv.lock re-resolution — one sitting, the record never half-landed",
+      "entry_condition": "error-split-gate green — the split built, the lanes pinned, the suite green at the evolved tree; the riders priced at the act (the pins' lines read fresh, never composed stale — the 0.2.0 finding); the uv.lock re-resolution the collaborator's hand",
+      "increments": [
+        {
+          "id": "records-0.3.0/version-bump",
+          "owner": "jikko",
+          "gate": "records-0.3.0-gate",
+          "revert": "one-increment",
+          "steps": [
+            {
+              "id": "version-bump-patch",
+              "executor": "deterministic",
+              "verification": "gate",
+              "member": "jikko",
+              "tool": "patch"
+            },
+            {
+              "id": "version-bump-readback",
+              "executor": "semantic",
+              "verification": "assessment",
+              "member": "jikko"
+            }
+          ]
+        },
+        {
+          "id": "records-0.3.0/verify",
+          "owner": "kensho",
+          "gate": "records-0.3.0-gate",
+          "revert": "one-increment",
+          "steps": [
+            {
+              "id": "suite-refire",
+              "executor": "deterministic",
+              "verification": "gate",
+              "member": "kensho",
+              "tool": "test"
+            },
+            {
+              "id": "riders-read",
+              "executor": "deterministic",
+              "verification": "gate",
+              "member": "kensho",
+              "tool": "read"
+            },
+            {
+              "id": "verify-record",
+              "executor": "semantic",
+              "verification": "assessment",
+              "member": "kensho"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "rewalk-0.3.0",
+      "purpose": "moho's 0.3.0 rewalk at the canonical form (uv run python -m kepric_calculate, never the wrapper — the walk rider standing): the evolved outcome set verified cold (the four exits distinguished live — 0 at --version, 1 at a refusal, 2 at the unknown op; the ERROR lane read on-disk, the crash pin the proof), the walk log the evidence, the friction surfaced honestly, the tag's authority (the walk-gates-the-tag law held at 0.3.0)",
+      "entry_condition": "records-0.3.0-gate green — the version record landed whole (the bump + the riders, the lock receipt priced); the walk at the CANONICAL form (the walk rider standing); NO tag before the walk's green (the walk-gates-the-tag law)",
+      "increments": [
+        {
+          "id": "rewalk-0.3.0/walk",
+          "owner": "moho",
+          "gate": "rewalk-0.3.0-gate",
+          "revert": "one-increment",
+          "steps": [
+            {
+              "id": "canonical-walk",
+              "executor": "semantic",
+              "verification": "assessment",
+              "member": "moho"
+            },
+            {
+              "id": "walk-log",
+              "executor": "semantic",
+              "verification": "assessment",
+              "member": "moho"
+            }
+          ]
+        },
+        {
+          "id": "rewalk-0.3.0/verify",
+          "owner": "kensho",
+          "gate": "rewalk-0.3.0-gate",
+          "revert": "one-increment",
+          "steps": [
+            {
+              "id": "suite-corroborate",
+              "executor": "deterministic",
+              "verification": "gate",
+              "member": "kensho",
+              "tool": "test"
+            },
+            {
+              "id": "walk-log-readback",
+              "executor": "deterministic",
+              "verification": "gate",
+              "member": "kensho",
+              "tool": "read"
+            },
+            {
+              "id": "verify-record",
+              "executor": "semantic",
+              "verification": "assessment",
+              "member": "kensho"
+            }
+          ]
+        },
+        {
+          "id": "rewalk-0.3.0/assess",
+          "owner": "hyoka",
+          "gate": "rewalk-0.3.0-gate",
+          "revert": "one-increment",
+          "steps": [
+            {
+              "id": "walk-log-read",
+              "executor": "deterministic",
+              "verification": "gate",
+              "member": "hyoka",
+              "tool": "read"
+            },
+            {
+              "id": "walk-verdict-assess",
+              "executor": "semantic",
+              "verification": "assessment",
+              "member": "hyoka"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "release-0.3.0",
+      "purpose": "the 0.3.0 publish — the standing chain fired: the CI-preflight at the front (#89 — the bump + the pins fresh before any tag) → the tag v0.3.0 (the collaborator's hand, the rewalk-0.3.0-gate's green the authority) → the build → the wheel-tested suite → the publish → the pypi approval (the collaborator's hand) → LIVE; the receipts priced first-hand, the sitting closed (the fold — the route's status set done)",
+      "entry_condition": "rewalk-0.3.0-gate green — the walk's close the tag's authority (the walk-gates-the-tag law: NO tag before the walk's green); the CI-preflight composed at the stage's front (#89); the tag + the pypi approval the collaborator's hands",
+      "increments": [
+        {
+          "id": "release-0.3.0/preflight",
+          "owner": "shinko",
+          "gate": "release-0.3.0-gate",
+          "revert": "one-increment",
+          "steps": [
+            {
+              "id": "preflight-read",
+              "executor": "deterministic",
+              "verification": "gate",
+              "member": "shinko",
+              "tool": "read"
+            },
+            {
+              "id": "preflight-record",
+              "executor": "semantic",
+              "verification": "assessment",
+              "member": "shinko"
+            }
+          ]
+        },
+        {
+          "id": "release-0.3.0/tag",
+          "owner": "shinko",
+          "gate": "release-0.3.0-gate",
+          "revert": "one-increment",
+          "steps": [
+            {
+              "id": "walk-close-land",
+              "executor": "deterministic",
+              "verification": "gate",
+              "member": "shinko",
+              "tool": "git"
+            },
+            {
+              "id": "tag-hand-record",
+              "executor": "semantic",
+              "verification": "assessment",
+              "member": "shinko"
+            }
+          ]
+        },
+        {
+          "id": "release-0.3.0/live",
+          "owner": "shinko",
+          "gate": "release-0.3.0-gate",
           "revert": "one-increment",
           "steps": [
             {
