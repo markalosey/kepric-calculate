@@ -509,6 +509,27 @@ def test_the_wall_positive_at_cap() -> None:
     )
 
 
+def test_the_factorial_boundary_emit() -> None:
+    """factorial 1558 — the band edge's positive: the maximal legal factorial emitted
+    (the lgamma estimate ~4299.38 below the cap, the true result exactly 4300 digits);
+    the expected derives in-process, the platform law at FR-MEM-0501."""
+    _assert_trace(
+        ("factorial", "--n=1558"),
+        {"op": "factorial", "args": {"n": "1558"}, "result": math.factorial(1558)},
+    )
+
+
+def test_the_factorial_boundary_refusal() -> None:
+    """factorial 1559 — the band edge's refusal: the door's estimated-digits block,
+    the log-space lane the Next-action."""
+    _assert_refused(
+        ("factorial", "--n=1559"),
+        "estimated",
+        "past the 4300-digit emission cap",
+        "log-factorial",
+    )
+
+
 def test_the_sum_catch() -> None:
     """sum [5*10^4299 x2] — the emission catch (the values-carried lane's only guard)."""
     _assert_refused(
