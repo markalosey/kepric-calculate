@@ -1,6 +1,6 @@
 """test_mcp.py — the MCP surface's smoke test: the registration, the census, the
-byte-identity across both layers, the refusal doctrine (mcp/smoke — durable
-evidence, the ci workflow's test job the runner).
+byte-identity across both layers, the refusal doctrine, the wire's honest mapping
+(mcp/smoke — durable evidence, the ci workflow's test job the runner).
 
 Purpose: the MCP surface's smoke test — the registration (the module-head import
 below: serve.py's import-time registration of the 30 catalog records under the
@@ -29,12 +29,25 @@ converted at the seam, the doctrine contained at the same budget-priced head
 form; the README's tool-name line (amendment #86's rider): the 30 kepric_<op>
 names parsed from the README's MCP-section line, set-equal the live catalog's
 tool_names — doc == disk, no second hardcoded list (content-in-configuration;
-the count's pin (30) riding the census test).
+the count's pin (30) riding the census test); the wire's honest mapping (the
+seam rows — the wire act's deleted one-off made durable, Q-refusal-error-split's
+ruled C): the repair lane pinned at the CATEGORY (exit 1's refusal through
+call_tool -> the failure meta's category 'validation', InvalidInput's caste —
+the doctrine containment already the standing rows'), exit 3's ERROR envelope
+through the OunceError base pinned at the internal category with retryable False
+(the escalate lane — refusals retry with the repair, errors escalate; a planted
+handler crash through the engine's total guard, monkeypatched in-memory and
+undone at teardown), the seam's widened catch (a planted engine_main crash
+escaping run_op -> the internal category, the guard's envelope shape, the chain
+severed), and the drift lane (a planted engine_main returning 2 -> the internal
+category, the latent drift named in the envelope — the else branch held honest
+at the planted exit).
 Refuses when: any assertion fails — the smoke's failure the honest datum (U1/U3
 surfacing; the unpinned shapes answering empirically at the run, never assumed here).
 Re-run: the test wrapper (pytest).
 Touches: nothing written — read-only assertions over the born modules + the
-README's tool-name line (read, never written).
+README's tool-name line (read, never written); the seam rows' planted faults ride
+pytest's monkeypatch in-memory (undone at teardown — never disk).
 Provenance: the mcp stage — the smoke packet (mcp/smoke), the pinned corpus at
 .plans/ideation/2026-11-27-kepric-calculate-release/.junro/evidence/Q-mcp-surface/
 ouncemcp-corpus.md, the build's reports; the U1 adaptation (mcp/build) — the Trace
@@ -42,7 +55,9 @@ envelope priced, the extraction sharpened; the escape envelope's coverage —
 packet security/hardening (2026-11-28), wave 1's blind-walk receipt (the
 big-integer finding); the ci stage's composition — packet ci/workflow
 (2026-11-28), the two pins (amendment #86's rider; the int64-bound lane the
-class amendment #84 carried): the README-equality pin + the OverflowError lane.
+class amendment #84 carried): the README-equality pin + the OverflowError lane;
+the seam rows (error-split/seam-rows, 2026-11-29) — Q-refusal-error-split's
+ruled C, point 6: the wire act's deleted one-off made durable.
 """
 
 from __future__ import annotations
@@ -53,11 +68,15 @@ import re
 from pathlib import Path
 from typing import cast
 
+import pytest
+
 # The registration fires HERE — serve.py's import-time registration of the 30 catalog
 # records under the Trace-return form (U1 answered: the str return refused at
 # registration, TypeError at ouncemcp/core/server.py:1273 — the (d)-fallback composed;
 # any future registration refusal still errors the collection itself — the smoke's
 # first and loudest signal).
+from kepric_calculate import engine
+from kepric_calculate.mcp import catalog
 from kepric_calculate.mcp.catalog import CATALOG, run_op
 from kepric_calculate.mcp.serve import server as mcp_server
 
@@ -149,6 +168,30 @@ def _error_flag(result: object) -> bool:
         if isinstance(flag, bool):
             return flag
     return False
+
+
+def _ounce_meta(result: object) -> dict[str, object]:
+    """Ounce-meta read — the result's "ouncemcp" meta member, the empty dict on a miss.
+
+    Purpose: read the wire's failure metadata from a call_tool result generically —
+    the result's `meta` attribute, then its "ouncemcp" member (Failure.to_result's
+    envelope: the category and the retryable flag the seam rows pin — errors.py:373-378
+    at the pinned ouncemcp 1.0.0rc3); the empty dict when neither carries it (a
+    missing member reads None and the category assertions fail loud — the honest
+    divergence).
+    Refuses when: never — the empty-dict-on-miss the shape's honest answer.
+    Re-run: deterministic — the same result object, the same dict.
+    Touches: the result object, read-only.
+    Provenance: the seam rows (error-split/seam-rows, 2026-11-29) — the wire's
+    honest mapping pinned at the category level (classify() -> Failure.to_result()
+    -> the meta member; Q-refusal-error-split's ruled C, point 6).
+    """
+    meta = getattr(result, "meta", None)
+    if isinstance(meta, dict):
+        member = cast("dict[str, object]", meta).get("ouncemcp")
+        if isinstance(member, dict):
+            return cast("dict[str, object]", member)
+    return {}
 
 
 def _dict_member(container: object, key: str) -> object | None:
@@ -510,6 +553,107 @@ def test_call_tool_factorial_int64_escape_envelope() -> None:
     assert "Traceback (most recent call last)" not in message
     if native_shape:
         assert message.startswith(_WRAPPER_PREFIX)
+
+
+def test_call_tool_refusal_category_validation() -> None:
+    """Test the repair lane's category at the seam — kepric_divide with b='0'
+    (the wire act's one-off input: run_op's exit-1 refusal, the divide-by-zero
+    doctrine) through call_tool: isError True (the standing rows' pin, restated
+    for the row's self-containment) and the failure meta's category 'validation'
+    — the UNPINNED half of the repair lane (InvalidInput's caste, ouncemcp's
+    InvalidInput carrying category 'validation', errors.py:87-90 at the pinned
+    1.0.0rc3): refusals retry with the repair, the category the flag that says
+    so."""
+    exit_code, _, _ = run_op("divide", {"a": "1", "b": "0"})
+    assert exit_code == 1
+    result = asyncio.run(mcp_server.call_tool("kepric_divide", {"a": "1", "b": "0"}))
+    assert _error_flag(result) is True
+    assert _ounce_meta(result).get("category") == "validation"
+
+
+def test_call_tool_exit_3_internal_category(monkeypatch: pytest.MonkeyPatch) -> None:
+    """Test the system-fault lane at the seam — a planted handler crash through the
+    engine's guard: engine._cmd_divide monkeypatched to raise TypeError (the
+    in-memory plant, undone at teardown), kepric_divide under a model-valid call —
+    the engine's total guard (engine.py:1565-1566) renders the four-line ERROR
+    envelope (_error, engine.py:114-126) and exits 3, run_op returning
+    (3, '', the block), the wire raising OunceError(stderr) at serve.py:254-259:
+    through call_tool isError True, the failure meta's category 'internal' (the
+    OunceError base the internal category's raisable vessel — no dedicated
+    subclass exists, verified against the pinned ouncemcp 1.0.0rc3) with
+    retryable False (RETRYABLE = {rate_limit, transient} — errors escalate,
+    never blind-retry), and the guard's ERROR block in the envelope (the
+    framework's redact flattening the newlines and token-redacting the issues
+    URL; the lines' heads contained)."""
+    def raise_unruled_crash(args: object) -> int:
+        raise TypeError("the unruled crash")
+
+    monkeypatch.setattr(engine, "_cmd_divide", raise_unruled_crash)
+    exit_code, stdout_text, stderr_text = run_op("divide", {"a": "6", "b": "3"})
+    assert exit_code == 3
+    assert stdout_text == ""
+    assert stderr_text.startswith("ERROR\n")
+    assert "Found: TypeError: the unruled crash" in stderr_text
+    result = asyncio.run(mcp_server.call_tool("kepric_divide", {"a": "6", "b": "3"}))
+    assert _error_flag(result) is True
+    meta = _ounce_meta(result)
+    assert meta.get("category") == "internal"
+    assert meta.get("retryable") is False
+    message, _ = _extract_text(result)
+    assert "ERROR" in message
+    assert (
+        "Expected: the engine's own contract to hold (never the caller's input's fault)" in message
+    )
+    assert "Found: TypeError: the unruled crash" in message
+    assert "Next-action: report at the repo's issues" in message
+
+
+def test_call_tool_seam_escape_internal_category(monkeypatch: pytest.MonkeyPatch) -> None:
+    """Test the seam's widened catch at the wire — catalog.engine_main monkeypatched
+    to raise TypeError (the in-memory plant, undone at teardown): the crash escapes
+    run_op past the engine's own guard, and the handler's widened catch (except
+    Exception, matched to the guard — serve.py:226) converts it to the
+    system-fault lane — through call_tool isError True, the failure meta's
+    category 'internal', and the seam-composed ERROR block in the envelope (the
+    guard's envelope shape, serve.py:240-249, the chain severed from None — the
+    traceback never reaching the surface)."""
+    def raise_seam_crash(argv: list[str] | None = None) -> int:
+        raise TypeError("the seam's own crash")
+
+    monkeypatch.setattr(catalog, "engine_main", raise_seam_crash)
+    result = asyncio.run(mcp_server.call_tool("kepric_divide", {"a": "6", "b": "3"}))
+    assert _error_flag(result) is True
+    assert _ounce_meta(result).get("category") == "internal"
+    message, _ = _extract_text(result)
+    assert "ERROR" in message
+    assert (
+        "Expected: the engine's own contract to hold (never the caller's input's fault)" in message
+    )
+    assert "Found: TypeError: the seam's own crash" in message
+    assert "Next-action: report at the repo's issues" in message
+
+
+def test_call_tool_drift_lane_internal_category(monkeypatch: pytest.MonkeyPatch) -> None:
+    """Test the drift lane at the wire — catalog.engine_main monkeypatched to
+    return 2 (the in-memory plant, undone at teardown): the else branch
+    (serve.py:267-276) absorbs the latent drift case into the system-fault caste —
+    through call_tool isError True, the failure meta's category 'internal', and
+    the drift named in the envelope: 'exit 2 on a model-valid call — the seam's
+    latent drift case' (the Found line), never the parser's change-your-call
+    usage block; unreachable-by-construction today (the input model and the
+    parser walk the same table in the same process — model-valid input implies
+    parser-valid argv), the row holding the branch honest at the planted exit."""
+    def return_drift_exit(argv: list[str] | None = None) -> int:
+        return 2
+
+    monkeypatch.setattr(catalog, "engine_main", return_drift_exit)
+    result = asyncio.run(mcp_server.call_tool("kepric_divide", {"a": "6", "b": "3"}))
+    assert _error_flag(result) is True
+    assert _ounce_meta(result).get("category") == "internal"
+    message, _ = _extract_text(result)
+    assert "ERROR" in message
+    assert "Expected: a model-valid call to land in the wire's lanes" in message
+    assert "Found: exit 2 on a model-valid call — the seam's latent drift case" in message
 
 
 def test_list_tools_census() -> None:
