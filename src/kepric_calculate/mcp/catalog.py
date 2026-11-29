@@ -66,7 +66,7 @@ class _ChoiceHelp(Protocol):
 _EXPECTED_TOOL_COUNT = 30
 
 # The enum side-table — the three constraints the argparse layer deliberately does not
-# own: engine.py's --form lines (:1137, :1142) and the --sided line (:1172) carry no
+# own: engine.py's --form lines (:1401, :1406) and the --sided line (:1436) carry no
 # choices= (the doctrine owns the alternatives at runtime; choices= would regress
 # refusals into argparse usage). Census-checked against the walked schemas.
 _ENUMS: dict[str, _EnumConstraint] = {
@@ -123,11 +123,11 @@ def run_op(op: str, args: dict[str, str]) -> tuple[int, str, str]:
 
     Purpose: the exact shipped parse path (the design's (e)) — argv composed as the CLI
     composes it, [op] + ["--flag=value", ...]; the engine's own main(argv) (engine.py:
-    1220-1224) under captured stdout/stderr; returns (exit_code, stdout_text,
+    1484-1533) under captured stdout/stderr; returns (exit_code, stdout_text,
     stderr_text) — exit 0's stdout the trace line byte-verbatim, exit 1's stderr the
     doctrine block byte-verbatim, argparse's exit-2 tail caught and converted to the
     returned code (never a traceback; stdout byte-empty on every refusal — engine.py:
-    34-36's law held at this surface).
+    42-44's law held at this surface).
     Refuses when: never here — the engine's own refusals ride through verbatim.
     Re-run: deterministic — the same (op, args), the same returned bytes.
     Touches: nothing on disk — stdout and stderr captured in-memory.
@@ -169,7 +169,7 @@ def _walk() -> list[ToolRecord]:
     """Walk the engine's subparser table into the neutral catalog records.
 
     Purpose: the generation by runtime introspection (the design's (b)) — build the
-    engine's parser (_build_parser, engine.py:1077; the table at :1089-1216), walk the
+    engine's parser (_build_parser, engine.py:1334; the table at :1353-1480), walk the
     subparsers action's _name_parser_map (the subcommand names -> subparsers); per
     subparser, walk its _actions — each action's option_strings (the --flags),
     required (bool), help (the description) — into the record: tool_name
@@ -196,14 +196,14 @@ def _walk() -> list[ToolRecord]:
     # The engine seam: the builder reached by name — the deliberate reach the design
     # blessed (the argparse-privates walk's own class), never a symbolic cross-module
     # reference; the seam guarded (a drifted builder refuses doctrine-shaped, never a
-    # traceback); the parser the engine's own construction (engine.py:1077).
+    # traceback); the parser the engine's own construction (engine.py:1334).
     build_parser: Callable[[], argparse.ArgumentParser] | None = getattr(
         engine, "_build_parser", None
     )
     if build_parser is None:
         raise RuntimeError(
             "REFUSED\n"
-            "Expected: the engine's parser builder (_build_parser, engine.py:1077)\n"
+            "Expected: the engine's parser builder (_build_parser, engine.py:1334)\n"
             "Found: no builder on the engine module — the walk's seam drifted\n"
             "Next-action: re-align the walk with the engine's parser construction"
         )
@@ -224,7 +224,7 @@ def _walk() -> list[ToolRecord]:
     if name_parser_map is None or choices_actions is None:
         raise RuntimeError(
             "REFUSED\n"
-            "Expected: the engine's subparsers action (engine.py:1249's add_subparsers)\n"
+            "Expected: the engine's subparsers action (engine.py:1351's add_subparsers)\n"
             "Found: no subparsers action on the built parser — the walk's seam drifted\n"
             "Next-action: re-align the walk with the engine's parser construction"
         )
@@ -261,7 +261,7 @@ def _walk() -> list[ToolRecord]:
                 f"Found: no '{op}' entry in the usage-guidance side-table — the table "
                 "drifted from the engine's subparser table\n"
                 "Next-action: re-align the usage-guidance side-table with the engine's "
-                "subparser table (src/kepric_calculate/engine.py:1089-1216)"
+                "subparser table (src/kepric_calculate/engine.py:1353-1480)"
             )
         records.append(
             ToolRecord(
@@ -286,7 +286,7 @@ def _census(records: list[ToolRecord]) -> list[ToolRecord]:
     Purpose: the startup census (the design's (b)) — the count (30 records, the 30-op
     law), the enum side-table's ops and flags resolved against the walked schemas,
     every description non-empty; a divergence refuses doctrine-shaped (REFUSED /
-    Expected / Found / Next-action — engine.py:86-89's shape) at import, failing
+    Expected / Found / Next-action — engine.py:108-111's shape) at import, failing
     loud at server start.
     Refuses when: the count diverges from the 30-op law; a side-table op or flag is
     absent from the walk's product; a description walked empty — the refusal naming
@@ -303,7 +303,7 @@ def _census(records: list[ToolRecord]) -> list[ToolRecord]:
             "six arithmetic and counting + Q-CALC-EXPANSION's 24)\n"
             f"Found: {len(records)} catalog records — the engine's subparser table drifted\n"
             "Next-action: re-align this walk with the engine's subparser table "
-            "(src/kepric_calculate/engine.py:1089-1216), or amend the census count under a ruling"
+            "(src/kepric_calculate/engine.py:1353-1480), or amend the census count under a ruling"
         )
     by_op = {record["op"]: record for record in records}
     for enum_op, constraint in _ENUMS.items():
@@ -336,7 +336,7 @@ def _census(records: list[ToolRecord]) -> list[ToolRecord]:
                 "Found: an empty description — the help seam drifted (argparse's "
                 "_choices_actions pseudo-helps)\n"
                 "Next-action: re-align the walk's description seam with the engine's "
-                "subparser table (src/kepric_calculate/engine.py:1089-1216)"
+                "subparser table (src/kepric_calculate/engine.py:1353-1480)"
             )
     return records
 

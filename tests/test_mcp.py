@@ -10,7 +10,7 @@ itself, the first and loudest signal), the census (list_tools' thirty definition
 the byte-identity across both layers (call_tool's extracted line — the Trace
 envelope's line member when the payload parses as the model's JSON, the raw text
 otherwise — vs run_op's stdout: the identity law held at the line level, the
-envelope named), the refusal doctrine (the four lines, engine.py:86-89's shape,
+envelope named), the refusal doctrine (the four lines, engine.py:108-111's shape,
 byte-contained — and, where the result's native shape allows, the wrapper's
 chrome named: U3 answered (the port/kat receipt) — the "[ouncemcp] Invalid
 input: " prefix added, the newlines flattened, the content never redacted
@@ -62,12 +62,12 @@ from kepric_calculate.mcp.catalog import CATALOG, run_op
 from kepric_calculate.mcp.serve import server as mcp_server
 
 # The known-correct trace line — hardcoded, never computed-with (the KAT's own
-# discipline): add a=2 b=3, the single emit form (engine.py:130's json.dumps at its
+# discipline): add a=2 b=3, the single emit form (engine.py:172's json.dumps at its
 # defaults), print's trailing newline riding run_op's captured stdout byte-verbatim.
 _ADD_TRACE_STDOUT = '{"op": "add", "args": {"a": "2", "b": "3"}, "result": 5}\n'
 
 # The known-correct refusal block — hardcoded from the born engine's own bytes
-# (engine.py:86-89's _refuse shape carrying :161-167's _refuse_operand text): add
+# (engine.py:108-111's _refuse shape carrying :220-226's _refuse_operand text): add
 # a='abc' b='3', the doctrine's four lines, each newline-terminated.
 _REFUSAL_STDERR = (
     "REFUSED\n"
@@ -283,7 +283,7 @@ def test_add_single_form_trace_line() -> None:
 
 def test_add_refusal_doctrine_bytes() -> None:
     """Test the refusal's doctrine bytes at the engine layer — run_op's stderr
-    byte-equal to the hardcoded block (the four lines, engine.py:86-89's shape),
+    byte-equal to the hardcoded block (the four lines, engine.py:108-111's shape),
     stdout byte-empty on the refusal path."""
     exit_code, stdout_text, stderr_text = run_op("add", {"a": "abc", "b": "3"})
     assert exit_code == 1
