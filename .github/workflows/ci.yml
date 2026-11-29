@@ -129,7 +129,7 @@ jobs:
       # the quoted exact path (the version riding pyproject.toml; a glob the
       # shell's to eat).
       - name: Install the bare wheel
-        run: pip install "dist/kepric_calculate-0.2.0-py3-none-any.whl"
+        run: pip install "dist/kepric_calculate-0.3.0-py3-none-any.whl"
       # The guard fired: the four doctrine lines each asserted on the captured
       # stderr, the exit code 2 — set +e so the refusing command's exit is
       # captured; the final chain the step's verdict (any miss fails the step).

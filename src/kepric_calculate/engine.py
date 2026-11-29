@@ -99,7 +99,7 @@ from typing import cast
 # sixth increment, 2026-11-29): the literal lives ONCE here — the __init__
 # re-export and the --version flag both read it (the import direction the
 # same as main's — no cycle); the bump rides the records stage.
-__version__ = "0.2.0"
+__version__ = "0.3.0"
 
 _INT_RE = re.compile(r"[+-]?\d+")
 _FLOAT_RE = re.compile(r"[+-]?(\d+(\.\d*)?|\.\d+)([eE][+-]?\d+)?")

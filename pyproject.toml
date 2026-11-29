@@ -23,7 +23,7 @@ build-backend = "hatchling.build"
 # and the conventions corpus (the effort's evidence home,
 # .junro/evidence/Q-package-organization/conventions-corpus.md).
 name = "kepric-calculate"
-version = "0.2.0"
+version = "0.3.0"
 # The goal line's first clause (AGENTS.md, the cut at the first comma, per
 # REL-1) — the trace line's JSON braces carried verbatim in a TOML literal
 # string: the single quotes hold the inner double quotes unescaped, the
