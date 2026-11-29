@@ -5,7 +5,7 @@
   "type": "build_route",
   "methodology": "MPIR",
   "instance": 1,
-  "status": "executing",
+  "status": "done",
   "worktree": "kepric-calculate",
   "stages": [],
   "gates": {
@@ -1078,6 +1078,14 @@
       "what": "THE CODEQL CORRECTION — THE CONVENOR'S OWN CLAIMS-EVIDENCE SLIP, CORRECTED (the collaborator's hand, 2026-11-29: 'we have codeql running in github now... we are already doing an advanced codeql thing... I'm not sure about the statement that we don't have that running'): THE SLIP — the badges sitting priced the CodeQL badge as 'no receipt' from THE TREE ALONE, the wrong scope: the CodeQL receipt lives at THE PLATFORM LAYER (Settings > Advanced Security > Code scanning), the collaborator's surface, the same class as the trusted-publisher config and the direnv cure (FR-MEM-0012's file/environment distinction — the config receipt theirs, my fetches partially blind to the platform's dynamic tabs). THE PRICED STATE: the drift clean (main == origin at e4ce12f, NO codeql.yml on the branch) — the enabled form is DEFAULT SETUP (the platform-managed CodeQL: no workflow file, no Actions runs — the 51-run list all ci/release pairs), the results landing at Security > Code scanning (my extractor rendering that tab incompletely — the 404 and the unrendered section the instruments' limits, named honestly, never the config's absence). THE BADGE'S CLAIMS-EVIDENCE STATE: (1) the CONFIG receipt STANDS (the collaborator's act, priced); (2) the SCAN receipt (a completed analysis, the alerts state) pending — likely the first scan in flight or completed at the tab my fetches can't render; (3) THE BADGE FORM'S DEPENDENCE: default setup carries NO workflow file, so the conventional workflow-badge URL (codeql.yml/badge.svg) DOES NOT APPLY — the default-setup badge's form is the open question (the code-scanning widget's badge, a shields endpoint, or the badge declining on form alone). THE LAW REAFFIRMED: no badge before its receipt — and the receipt's SCOPE taught again: the platform layer is a receipt-home my tree-side instruments must price as a first-class source, never as an absence.",
       "ruled_at": "2026-11-29",
       "why": "the collaborator's correction recorded same-turn — the convenor's own claims-evidence slip named honestly (the wrong scope: the tree alone, missing the platform layer — FR-MEM-0012's lesson taught to the convenor itself this time), the state priced from the drift + the fetches' limits named, the badge question routed to its two receipts"
+    },
+    {
+      "what": "set-route-status {\"from\": \"executing\", \"status\": \"done\"}",
+      "ruled_at": "2026-11-29",
+      "why": "junro route-op provenance stamp (design-spec §6: every route op stamps actor, timestamp, and arguments into the route's amendments)",
+      "actor": "shinko",
+      "timestamp": "2026-11-29T16:15:01Z",
+      "op": "set-route-status"
     }
   ],
   "structure": [
