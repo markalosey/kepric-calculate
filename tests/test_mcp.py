@@ -389,6 +389,47 @@ def test_call_tool_refusal_doctrine() -> None:
         assert message.startswith(_WRAPPER_PREFIX)
 
 
+def test_call_tool_operand_token_redaction() -> None:
+    """Test the operand-token redaction class at the seam — the U3 arc's datum
+    pinned per the class: a path-like or URL-like operand in the REFUSED block's
+    Found line token-redacted at the wire, '/etc/passwd' → '<path>' and
+    'https://example.com' → '<url>' (kepric_add's a operand — the two traced
+    pattern classes the smoke's existing containment never covered: a='abc'
+    matching no redaction pattern, that alphanumeric lane's scope standing at
+    test_call_tool_refusal_doctrine). The redaction is FRAMEWORK-OWNED, running
+    inside OunceMCP's classify (redact() at ouncemcp/core/errors.py, the URL
+    and PATH patterns), outside our package — the engine's bytes intact
+    underneath (run_op's stderr the unmangled carriage, the engine-layer bytes
+    pinned at test_add_refusal_doctrine_bytes). The lane is ERROR-ONLY: the
+    success lane never redacted — the smoke's identity tests proving it (the
+    trace line rides the wire byte-verbatim; only the REFUSED block's message
+    passes through redact); the upstream ask (the doctrine's byte-verbatim
+    carriage through the wire) rides the 1.0 watch — OunceMCP pinned at
+    1.0.0rc3. Both calls isError True; the extracted message asserting per
+    case: the Expected head (REFUSED + the type-contract line), the TOKEN form
+    PRESENT — the redaction's receipt, the token standing exactly where the
+    operand stood in the Found line, the raw operand REMOVED by the framework
+    (never in the message), the doctrine's non-redacted parts carried (the
+    Found tail, the full Next-action line), and never a traceback."""
+    for operand, token in (("/etc/passwd", "<path>"), ("https://example.com", "<url>")):
+        result = asyncio.run(mcp_server.call_tool("kepric_add", {"a": operand, "b": "3"}))
+        assert _error_flag(result) is True
+        message, native_shape = _extract_text(result)
+        # The doctrine's non-redacted parts, byte-contained at the wire (the
+        # framework's redact flattens the newlines; the lines' text intact):
+        assert "REFUSED" in message
+        assert "Expected: a as a number (as a string) — the type contract" in message
+        # The redaction's receipt — the token standing exactly where the
+        # operand stood (the quotes and the tail the engine's own bytes), the
+        # raw operand removed by the framework:
+        assert f"Found: a='{token}' — a non-numeric string (prose, not a number)" in message
+        assert operand not in message
+        assert "Next-action: pass a as a number — arithmetic and counting only, never prose" in message
+        assert "Traceback (most recent call last)" not in message
+        if native_shape:
+            assert message.startswith(_WRAPPER_PREFIX)
+
+
 def test_call_tool_factorial_escape_envelope() -> None:
     """Test the escape envelope at the seam — kepric_factorial with n='2000'
     (wave 1's receipt: the 5736-digit result over the 4300-digit int-to-str cap
