@@ -11,21 +11,13 @@ tool).
 
 THE FORM (the S603 fixed-argv subprocess battery, the U-5 seat-composed
 precedent): every row fires the engine as a subprocess — subprocess.run over
-[sys.executable, -m, kepric_calculate, the op, the --flag=value argv] — and
+[sys.executable, -m kepric_calculate, the op, the --flag=value argv] — and
 asserts stdout BYTES. The positive rows build the expected trace line by
 json.dumps of the expected {"op","args","result"} object, reproducing the
 engine's exact bytes (the compact shape, the raw flag values as sent, the
 int coercion at result — 4, never 4.0); the refusal rows pin the doctrine
 shape (exit 1, stdout byte-empty, REFUSED / Expected / Found / Next-action
 on stderr — never a traceback).
-
-THE PORT/KAT ADAPTATION (2026-11-28): the battery was born at hikari's birth
-home (scripts/calculate.py — a path that never existed at this tree); the
-invocation alone adapts to the installed artifact — python -m kepric_calculate
-(__main__.py → main(): the shipped parse path, cwd-independent, no PATH
-dependence) — the rows, the expected bytes, the assertions, the refusal
-signatures verbatim (bytes verbatim, location adapted — the same class as
-the engine's location adaptation at the port).
 
 THE HONEST BOUNDARY (FR-MEM-0488): the wrapper channel (the calculate tool
 at the seat) serves main's stale engine — this battery's subprocess fire IS
@@ -43,6 +35,20 @@ stdlib call the engine makes, the same platform) — the byte-assert held,
 the libm byte the engine's own determinism domain. A future platform
 divergence at any remaining literal row is the venv-pair metadata's
 RE-BASELINE EVENT (Q3's ruling).
+
+THE PORT/KAT ADAPTATION (this tree — kepric-calculate): the battery born at
+hikari's tree (the birth-home paths named above — scripts/calculate.py at
+the tool-ambiguity-reduction worktree — never existed here); the rows,
+assertions, and expected bytes VERBATIM, only the invocation constants
+adapted: _fire → [sys.executable, -m, "kepric_calculate", *argv] (the
+installed artifact, cwd-independent); ENGINE → src/kepric_calculate/engine.py
+(this tree's engine home — the floor's ruff/pyright subject, the legs
+re-pointed via the constants, the filesAnalyzed guard byte-untouched). The
+cure rows' copy (the collaborator's hand, 2026-11-29): hikari's 100-row KAT
+copied whole over this battery — the 13 cure rows (the emission-cap class,
+the wall pair, the parse doors, the deep-nesting pair) riding verbatim; the
+same adaptation class applied again — the invocation adapted, the rows
+verbatim.
 """
 
 from __future__ import annotations
@@ -62,14 +68,11 @@ from typing import Any
 import pytest
 
 ROOT = Path(__file__).resolve().parents[1]
-# The port/kat adaptation's engine home: this tree's engine SOURCE (the
-# birth-home scripts/calculate.py never existed here) — _fire targets the
-# installed artifact via -m below; the floor's lint legs target this file.
 ENGINE = ROOT / "src" / "kepric_calculate" / "engine.py"
 
 
 def _fire(*argv: str) -> subprocess.CompletedProcess[bytes]:
-    """The S603 fixed-argv fire — [sys.executable, -m, kepric_calculate, the op, the flags]."""
+    """The S603 fixed-argv fire — [sys.executable, -m kepric_calculate, the op, the flags]."""
     return subprocess.run([sys.executable, "-m", "kepric_calculate", *argv], capture_output=True, check=False)
 
 
@@ -251,6 +254,17 @@ _REFUSALS: list[tuple[tuple[str, ...], tuple[str, ...]]] = [
         ),
     ),
     (("shuffle", "--values=[]", "--seed=1"), ("an empty array",)),
+    # THE EMISSION-CAP CURE (the standing ask, amendment 19; kepric-calculate's
+    # security receipts): the doctrine block at the big-integer boundary, never
+    # a traceback — the pre-gate's door, the belt's OverflowError arm, the band
+    # row, the wall's far side.
+    (("factorial", "--n=2000"), ("past the 4300-digit emission cap", "log-space lane")),
+    (("power", "--a=10", "--b=10000"), ("past the 4300-digit emission cap",)),
+    (("factorial", "--n=9223372036854775808"), ("past the 4300-digit emission cap",)),
+    (("power", "--a=1e10", "--b=400"), ("the representable emission range",)),
+    (("combination", "--n=100000", "--k=50000"), ("past the 4300-digit emission cap", "log-space lane")),
+    (("power", "--a=2", "--b=14285"), ("past the 4300-digit emission cap",)),
+    (("power", "--a=10", "--b=4300"), ("Exceeds the limit (4300 digits)", "log-space lane")),
 ]
 
 
@@ -402,9 +416,7 @@ def test_the_floor_ruff_and_pyright_zero_and_zero() -> None:
     The kensho pack carries no lint tool (FR-MEM-0434's class), so the floor
     rides the same fixed-argv subprocess form: ruff check under the tree's
     [tool.ruff] config; pyright --outputjson with the filesAnalyzed guard
-    (the 0-files false-clean class, RN-TLDH-05) at the engine and this file
-    (the port/kat adaptation: the engine src/kepric_calculate/engine.py, the
-    battery tests/test_kat.py — the birth-home legs re-pointed).
+    (the 0-files false-clean class, RN-TLDH-05) at the engine and this file.
     """
     battery = Path(__file__).resolve()
     ruff = shutil.which("ruff") or str(Path(sys.executable).parent / "ruff")
@@ -430,3 +442,66 @@ def test_the_floor_ruff_and_pyright_zero_and_zero() -> None:
     assert summary["errorCount"] == 0, typed.stdout
     assert summary["warningCount"] == 0, typed.stdout
     assert summary["informationCount"] == 0, typed.stdout
+
+
+def test_the_wall_positive_at_cap() -> None:
+    """power 2^14284 — the wall's positive: the maximal legal emission (4300 digits)."""
+    _assert_trace(
+        ("power", "--a=2", "--b=14284"),
+        {"op": "power", "args": {"a": "2", "b": "14284"}, "result": 2**14284},
+    )
+
+
+def test_the_sum_catch() -> None:
+    """sum [5*10^4299 x2] — the emission catch (the values-carried lane's only guard)."""
+    _assert_refused(
+        ("sum", "--values=" + json.dumps([5 * 10**4299, 5 * 10**4299])),
+        "Exceeds the limit (4300 digits)",
+    )
+
+
+def test_the_json_parse_door() -> None:
+    """sum with a 4302-digit literal — the parse door (the cap inside json.loads)."""
+    _assert_refused(
+        ("sum", "--values=[" + "1" + "0" * 4301 + "]"),
+        "value has 4302 digits",
+    )
+
+
+def test_the_scalar_parse_door() -> None:
+    """factorial at a 4301-digit literal — the int(text) door (the interpreter-wide cap)."""
+    _assert_refused(
+        ("factorial", "--n=" + "1" + "0" * 4300),
+        "Exceeds the limit (4300 digits)",
+    )
+
+
+def test_the_safe_depth_nest() -> None:
+    """sum at a 100-deep nest — the element-type refusal, refused-clean on the whole matrix."""
+    _assert_refused(
+        ("sum", "--values=" + "[" * 100 + "1" + "]" * 100),
+        "carries a non-number element",
+    )
+
+
+def test_the_deep_nest_catch() -> None:
+    """sum at a 5000-deep nest — the union assertion (FR-MEM-0501): never a traceback.
+
+    Past the floor versions' C-scanner recursion counter with 5x margin: the
+    Found serves either arm (the element-type refusal where the parse completes
+    on this platform; the nesting-bound doctrine where RecursionError fires) —
+    the union holds at ANY matrix bound, never a pinned depth.
+    """
+    argv = ("sum", "--values=" + "[" * 5000 + "1" + "]" * 5000)
+    proc = _fire(*argv)
+    assert proc.returncode == 1, (argv, proc.stdout, proc.stderr)
+    assert proc.stdout == b"", (argv, proc.stdout)
+    text = proc.stderr.decode("utf-8")
+    assert text.startswith("REFUSED\n"), (argv, text)
+    assert "\nExpected: " in text, (argv, text)
+    assert "\nFound: " in text, (argv, text)
+    assert "\nNext-action: " in text, (argv, text)
+    assert "Traceback" not in text, (argv, text)
+    assert ("carries a non-number element" in text) or (
+        "values parseable within the engine's nesting bound" in text
+    ), text
