@@ -123,16 +123,27 @@ def run_op(op: str, args: dict[str, str]) -> tuple[int, str, str]:
 
     Purpose: the exact shipped parse path (the design's (e)) — argv composed as the CLI
     composes it, [op] + ["--flag=value", ...]; the engine's own main(argv) (engine.py:
-    1484-1533) under captured stdout/stderr; returns (exit_code, stdout_text,
-    stderr_text) — exit 0's stdout the trace line byte-verbatim, exit 1's stderr the
-    doctrine block byte-verbatim, argparse's exit-2 tail caught and converted to the
-    returned code (never a traceback; stdout byte-empty on every refusal — engine.py:
-    42-44's law held at this surface).
-    Refuses when: never here — the engine's own refusals ride through verbatim.
+    1499-1566) under captured stdout/stderr; returns (exit_code, stdout_text,
+    stderr_text) — the closed exit set 0|1|2|3 walked honestly (Q-refusal-error-split,
+    ruled C): exit 0's stdout the trace line byte-verbatim, exit 1's stderr the doctrine
+    block byte-verbatim (the repair lane), exit 3's stderr the ERROR envelope
+    byte-verbatim (the system-fault lane — the engine's total guard, engine.py:114-126
+    + 1565-1566), argparse's exit-2 tail caught and converted to the returned code —
+    the seam's latent drift case, unreachable-by-construction today (the input model
+    and the parser walk the same table in the same process — model-valid input implies
+    parser-valid argv): the wire's else lane (serve.py's handler) absorbs it into the
+    system-fault caste, never change-your-call (never a traceback; stdout byte-empty on
+    every nonzero exit — engine.py:42-44's law held at this surface).
+    Refuses when: never here — the engine's own refusals and errors ride through
+    verbatim.
     Re-run: deterministic — the same (op, args), the same returned bytes.
     Touches: nothing on disk — stdout and stderr captured in-memory.
     Provenance: the mcp design's (e) — the in-process dispatch (no spawn latency per
-    call; the direct-handler bypass priced out).
+    call; the direct-handler bypass priced out); the wire's ruling
+    (Q-refusal-error-split, ruled C, 2026-11-29) — the exit-3 distinction and the
+    exit-2 tail's latent-drift status truthed here; the caste mapping composed at
+    serve.py's handler (this module framework-neutral — the error classes never
+    imported here).
     """
     argv = [op] + [f"--{key}={value}" for key, value in args.items()]
     stdout_capture = io.StringIO()
