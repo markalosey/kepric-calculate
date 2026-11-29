@@ -36,7 +36,11 @@ traceback, never a leaked Python exception — and stdout stays byte-empty
 on every refusal.
 
 REFUSALS (the doctrine shape — REFUSED / Expected / Found / Next-action; the
-one refusal class a pure query can own):
+one refusal class a pure query can own; ONE BLOCK PER REFUSAL — the
+double-refusal cure, 2026-11-29: the parse layer's already-printed refusal
+raises _RefusedError and unwinds (main's catch exits 1 silent); a caller's outer
+block fires only on the shapes the parse layer was SILENT on — the 8-line
+double-refusal class dead):
   - a NON-NUMERIC a or b refuses naming the type contract (numbers, not
     prose — the ruled boundary).
   - a ZERO DIVISOR on divide refuses naming the mathematical impossibility
@@ -90,8 +94,19 @@ def _refuse(expected: str, found: str, next_action: str) -> int:
     return 1
 
 
+class _RefusedError(Exception):
+    """RefusedError — the already-printed refusal's unwind signal (the block printed
+    at the raise site; main's catch exits 1 silent — one block per refusal)."""
+
+
 def _parse_number(raw: str) -> int | float | None:
-    """Strict numeric parse — a number, or None (prose never passes)."""
+    """Strict numeric parse — a number, or None (prose never passes).
+
+    The over-cap integer literal refuses HERE (the cap block) and raises
+    _RefusedError — the already-refused shape never returns as None, so every
+    caller's outer refusal fires only on the silent None shapes (prose,
+    the out-of-range float): one block per refusal, never the double.
+    """
     text = raw.strip()
     if _INT_RE.fullmatch(text):
         try:
@@ -102,7 +117,7 @@ def _parse_number(raw: str) -> int | float | None:
                 found=str(exc),
                 next_action="pass a smaller operand, or route the chain through the log-space lane",
             )
-            return None
+            raise _RefusedError from exc
     if _FLOAT_RE.fullmatch(text):
         value = float(text)
         if math.isinf(value):
@@ -1237,8 +1252,11 @@ def _cmd_shuffle(args: argparse.Namespace) -> int:
     STRUCTURAL (any JSON elements — the presentation-draw class);
     the result is the permuted array (the list form).
     Refuses when: values is not a JSON array or is empty; the seed
-    is non-integer (the int contract).
-    (the seed refusal teaches the derive-seed route — the tool's own law)
+    is non-integer (refused at THIS door — the teaching block the single
+    print, the derive-seed route named: the tool's own law); an int-shaped
+    seed past the 4300-digit literal cap (the parse layer's cap block the
+    single print — the already-refused shape short-circuits silent, never
+    the double).
     Re-run: deterministic — same values+seed, same trace bytes.
     Touches: stdout only.
     Provenance: Q-CALC-EXPANSION Q4 + the purity ruling (2026-11-25):
@@ -1254,8 +1272,10 @@ def _cmd_shuffle(args: argparse.Namespace) -> int:
             found=f"values='{args.values}' — an empty array",
             next_action="pass a non-empty JSON array",
         )
-    seed = _require_int("seed", str(args.seed))
-    if seed is None:
+    # The shape pre-check — the non-integer seed refused at THIS door (the
+    # teaching block the single print); the int-shaped class rides _require_int
+    # (its cap block the single print, the short-circuit below silent).
+    if not _INT_RE.fullmatch(str(args.seed).strip()):
         return _refuse(
             expected=(
                 "seed as an integer (as a string) — the seed is REQUIRED: determinism "
@@ -1268,6 +1288,9 @@ def _cmd_shuffle(args: argparse.Namespace) -> int:
                 "(a run_id, a sitting's name) via derive-seed, then pass it here"
             ),
         )
+    seed = _require_int("seed", str(args.seed))
+    if seed is None:
+        return 1
     permutation = list(values)
     random.Random(seed).shuffle(permutation)
     return _emit_list("shuffle", args, permutation)
@@ -1443,7 +1466,9 @@ def main(argv: list[str] | None = None) -> int:
     doctrine-shaped at every unruled site (the float64-conversion
     subclass included); the masking risk named — a handler bug can
     present as a refusal, the KAT's rows the guard.
-    Refuses when: the handler raises the two classes; the site arms'
+    Refuses when: the handler raises the two classes; the parse layer
+    raises _RefusedError (the block ALREADY printed at the raise site — the
+    catch exits 1 silent, the double-refusal class dead); the site arms'
     bytes byte-identical, the doctrine the same.
     Re-run: deterministic — same argv, same bytes.
     Touches: stdout/stderr via the handlers.
@@ -1456,6 +1481,8 @@ def main(argv: list[str] | None = None) -> int:
     handler: Callable[[argparse.Namespace], int] = args.handler
     try:
         return handler(args)
+    except _RefusedError:  # the already-printed refusal — exit silent, one block per refusal
+        return 1
     except (ValueError, OverflowError) as exc:
         return _refuse(
             expected=(
