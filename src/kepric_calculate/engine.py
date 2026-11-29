@@ -124,12 +124,12 @@ def _emit(op: str, args: argparse.Namespace, result: int | float) -> int:
     Purpose: one JSON object per run — {"op","args","result"} — the raw
     flag values as sent (the exact invocation, re-runnable), the result
     coerced (integral floats to int), compact and timestamp-free.
-    Refuses when: never on shape — the inf guard only (the range refusal).
+    Refuses when: never on shape — the non-finite guard only (the range refusal).
     Re-run: deterministic — same inputs, same trace bytes.
     Touches: stdout only.
     Provenance: Q-CALC-EXPANSION Q1 (the collaborator's ruling, 2026-11-25).
     """
-    if isinstance(result, float) and math.isinf(result):
+    if isinstance(result, float) and not math.isfinite(result):
         return _refuse(
             expected="a representable result (a number the engine can print)",
             found="the result is infinite — outside the representable numeric range",
@@ -156,7 +156,7 @@ def _emit_pair(op: str, args: argparse.Namespace, values: tuple[float, float]) -
     result a TWO-ELEMENT ARRAY (the multi-value form: wilson's [lo,
     hi], chisquare's [statistic, df]); each element coerced (integral
     floats to int), compact and timestamp-free.
-    Refuses when: never on shape — the inf guard only (the range
+    Refuses when: never on shape — the non-finite guard only (the range
     refusal, per element).
     Re-run: deterministic — same inputs, same trace bytes.
     Touches: stdout only.
@@ -165,7 +165,7 @@ def _emit_pair(op: str, args: argparse.Namespace, values: tuple[float, float]) -
     """
     coerced = [_coerce_result(value) for value in values]
     for value in coerced:
-        if isinstance(value, float) and math.isinf(value):
+        if isinstance(value, float) and not math.isfinite(value):
             return _refuse(
                 expected="representable results (numbers the engine can print)",
                 found="a result element is infinite — outside the representable numeric range",
