@@ -22,10 +22,17 @@
 # at the publish job.
 on: push
 
+# THE TOKEN SCOPED (the CodeQL actions-leg finding's cure, 2026-11-29): contents: read the default for all jobs — a job's own block replacing it, never merging (publish: id-token: write alone).
+permissions:
+  contents: read
+
 jobs:
   build:
-    # No permissions block — the restricted default; id-token: write lives
-    # ONLY on the publish job (the corpus's scoping law).
+    # No permissions block — the workflow-level contents: read inherited (this
+    # job and test-the-wheel from the top-level block; the CodeQL actions-leg
+    # finding's cure, 2026-11-29); id-token: write lives ONLY on the publish
+    # job (its own block replacing the inheritance with id-token: write
+    # alone, never merging — the corpus's scoping law).
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6

@@ -37,6 +37,10 @@ on:
     branches: [main]
   pull_request:
 
+# THE TOKEN SCOPED (the CodeQL actions-leg finding's cure, 2026-11-29): contents: read — every ci job read-only against the repo.
+permissions:
+  contents: read
+
 jobs:
   test:
     # THE GATE JOB — the full suite (the KAT + the MCP smoke + the two pins)
