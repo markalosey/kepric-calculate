@@ -79,7 +79,7 @@ jobs:
       # the ruff thing". The cure here the same as ci.yml's: ruff and pyright
       # join the install set.
       - name: Install the built wheel with the mcp extra + pytest ruff pyright
-        run: python3 -m pip install "dist/kepric_calculate-0.1.0-py3-none-any.whl[mcp]" pytest ruff pyright
+        run: python3 -m pip install "dist/kepric_calculate-0.2.0-py3-none-any.whl[mcp]" pytest ruff pyright
       - name: Run the full suite against the installed wheel
         run: python3 -m pytest tests -q
 

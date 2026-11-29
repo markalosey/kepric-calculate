@@ -1,0 +1,14 @@
+<!-- regen: uv run python scripts/generation/kumi_views.py -->
+# Packet Report — records/version-bump
+
+**Route:** kepric-calculate-release (executing) | **Events:** 2 | **Reports:** 1
+
+## The packet's chain (ledger order)
+
+| # | Op | Actor | Timestamp |
+|---|---|---|---|
+| 1 | dispatch | shinko | 2026-11-29T15:22:25Z |
+| 2 | report | jikko | 2026-11-29T15:26:17Z |
+## Reported by jikko — 2026-11-29T15:26:17Z
+
+records/version-bump REPORT (jikko, 2026-11-29 — one act, three patches: the bump 2 files 2 hunks; the transient act composed-fired-deleted; the deletion; one patch refusal at the first send reversed atomically; zero findings at every apply; no store writes): A. THE BUMP: engine.py:102 __version__ = "0.1.0" → "0.2.0" (the code's single source, __init__ re-exporting transitively untouched); pyproject.toml:26 version = "0.1.0" → "0.2.0" (the dist-metadata literal); the pre-patch greps green (tests/ zero matches — no row pinning the version; README zero matches — the literal never named; the derived view carrying NO version literal — nothing to name, untouched). B. THE FIRED RECEIPT (live subprocess, the transient act's S603 form, deleted after): --version → exit 0, stdout b'kepric-calculate 0.2.0\n', stderr b'' — the console prog + the new literal, the trailing newline the version action's own. C. THE BARS: the suite 122 passed in 4.87s (the count's proof of the transient's deletion); ruff whole-tree All checks passed!; pyright 0 errors 0 warnings 0 informations; the zero-ignore census zero hits. D. THE FINDINGS: (1) THE WORKFLOW WHEEL-FILENAME PINS — ci.yml:132 + release.yml:82 carrying 0.1.0 inside the wheel filename (the exact-filename-never-a-glob law) — both stale after the bump, the next CI fire failing at the install step; THE RIDER COMPOSED AND LANDED SAME-SITTING (both pins → 0.2.0, the post-patch grep zero matches for the old filename, the exact-filename form held); (2) THE UV.LOCK RE-RESOLVED BY THE CHANNEL (the version-flag act's fired bars running uv run against the changed pyproject — the lock's own machinery re-syncing: version = "0.2.0" at :723, the editable source, the single ouncemcp extra pin, the dev group unchanged — a version-only delta; NO seat hand touched it; the collaborator's remaining hand RE-SHAPED to confirming the lock state at the sitting, the receipt priced at the verify); (3) the engine's provenance comment read, truthed, untouched (the act-time cite shifted by the docstring act's growth — the current :98-101; its 'the bump rides the records stage' clause landed true). E. NOT DONE: the workflows' fix composed as the rider (named above, landed); README untouched (nothing owed); the derived view untouched; no store writes. THE DISK THE TRUTH: 0.2.0 at exactly the two composed literals, the fired receipt proving the flag reads it, the standing 122 corroborating nothing else moved.
