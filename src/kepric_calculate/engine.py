@@ -426,6 +426,38 @@ def _gate_power(args: argparse.Namespace, a: int | float, b: int | float) -> int
     return None
 
 
+_BINOM_TEST_EXACT_CEILING = 10000
+
+
+def _gate_binom_test(args: argparse.Namespace, n: int) -> int | None:
+    """Refuse binom-test's exact-int lane past the compute-cost ceiling BEFORE the tail walk (the pre-gate).
+
+    Purpose: the p = 0.5 tail sums are exact ints — no overflow belt
+    ever catches the huge-n walk (the k=0/n=10^7 class never
+    terminates), so the ceiling on n is the one door: the walk n+1
+    terms, each a comb up to ~0.3*n digits (n = 10^4 the seconds
+    class, n = 10^5 the hours, n = 10^7 the years); the general-p
+    lane ungated — its float64 comb overflow refuses fast at the
+    huge-n boundary (the belt at the handler).
+    """
+    if n <= _BINOM_TEST_EXACT_CEILING:
+        return None
+    return _refuse(
+        expected=(
+            f"a computable exact-int binomial tail "
+            f"(n within the compute-cost ceiling: n <= {_BINOM_TEST_EXACT_CEILING})"
+        ),
+        found=(
+            f"n='{args.n}' — the exact-int tail walk prices n+1 terms (each a comb up to "
+            "~0.3*n digits), past the compute-cost ceiling"
+        ),
+        next_action=(
+            "pass the smaller n, or price the terms in log space (log-combination + log), "
+            "or the normal approximation (normal-cdf)"
+        ),
+    )
+
+
 def _require_enum(raw: str, legal: tuple[str, ...], name: str) -> str | None:
     """The enum flag's value gate — a legal token, or None."""
     text = raw.strip()
@@ -876,20 +908,31 @@ def _cmd_wilson(args: argparse.Namespace) -> int:
 def _cmd_binom_test(args: argparse.Namespace) -> int:
     """binom-test — the exact binomial tail probability of k in n at p.
 
-    Purpose: P(X >= k | n, p) one-sided; two-sided = 2*min(upper
-    tail, lower tail) capped at 1. At p = 0.5 the tail sums run in
-    EXACT arbitrary-precision ints (sum C(n, j) over the tail; the
-    final division the only float); at general p in float terms
-    (each term <= 1; tail underflow contributes 0).
+    Purpose: P(X >= k | n, p) one-sided; two-sided = the likelihood
+    method — the sum of P(X = j) over ALL j with P(X = j) <= P(X =
+    k), capped at 1 (the exact two-sided standard; the old doubling
+    2*min(upper, lower) gone at 0.2.0 — the anticonservative class
+    dead). At p = 0.5 the probabilities run in EXACT
+    arbitrary-precision ints (the set {j : C(n, j) <= C(n, k)}
+    summed; the final division the only float — provably the
+    doubling's equal at every k, the center overcount gone); at
+    general p in float terms (each term <= 1; tail underflow
+    contributes 0).
     Refuses when: k or n is non-integer; k < 0; n < 0; k > n; p is
     non-numeric or outside [0, 1]; sided outside {two, one}; the
-    general-p conversion overflows (the large-m boundary — the
-    log-space lane is the honest route there).
+    exact-int lane's n past the compute-cost ceiling (the pre-gate:
+    the walk n+1 terms, each a comb up to ~0.3*n digits — the
+    k=0/n=10^7 class never entering the loop); the general-p
+    conversion overflows (the large-m boundary — the log-space lane
+    is the honest route there).
     Re-run: deterministic — same k+n+p+sided, same trace bytes.
     Touches: stdout only.
     Provenance: Q-CALC-EXPANSION Q2 (the collaborator's ruling,
     2026-11-25) — the COMPOSITE ruled in (the sign test, the power
-    ladder, the class bars).
+    ladder, the class bars); the genesis sitting's ruling
+    (2026-11-29, amendment #3 — the likelihood standard at 0.2.0:
+    the doubling gone, the anticonservative class dead, the
+    pre-gate priced).
     """
     k = _require_int("k", str(args.k))
     if k is None:
@@ -911,23 +954,35 @@ def _cmd_binom_test(args: argparse.Namespace) -> int:
             next_action="pass 0 <= k <= n, n >= 0, and p in [0, 1]",
         )
     if p == 0.5:
-        upper = sum(math.comb(n, j) for j in range(k, n + 1))
+        doomed = _gate_binom_test(args, n)
+        if doomed is not None:
+            return doomed
         if sided == "one":
+            upper = sum(math.comb(n, j) for j in range(k, n + 1))
             return _emit("binom-test", args, upper / (2**n))
-        lower = sum(math.comb(n, j) for j in range(0, k + 1))
-        return _emit("binom-test", args, min(1.0, 2 * min(upper, lower) / (2**n)))
+        weights = [math.comb(n, j) for j in range(n + 1)]
+        qualifying = sum(w for w in weights if w <= weights[k])
+        return _emit("binom-test", args, min(1.0, qualifying / (2**n)))
+    if sided == "one":
+        try:
+            upper = sum(math.comb(n, j) * p**j * (1 - p) ** (n - j) for j in range(k, n + 1))
+        except OverflowError:
+            return _refuse(
+                expected="a representable exact-int tail (the general-p float terms fit float64)",
+                found=(f"n='{args.n}' — the binomial coefficients overflow float64 at general p"),
+                next_action="the log-space lane is the large-m route (log-combination + log-beta)",
+            )
+        return _emit("binom-test", args, upper)
     try:
-        upper = sum(math.comb(n, j) * p**j * (1 - p) ** (n - j) for j in range(k, n + 1))
+        pmf = [math.comb(n, j) * p**j * (1 - p) ** (n - j) for j in range(n + 1)]
     except OverflowError:
         return _refuse(
             expected="a representable exact-int tail (the general-p float terms fit float64)",
             found=(f"n='{args.n}' — the binomial coefficients overflow float64 at general p"),
             next_action="the log-space lane is the large-m route (log-combination + log-beta)",
         )
-    if sided == "one":
-        return _emit("binom-test", args, upper)
-    lower = sum(math.comb(n, j) * p**j * (1 - p) ** (n - j) for j in range(0, k + 1))
-    return _emit("binom-test", args, min(1.0, 2 * min(upper, lower)))
+    qualifying = sum(m for m in pmf if m <= pmf[k])
+    return _emit("binom-test", args, min(1.0, qualifying))
 
 
 def _emit_list(op: str, args: argparse.Namespace, values: list[object]) -> int:

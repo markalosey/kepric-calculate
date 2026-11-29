@@ -169,7 +169,12 @@ _TIER_1B: list[tuple[tuple[str, ...], dict[str, Any]]] = [
 ]
 
 # ASK D — the composites: binom-test's exact-int lane (the KAT headline byte-asserted);
-# wilson's positive and the general-p one-sided atom are the derived rows below.
+# the p=0.5 proof named (the 0.2.0 likelihood re-baseline's row-comment): the set
+# {j : C(n,j) <= C(n,k)} is exactly the mirror pair {j <= n-k} and {j >= k}, its sum
+# 2*min(upper,lower) at every k (the even center's raw overcount 1.0 both ways) —
+# the likelihood method reproduces the doubling's standing receipts byte-for-byte;
+# the k=11 center and k=0 edge rows the proof's own pins; wilson's positive and the
+# general-p one-sided atom are the derived rows below.
 _COMPOSITES: list[tuple[tuple[str, ...], dict[str, Any]]] = [
     (
         ("binom-test", "--k=12", "--n=22", "--p=0.5", "--sided=two"),
@@ -182,6 +187,14 @@ _COMPOSITES: list[tuple[tuple[str, ...], dict[str, Any]]] = [
     (
         ("binom-test", "--k=0", "--n=0", "--p=0.5", "--sided=two"),
         {"op": "binom-test", "args": {"k": "0", "n": "0", "p": "0.5", "sided": "two"}, "result": 1},
+    ),
+    (
+        ("binom-test", "--k=11", "--n=22", "--p=0.5", "--sided=two"),
+        {"op": "binom-test", "args": {"k": "11", "n": "22", "p": "0.5", "sided": "two"}, "result": 1},
+    ),
+    (
+        ("binom-test", "--k=0", "--n=22", "--p=0.5", "--sided=two"),
+        {"op": "binom-test", "args": {"k": "0", "n": "22", "p": "0.5", "sided": "two"}, "result": 4.76837158203125e-07},
     ),
 ]
 
@@ -229,6 +242,10 @@ _REFUSALS: list[tuple[tuple[str, ...], tuple[str, ...]]] = [
     (
         ("binom-test", "--k=1000", "--n=2000", "--p=0.3", "--sided=two"),
         ("overflow float64 at general p", "log-space lane"),
+    ),
+    (
+        ("binom-test", "--k=0", "--n=10001", "--p=0.5", "--sided=one"),
+        ("compute-cost ceiling", "log-combination", "normal-cdf"),
     ),
     (("binom-test", "--k=12", "--n=22", "--p=0.5", "--sided=bogus"), ("outside the legal vocabulary",)),
     (("binom-test", "--k=12", "--n=22", "--p=1.5", "--sided=two"), ("outside the binomial domain",)),
@@ -328,6 +345,46 @@ def test_binom_test_general_p_one_sided() -> None:
     _assert_trace(
         ("binom-test", "--k=17", "--n=22", "--p=0.75", "--sided=one"),
         {"op": "binom-test", "args": {"k": "17", "n": "22", "p": "0.75", "sided": "one"}, "result": expected},
+    )
+
+
+def test_binom_test_general_p_two_sided_likelihood() -> None:
+    """binom-test 8 22 0.3 two — the likelihood method's re-baselined asymmetric case
+    (the qualifying set {0..4, 8..22}: P(X=5) > P(X=8), the mode at 6 excluded); the
+    exact rational over 10^22 corroborating — the standard 0.493298074938894 vs the
+    old doubling's 0.6574986469808792 (the re-baseline's named delta; the expected
+    derives in-process, the platform law at FR-MEM-0501)."""
+    pmf = [math.comb(22, j) * 0.3**j * (1 - 0.3) ** (22 - j) for j in range(23)]
+    expected = sum(m for m in pmf if m <= pmf[8])
+    exact = (
+        sum(math.comb(22, j) * 3**j * 7 ** (22 - j) for j in range(5))
+        + 10**22
+        - sum(math.comb(22, j) * 3**j * 7 ** (22 - j) for j in range(8))
+    ) / 10**22
+    assert abs(expected - exact) < 1e-12
+    _assert_trace(
+        ("binom-test", "--k=8", "--n=22", "--p=0.3", "--sided=two"),
+        {"op": "binom-test", "args": {"k": "8", "n": "22", "p": "0.3", "sided": "two"}, "result": expected},
+    )
+
+
+def test_binom_test_anticonservative_class_dead() -> None:
+    """binom-test 4 22 0.3 two — the anticonservative class dead (the 0.2.0 ruling):
+    the old doubling's 0.3290975028969076 UNDERSTATED the exact standard
+    0.35100613024446287 at k=4 (the dangerous direction — a statistics tool never
+    understating a p-value); the likelihood sum the standard's equal."""
+    pmf = [math.comb(22, j) * 0.3**j * (1 - 0.3) ** (22 - j) for j in range(23)]
+    expected = sum(m for m in pmf if m <= pmf[4])
+    exact = (
+        sum(math.comb(22, j) * 3**j * 7 ** (22 - j) for j in range(5))
+        + 10**22
+        - sum(math.comb(22, j) * 3**j * 7 ** (22 - j) for j in range(9))
+    ) / 10**22
+    assert abs(expected - exact) < 1e-12
+    assert expected > 0.3290975028969076  # the old understatement never again
+    _assert_trace(
+        ("binom-test", "--k=4", "--n=22", "--p=0.3", "--sided=two"),
+        {"op": "binom-test", "args": {"k": "4", "n": "22", "p": "0.3", "sided": "two"}, "result": expected},
     )
 
 
