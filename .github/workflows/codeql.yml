@@ -14,7 +14,7 @@
 #   name's drop, the permissions' trim, the three pins + persist-credentials,
 #   the manual stub's drop, the comment layer.
 #
-# THE PURPOSE: CodeQL code scanning — the python engine + the ts wrappers + the actions code, weekly + on push/PR.
+# THE PURPOSE: CodeQL code scanning — the python engine + the actions code, weekly + on push/PR.
 #
 # THE PINS — checkout at v6's SHA: the in-hand receipt (ci.yml/release.yml's
 # pin, fetched at their sitting) — the v7 fetch OWED before any bump (the
@@ -43,16 +43,27 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        # THE THREE LEGS — the tree's three CodeQL surfaces: the actions leg
-        # scans the workflows themselves (.github/workflows), the
-        # javascript-typescript leg the ts wrappers (.opencode/tools), the
-        # python leg the engine (src/kepric_calculate). Every leg build-mode:
+        # THE TWO LEGS — the tree's two CodeQL surfaces: the actions leg
+        # scans the workflows themselves (.github/workflows), the python
+        # leg the engine (src/kepric_calculate). Every leg build-mode:
         # none — nothing compiled, no build ever run (the manual stub the
         # review priced out).
+        #
+        # THE DROPPED LEG — javascript-typescript (packet codeql/leg-fix,
+        # 2026-11-29): the first scan's exit-32 — "detected code written
+        # in JavaScript/TypeScript but could not process any of it." The
+        # mechanism: the JS/TS extractor's hidden-directory exclusion —
+        # CodeQL 2.21.4 changed the PYTHON extractor to extract hidden
+        # dirs, the JS/TS exclusion standing; the .ts wrappers under
+        # .opencode/ — a dot-directory — detected by the language service,
+        # skipped by the extractor's walk, the database empty. The drop
+        # priced: the wrappers generated surfaces — the derived-view law;
+        # the adversarial lens's hand-price clean — argv arrays, no
+        # eval/exec, expected 0 findings; the python leg covering the
+        # product, the actions leg the workflows — the js-ts leg the
+        # marginal one.
         include:
         - language: actions
-          build-mode: none
-        - language: javascript-typescript
           build-mode: none
         - language: python
           build-mode: none
