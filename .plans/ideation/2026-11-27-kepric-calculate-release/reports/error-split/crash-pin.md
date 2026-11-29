@@ -1,0 +1,14 @@
+<!-- regen: uv run python scripts/generation/kumi_views.py -->
+# Packet Report — error-split/crash-pin
+
+**Route:** kepric-calculate-release (executing) | **Events:** 2 | **Reports:** 1
+
+## The packet's chain (ledger order)
+
+| # | Op | Actor | Timestamp |
+|---|---|---|---|
+| 1 | dispatch | shinko | 2026-11-29T20:03:15Z |
+| 2 | report | jikko | 2026-11-29T20:07:48Z |
+## Reported by jikko — 2026-11-29T20:07:48Z
+
+error-split/crash-pin REPORT (jikko, 2026-11-29 — the crash pin act, complete, first fire on all instruments): THE FILE (NEW, one file, one act): tests/test_error_lane.py — 161 lines, composed through the patch tool as a create hunk (@@ -1,0 +1,161 @@, the count accepted first try). THE ROWS (4): test_crash_pin_typeerror_error_envelope — the seam (monkeypatch.setattr(engine, "_cmd_add", _crash)) provokes TypeError at the handler -> main returns 3, stderr byte-equal to the hardcoded four-line ERROR block (Found riding TypeError: boom verbatim), stdout byte-empty, no traceback; test_system_exit_passes_uncaught — an unknown op (["no-such-op"]) through the widened try raises SystemExit(2) from argparse, excinfo.value.code == 2, stdout byte-empty, "ERROR" not in err (the guard never intercepts); test_keyboard_interrupt_passes_uncaught — the patched handler raises KeyboardInterrupt -> pytest.raises catches it uncaught out of main, stderr byte-empty (never an envelope — except Exception blind to BaseException), stdout byte-empty; test_belt_precedence_valueerror_masquerades_refusal — the patched handler raises ValueError -> return 1, NOT 3; stderr byte-equal to the belt's full REFUSED block (the catch at :1548-1558 over _refuse's shape); "ERROR" not in err — the masquerade row pinning the catch order (the belt precedes the guard). THE BATTERY: the file alone 4 passed in 0.02s; the whole 126 passed in 6.54s (was 122 — the four new rows, nothing regressed). THE FLOOR: ruff all checks passed (zero findings; the three-block import form adjudicated green); pyright 0 errors, 0 warnings, 0 informations — zero-ignore held (the fixtures typed pytest.CaptureFixture[str] / pytest.MonkeyPatch, no ignore anywhere). CHOICES MADE: the belt's row byte-pins the full REFUSED block not just its header ("doctrine-shaped" read as full-block equality, the house precedent); the KeyboardInterrupt row asserts stderr byte-empty (stronger than no-envelope — nothing was written at all); the naming law held (_crash, _interrupt, _masquerade each the first word of their act-statement, each carrying the five-field docstring); the module docstring at the five-field law, the provenance naming Q-refusal-error-split. NOT DONE: engine.py untouched; the seam rows and the KAT lanes the NEXT increments, never bundled; the black-box channel for the crash class priced out by the ruling — the in-process seam the design's strategy.
