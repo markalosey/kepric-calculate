@@ -1,5 +1,13 @@
 #!/usr/bin/env python3
-"""calculate.py — the calculate composition's pure-query math engine (Q-CALC-1).
+"""engine.py — the calculate composition's pure-query math engine (Q-CALC-1).
+
+THE CANONICAL TRUTH (amendment #95, 2026-11-29 — the inversion's mark):
+the file's name is engine.py, its home THIS tree — the engine's canonical
+home since that amendment, published to PyPI as kepric-calculate; hikari
+a consumer from PyPI at the collaborator's word. THE BIRTH RECORD KEPT,
+never erased — Q-CALC-1 the dispatch's provenance, the history honest
+(the birth name calculate.py, the Leg B record below); this canonical
+line ADDED, never replacing it.
 
 Leg B of the calculate composition (dispatch the-engine-fix/calc-b,
 census-execution route, 2026-09-28, actor shinko — research+implementation):
@@ -65,10 +73,13 @@ EXPANSION PROVENANCE (Q-CALC-EXPANSION, ruled 2026-11-25): the six ops'
   updated here.
 
 Usage:
-    uv run python scripts/calculate.py <subcommand> [--flag=value ...]
+    kepric-calculate <op> --flags
+    python -m kepric_calculate <op> --flags
+    kepric-calculate --version
 
-Exit codes: 0 = the op succeeded (the number on stdout); 1 = a named
-refusal (fail-loud, on stderr); 2 = unusable invocation (argparse).
+Exit codes: 0 = the op succeeded (the number on stdout), or the version
+lane (--version exits 0 at the parse pass); 1 = a named refusal
+(fail-loud, on stderr); 2 = unusable invocation (argparse).
 """
 
 from __future__ import annotations
@@ -1322,7 +1333,7 @@ def _cmd_derive_seed(args: argparse.Namespace) -> int:
 
 def _build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
-        prog="calculate.py",
+        prog="kepric-calculate",
         description=(
             "pure-query arithmetic and counting (Q-CALC-1) — 30 "
             "deterministic ops (Q-CALC-1's six arithmetic and counting + "
@@ -1333,8 +1344,9 @@ def _build_parser() -> argparse.ArgumentParser:
     # --version at the parser's root, before the subparsers
     # (engine-patch/version-flag, 2026-11-29): the action exits 0 at the
     # parse pass — the required-subcommand check never reached; the output
-    # the standard 'prog version' form, the prog the birth name (calculate.py)
-    # until the docstring-truthing act truths it.
+    # the standard 'prog version' form, the prog the shipped console name
+    # (kepric-calculate — truthed at the docstring-truthing act, 2026-11-29;
+    # the birth name calculate.py the kept history at the module head).
     parser.add_argument("--version", action="version", version=f"%(prog)s {__version__}")
     subparsers = parser.add_subparsers(dest="subcommand", required=True, metavar="<subcommand>")
 

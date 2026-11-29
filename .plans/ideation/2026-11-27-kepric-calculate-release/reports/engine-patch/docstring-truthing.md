@@ -1,0 +1,14 @@
+<!-- regen: uv run python scripts/generation/kumi_views.py -->
+# Packet Report — engine-patch/docstring-truthing
+
+**Route:** kepric-calculate-release (executing) | **Events:** 2 | **Reports:** 1
+
+## The packet's chain (ledger order)
+
+| # | Op | Actor | Timestamp |
+|---|---|---|---|
+| 1 | dispatch | shinko | 2026-11-29T11:20:57Z |
+| 2 | report | jikko | 2026-11-29T11:54:22Z |
+## Reported by jikko — 2026-11-29T11:54:22Z
+
+engine-patch/docstring-truthing REPORT (jikko, 2026-11-29 — one file, one patch, three hunks, applied clean; plus the transient verification act composed-fired-deleted, the prior act's disclosed method followed exactly; the suite 121 passed in 4.67s — the exact expected count, the deletion's proof; ruff whole-tree All checks passed!; pyright 0 errors 0 warnings 0 informations; zero ignores): THE TRUTHINGS: (1+5) THE SELF-NAME + THE CANONICAL LINE (:2-10): the title truthed ('engine.py — ...' — word-substitution, Q-CALC-1 kept in the title, the birth record's head never erased) + THE ADDED BLOCK 'THE CANONICAL TRUTH (amendment #95, 2026-11-29 — the inversion's mark)': the file's name engine.py, its home THIS tree, canonical since amendment #95, published to PyPI as kepric-calculate, hikari a consumer at the collaborator's word; THE BIRTH RECORD KEPT, never erased — the canonical line ADDED, never replacing; the Leg B paragraph untouched below. (2) THE USAGE LINE (:75-78): the birth-home path retired — the three shipped forms (kepric-calculate <op> --flags / python -m kepric_calculate <op> --flags / kepric-calculate --version), corroborated at pyproject:81 + __main__.py's Re-run. (3) THE PROG (:1336): prog="calculate.py" → prog="kepric-calculate" (the shipped console name); the version-flag act's self-expiring comment truthed with it (:1347-1349 — the conservative-choice law: the code never lying about itself). (4) THE EXIT-CODES CLAUSE (:80-82): completed — exit 0 also the version lane. THE FIRED RECEIPTS (live subprocess, verbatim): --version → exit=0, stdout b'kepric-calculate 0.1.0\n', stderr b'' — the new console name; the unknown op → exit=2, the usage block carrying the new prog twice (the usage line + the error line), the exit-2 lane intact; the transient act (the KAT battery's own S603 form, receipts surfaced in pytest's warnings summary) fired then DELETED — the 121-count run the proof. THE PRE-PATCH GREPS: no test row pinning the prog, a usage block, or the docstring (verified before the patch); the KAT's refusal rows substring-based; no exit-2 rows in the suite. THE FINDINGS: none — the five-field shape preserved (word-substitutions + added lines, never a restructure); the mcp catalog's walk prog-blind (grepped — no .prog read in src). NOT DONE: the derived view untouched (the unmodified law); the README already truthed; the catalog's pre-existing line-drifted cites standing (the 0.2.0 backlog's named lane); no KAT rows (the rewalk's judgment); no store writes.
