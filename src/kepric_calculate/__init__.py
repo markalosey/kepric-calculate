@@ -10,8 +10,6 @@ emission's byte-identical local view, the PASS 35/35 receipt's chain;
 Q-package-organization's src-layout ruling.
 """
 
-__version__ = "0.1.0"
-
-from .engine import main
+from .engine import __version__, main
 
 __all__ = ["__version__", "main"]

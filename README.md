@@ -95,7 +95,7 @@ The error content reflects the caller's own argument: the only caller-supplied b
 - **Zero runtime dependencies** — `dependencies = []`: pure stdlib by law. The MCP surface rides the optional `[mcp]` extra; the core never imports it.
 - **Python >= 3.11, no upper bound** — the tested matrix: 3.11, 3.12, 3.13, 3.14; newer Pythons guarded loudly by the MCP surface's startup census (a breaking argparse caught at CI before any user, a loud refusal at import — never a silent wrong catalog).
 - **MIT licensed** — see [LICENSE](LICENSE).
-- **The version** — no `--version` flag ships; the version lives in the package metadata (`pip show kepric-calculate`) and the module attribute `kepric_calculate.__version__`.
+- **The version** — `kepric-calculate --version` (the `-m` form the same bytes); the module attribute `kepric_calculate.__version__` re-exports the single source at the engine; the package metadata carries it too (`pip show kepric-calculate`).
 - **30 ops** — arithmetic and counting, statistics, combinatorics, distribution, seeded permutation:
 
 | op | the operation |

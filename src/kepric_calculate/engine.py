@@ -84,6 +84,12 @@ import sys
 from collections.abc import Callable
 from typing import cast
 
+# The version's single source (engine-patch/version-flag, the sitting's
+# sixth increment, 2026-11-29): the literal lives ONCE here — the __init__
+# re-export and the --version flag both read it (the import direction the
+# same as main's — no cycle); the bump rides the records stage.
+__version__ = "0.1.0"
+
 _INT_RE = re.compile(r"[+-]?\d+")
 _FLOAT_RE = re.compile(r"[+-]?(\d+(\.\d*)?|\.\d+)([eE][+-]?\d+)?")
 
@@ -1324,6 +1330,12 @@ def _build_parser() -> argparse.ArgumentParser:
             "distribution, seeded permutation)"
         ),
     )
+    # --version at the parser's root, before the subparsers
+    # (engine-patch/version-flag, 2026-11-29): the action exits 0 at the
+    # parse pass — the required-subcommand check never reached; the output
+    # the standard 'prog version' form, the prog the birth name (calculate.py)
+    # until the docstring-truthing act truths it.
+    parser.add_argument("--version", action="version", version=f"%(prog)s {__version__}")
     subparsers = parser.add_subparsers(dest="subcommand", required=True, metavar="<subcommand>")
 
     for name, handler, help_text in (
