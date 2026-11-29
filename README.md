@@ -1,5 +1,5 @@
 # kepric-calculate
-[![CI](https://github.com/markalosey/kepric-calculate/actions/workflows/ci.yml/badge.svg)](https://github.com/markalosey/kepric-calculate/actions/workflows/ci.yml)
+[![CI](https://github.com/markalosey/kepric-calculate/actions/workflows/ci.yml/badge.svg)](https://github.com/markalosey/kepric-calculate/actions/workflows/ci.yml) [![PyPI](https://img.shields.io/pypi/v/kepric-calculate)](https://pypi.org/project/kepric-calculate/) [![Python](https://img.shields.io/pypi/pyversions/kepric-calculate)](https://pypi.org/project/kepric-calculate/) [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 
 To make every number carry its proof: zero-dependency arithmetic and statistics where the trace line {"op","args","result"} returns the provenance with the number, the refusals teach the route forward, and the same inputs always yield the same bytes.
 
