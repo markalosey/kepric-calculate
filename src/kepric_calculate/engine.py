@@ -18,9 +18,9 @@ surface exists to kill: FR-MEM-0068 (the member-seat arithmetic gap —
 derived numbers had no destination surface, so seats did inline math by
 hand or buried it in prose).
 
-THE RULED SHAPE — 30 deterministic ops (Q-CALC-1's six arithmetic and
+THE RULED SHAPE — 31 deterministic ops (Q-CALC-1's six arithmetic and
 counting + Q-CALC-EXPANSION's 24: statistics, combinatorics, distribution,
-seeded permutation),
+seeded permutation + the 0.4.0 inclusions' find-peaks),
 each a PURE QUERY:
   stateless      no store, no session, no sidecar, no lock — nothing mutates.
   actorless      no --actor anywhere; a query refuses nothing on the
@@ -64,13 +64,20 @@ double-refusal class dead):
     not a number).
   - a DOMAIN violation (the log's non-positive a, the ppf's q outside
     (0, 1), the chisquare's mismatched lengths or non-positive expected
-    cells, the shuffle's non-integer seed) refuses naming the domain
+    cells, the shuffle's non-integer seed, the find-peaks' array shorter
+    than three — no interior index can exist) refuses naming the domain
     (Q-CALC-EXPANSION Q4).
 
 EXPANSION PROVENANCE (Q-CALC-EXPANSION, ruled 2026-11-25): the six ops'
   grammar extends to 30 — the 24 statistical ops LANDED band by band (the
   staged sub-ask law, complete at this final band); the op-count prose
   updated here.
+INCLUSIONS PROVENANCE (the 0.4.0 ruling, 2026-12-14): the hidden-power
+  article's earned expansions, ruled risk-ascending — find-peaks LANDED
+  first (the strict interior local maxima, the indices-list emission; the
+  name Q-op-name-form's ruling: the engine's hyphen convention, the scipy
+  find_peaks concept the lineage); bootstrap and sobol the ruled next;
+  the census grows per landing (30 -> 31 here).
 
 Usage:
     kepric-calculate <op> --flags
@@ -1036,9 +1043,9 @@ def _emit_list(op: str, args: argparse.Namespace, values: list[object]) -> int:
     """Print the list trace line on stdout — the structural result form.
 
     Purpose: one JSON object per run — {"op","args","result"} — the
-    result an ARRAY of arbitrary JSON values (shuffle's permutation:
-    the structural class, never the numeric — no coercion, the values
-    as-is), compact and timestamp-free.
+    result an ARRAY of arbitrary JSON values (shuffle's permutation,
+    find-peaks' indices: the structural class, never the numeric — no
+    coercion, the values as-is), compact and timestamp-free.
     Refuses when: never on shape — the emission is structural.
     Re-run: deterministic — same inputs, same trace bytes.
     Touches: stdout only.
@@ -1346,14 +1353,61 @@ def _cmd_derive_seed(args: argparse.Namespace) -> int:
     return _emit("derive-seed", args, int.from_bytes(digest, "big"))
 
 
+def _cmd_find_peaks(args: argparse.Namespace) -> int:
+    """find-peaks — the interior local maxima of a JSON array of numbers.
+
+    Purpose: strict interior peaks — an index i (1 <= i <= n-2) with
+    values[i] > values[i-1] AND values[i] > values[i+1]; pure
+    comparison, ZERO new primitives; the emission the indices list
+    (the list form, _emit_list). THE METHOD FIXED: strict inequality —
+    a plateau is never a peak; the endpoints excluded — a peak needs
+    both neighbors; a monotone array at n >= 3 returns the empty
+    list, the well-defined empty answer, never a refusal.
+    Refuses when: values is not a JSON array, is empty, or carries a
+    non-finite or non-number element (the array and finiteness
+    contracts, _require_numeric_array's existing doctrine); the array
+    is shorter than three — no interior index can exist.
+    Re-run: deterministic — same values, same trace bytes.
+    Touches: stdout only.
+    Provenance: the 0.4.0 inclusion ruling (2026-12-14) — the
+    hidden-power article's find_peaks, priced and dispositioned first
+    of the three inclusions (find-peaks -> bootstrap -> sobol); the
+    contract keikaku's composition, the name Q-op-name-form's ruling
+    (the engine's hyphen convention).
+    """
+    values = _require_numeric_array(str(args.values), "find-peaks")
+    if values is None:
+        return 1
+    if len(values) < 3:
+        return _refuse(
+            expected=(
+                "a JSON array of at least three numbers (an interior index exists only at n >= 3 — "
+                "no peak can exist in a shorter array)"
+            ),
+            found=(
+                f"values='{args.values}' — an array of length {len(values)}, shorter than three "
+                "(no interior index can exist)"
+            ),
+            next_action=(
+                "pass a JSON array of at least three numbers — a peak needs both neighbors "
+                "(the endpoints are never peaks)"
+            ),
+        )
+    peaks: list[object] = []
+    for i in range(1, len(values) - 1):
+        if values[i] > values[i - 1] and values[i] > values[i + 1]:
+            peaks.append(i)
+    return _emit_list("find-peaks", args, peaks)
+
+
 def _build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
         prog="kepric-calculate",
         description=(
-            "pure-query arithmetic and counting (Q-CALC-1) — 30 "
+            "pure-query arithmetic and counting (Q-CALC-1) — 31 "
             "deterministic ops (Q-CALC-1's six arithmetic and counting + "
             "Q-CALC-EXPANSION's 24: statistics, combinatorics, "
-            "distribution, seeded permutation)"
+            "distribution, seeded permutation + the 0.4.0 inclusions' find-peaks)"
         ),
     )
     # --version at the parser's root, before the subparsers
@@ -1493,6 +1547,9 @@ def _build_parser() -> argparse.ArgumentParser:
     sub = subparsers.add_parser("derive-seed", help="the stable integer seed derived from a text handle")
     sub.add_argument("--text", required=True, help="the handle (any string)")
     sub.set_defaults(handler=_cmd_derive_seed)
+    sub = subparsers.add_parser("find-peaks", help="the interior local maxima of a JSON array — the indices list")
+    sub.add_argument("--values", required=True, help="the list (a JSON array of at least three finite numbers)")
+    sub.set_defaults(handler=_cmd_find_peaks)
     return parser
 
 

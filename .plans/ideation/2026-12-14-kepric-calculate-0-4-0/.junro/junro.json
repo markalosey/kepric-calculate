@@ -1,0 +1,418 @@
+{
+  "junro": {
+    "schema_version": "0.2",
+    "id": "kepric-calculate-0-4-0",
+    "title": "The 0.4.0 inclusions build — the hidden-power article's earned expansions shipped: find_peaks → bootstrap → sobol (the ruled disposition, risk-ascending), each op zero-dependency with the trace line its proof and same inputs the same bytes, the KAT rows landing with the code (the battery the gate), the parked candidates (CubicSpline + spline calculus, BCa) waiting at their named triggers",
+    "type": "build_route",
+    "methodology": "MPIR",
+    "instance": 1,
+    "status": "executing",
+    "worktree": "kepric-calculate",
+    "inputs": [
+      "THE DISPOSITION (the collaborator's ruling at the gate, 2026-12-14): the full set adopted — find_peaks → bootstrap → sobol ruled the 0.4.0-class inclusion ask (build order risk-ascending; bootstrap's seeded sampler the stack point for BCa and the future distribution-draw lane), CubicSpline + spline calculus and BCa parked RECOMMEND-LATER with their named triggers, RECOMMEND-AGAINST none — the evidence at .plans/ideation/2026-12-14-hidden-power-article-evaluation/reports/hidden-power/{corpus,surface-map,numeric-claims,fit-recommend}.md",
+      "THE MISSION LAWS: zero-dependency (pure stdlib Python — numpy/scipy/sympy never enter), every number carries its proof (the trace line {\"op\",\"args\",\"result\"}), same inputs yield the same bytes, the refusals teach (invalid inputs refuse loudly, never silently coerce) — the AGENTS.md purpose",
+      "THE GATE FACTS (live-verified this sitting): the CI gate is the 110-row KAT / 133-row battery; each new op lands its KAT rows (the fit-recommend projection priced 133 → 157–163 across the three ops)",
+      "THE BUILD DISCIPLINES (the ledger's lessons): single-fired store writes (FR-MEM-0004), hyphen-only ids everywhere (FR-MEM-0018), the dispatched seat files its own report (FR-MEM-0017), evidence rides the report events — the projection the evidence's home (the collaborator's evidence-in-report ruling), no seat carries a shell (FR-MEM-0021), the junro query lane dark until the content-index build (FR-MEM-0022 — receipts plus file-lane read-backs)"
+    ],
+    "composition_factors": {
+      "complexity": "full",
+      "risk_surface": "three new ops touching the deterministic core — float-path determinism at bootstrap's resampling and sobol's float emission, refusal coverage at the new op surfaces, the KAT rows landing with the code"
+    },
+    "members": {
+      "lead": "shinko",
+      "discover": "tansa",
+      "profile": "shindan",
+      "understand": "rikai",
+      "synthesize": "togo",
+      "assess": "hyoka",
+      "execute": "jikko",
+      "verify": "kensho",
+      "probe": "moho"
+    },
+    "structure": [
+      {
+        "id": "inclusions",
+        "purpose": "the three ruled ops built and landed with their KAT rows, in the ruled risk-ascending order — find-peaks FIRST (local-maxima detection over value sequences: pure comparison, zero new primitives, the list-form emission for the indices, the smallest KAT burden, the arc's confidence-builder, green immediately), bootstrap SECOND (seeded resampling over any carried statistic: the sampler on shuffle's own required-seed seam — the seed REQUIRED, no RNG-without-seed op enters the engine; the carried statistics the surface, mean and median first; the percentile CI — BCa parked; the B*n compute-cost ceiling at the door; the sampler the stack point for BCa and the future distribution-draw lane), sobol THIRD (low-discrepancy sequence generation: deterministic integer/bitwise arithmetic, ZERO entropy — no seed at all; exact power-of-two float bytes, platform-stable by construction; the engine's first value-GENERATING op; the direction-numbers table its one prerequisite — DATA not code, shipping in the source at a ruled d-ceiling, never a dependency) — every op zero-dependency, trace-line-proven, refusal-complete, same inputs same bytes, the count-census riders growing 30 -> 33 with each landing",
+        "entry_condition": "the disposition ruled (the collaborator's full-set adoption at the gate, 2026-12-14 — the fit-recommend's three RECOMMENDs taken, the order risk-ascending) + the route executing (the composition landed, the status set) + Q-op-name-form ruled (the find-peaks build's parser entry carries the ruled form — the convenor's sequencing at the first dispatch) + no collaborator hand blocking the build",
+        "increments": [
+          {
+            "id": "inclusions/find-peaks",
+            "owner": "jikko",
+            "gate": "inclusions-gate",
+            "revert": "one-increment",
+            "steps": [
+              {
+                "id": "peaks-build",
+                "executor": "deterministic",
+                "verification": "gate",
+                "member": "jikko",
+                "tool": "patch"
+              },
+              {
+                "id": "peaks-readback",
+                "executor": "semantic",
+                "verification": "assessment",
+                "member": "jikko"
+              }
+            ]
+          },
+          {
+            "id": "inclusions/bootstrap",
+            "owner": "jikko",
+            "gate": "inclusions-gate",
+            "revert": "one-increment",
+            "steps": [
+              {
+                "id": "bootstrap-build",
+                "executor": "deterministic",
+                "verification": "gate",
+                "member": "jikko",
+                "tool": "patch"
+              },
+              {
+                "id": "bootstrap-readback",
+                "executor": "semantic",
+                "verification": "assessment",
+                "member": "jikko"
+              }
+            ]
+          },
+          {
+            "id": "inclusions/sobol",
+            "owner": "jikko",
+            "gate": "inclusions-gate",
+            "revert": "one-increment",
+            "steps": [
+              {
+                "id": "sobol-build",
+                "executor": "deterministic",
+                "verification": "gate",
+                "member": "jikko",
+                "tool": "patch"
+              },
+              {
+                "id": "sobol-readback",
+                "executor": "semantic",
+                "verification": "assessment",
+                "member": "jikko"
+              }
+            ]
+          },
+          {
+            "id": "inclusions/verify",
+            "owner": "kensho",
+            "gate": "inclusions-gate",
+            "revert": "one-increment",
+            "steps": [
+              {
+                "id": "suite-fire",
+                "executor": "deterministic",
+                "verification": "gate",
+                "member": "kensho",
+                "tool": "test"
+              },
+              {
+                "id": "zero-dep-grep",
+                "executor": "deterministic",
+                "verification": "gate",
+                "member": "kensho",
+                "tool": "grep"
+              },
+              {
+                "id": "verify-record",
+                "executor": "semantic",
+                "verification": "assessment",
+                "member": "kensho"
+              }
+            ]
+          },
+          {
+            "id": "inclusions/assess",
+            "owner": "hyoka",
+            "gate": "inclusions-gate",
+            "revert": "one-increment",
+            "steps": [
+              {
+                "id": "surface-read",
+                "executor": "deterministic",
+                "verification": "gate",
+                "member": "hyoka",
+                "tool": "read"
+              },
+              {
+                "id": "assess-record",
+                "executor": "semantic",
+                "verification": "assessment",
+                "member": "hyoka"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "records-0-4-0",
+        "purpose": "the 0.4.0 version record lands + the arc's close — the bump at the single source engine.py:102 (the honest minor: additive — three ops included, no op removed or redefined) with the riders fresh (the records precedent's own finding composed forward: pyproject's dist-metadata literal, the wheel-filename pins at ci.yml + release.yml, the README's op-count claims truthed at 33, the AGENTS.md pack-routing row's growth through the scaffold regen — the standing regen chain, never a hand-edit — and the uv.lock re-resolution at the collaborator's hand, the no-shell law) — and the land through shinko's git[land] anchoring the whole arc at main (kepric-calculate has NO worktrees: the build wrote this tree's src/, the land the anchor), the route's fold riding the land's receipt",
+        "entry_condition": "inclusions-gate green — the three ops landed at the battery green with the mission laws held (zero-dependency grep-clean, the trace-line proof, same inputs same bytes, the refusals teaching, the parked candidates untouched); the riders' lines read fresh at the act, never composed stale — the 0.2.0 records precedent's own finding",
+        "increments": [
+          {
+            "id": "records-0-4-0/version-bump",
+            "owner": "jikko",
+            "gate": "records-0-4-0-gate",
+            "revert": "one-increment",
+            "steps": [
+              {
+                "id": "version-bump-patch",
+                "executor": "deterministic",
+                "verification": "gate",
+                "member": "jikko",
+                "tool": "patch"
+              },
+              {
+                "id": "version-readback",
+                "executor": "semantic",
+                "verification": "assessment",
+                "member": "jikko"
+              }
+            ]
+          },
+          {
+            "id": "records-0-4-0/verify",
+            "owner": "kensho",
+            "gate": "records-0-4-0-gate",
+            "revert": "one-increment",
+            "steps": [
+              {
+                "id": "suite-refire",
+                "executor": "deterministic",
+                "verification": "gate",
+                "member": "kensho",
+                "tool": "test"
+              },
+              {
+                "id": "riders-read",
+                "executor": "deterministic",
+                "verification": "gate",
+                "member": "kensho",
+                "tool": "read"
+              },
+              {
+                "id": "verify-record",
+                "executor": "semantic",
+                "verification": "assessment",
+                "member": "kensho"
+              }
+            ]
+          },
+          {
+            "id": "records-0-4-0/land",
+            "owner": "shinko",
+            "gate": "records-0-4-0-gate",
+            "revert": "one-increment",
+            "steps": [
+              {
+                "id": "arc-land",
+                "executor": "deterministic",
+                "verification": "gate",
+                "member": "shinko",
+                "tool": "git"
+              },
+              {
+                "id": "land-record",
+                "executor": "semantic",
+                "verification": "assessment",
+                "member": "shinko"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "gates": {
+      "inclusions-gate": {
+        "type": "assessment",
+        "conditions": [
+          "the battery green at the grown count — each op's KAT rows landing WITH its code (the priced targets: find-peaks ~6-8 rows, bootstrap ~10-12, sobol ~8-10; the battery 133 -> 157-163 at the close), the suite green whole (kensho verifies)",
+          "every op trace-line-proven and refusal-complete: the positives byte-asserted (the {\"op\",\"args\",\"result\"} line, the raw flag values as sent, the int coercion), every refusal domain carrying the ThreePart block (REFUSED / Expected / Found / Next-action, exit 1, stdout byte-empty, never a traceback) — find-peaks: the array shorter than three (no interior can exist) + the finiteness contract, both riding _require_numeric_array's existing doctrine, while a monotone length>=3 array returns the empty list (the well-defined empty answer); bootstrap: the missing seed (the teaching block, shuffle's own shape), B=0 / B*n past the compute ceiling, the statistic outside the vocabulary, the empty array, the n=1 degenerate; sobol: n=0, d=0, d past the direction-table ceiling, n*d past the compute ceiling (kensho verifies)",
+          "same inputs same bytes — the determinism law at all three: find-peaks pure comparison (no entropy, no float accumulation, no libm); bootstrap the controlled-entropy seam (the seed REQUIRED at the door — no RNG-without-seed op enters the engine; the same values+B+level+seed -> the same [lo, hi] bytes; the re-fire row pinned, shuffle's own form); sobol ZERO entropy (no seed at all — the exact dyadic rationals, the power-of-two division exact in float64, platform-stable bytes by construction) (kensho verifies)",
+          "zero-dependency grep-clean — numpy/scipy/sympy never enter (the mission law, the engine's identity): find-peaks pure comparison over the parsed array; bootstrap the stdlib seam shuffle already carries (random.Random(seed) — the S311 ruled seam) + the carried statistics' own stdlib calls; sobol integer/bitwise arithmetic + the direction-numbers table shipping as DATA in the source, never a dependency (kensho verifies)",
+          "the count-census riders true at every growth — the parser description's op-count string, the catalog's _EXPECTED_TOOL_COUNT, the README's op table: 30 -> 31 -> 32 -> 33 as each op lands, the startup census's drift guard never firing (kensho verifies)",
+          "the fixed-method law held at every new op — the method FIXED AND NAMED in the five-field docstring (the quantile precedent, engine.py:886), never flags or knobs: find-peaks strict interior local maxima (the plateau ruling named, the endpoints excluded); bootstrap's statistic vocabulary (mean and median first — the engine's own op names, the --form enum precedent) + the B*n compute-cost ceiling at the door (the binom-test pre-gate precedent's second application); sobol's unscrambled form + the direction-table ceiling named at the door — the refusals teaching their true routes, never silently coercing (hyoka assesses)",
+          "the parked candidates untouched — CubicSpline + spline calculus and BCa STAY PARKED: no increments, no code, no scope creep past the ruled disposition; their named triggers carried in the route's records (hyoka assesses)"
+        ]
+      },
+      "records-0-4-0-gate": {
+        "type": "assessment",
+        "conditions": [
+          "the version bumped honestly: 0.3.0 -> 0.4.0 at the single source engine.py:102 (the minor's reason: additive — three ops included, no op removed or redefined), __init__'s re-export untouched, the literal ONCE in src (kensho verifies)",
+          "the riders fresh (the 0.2.0/0.3.0 records precedent's own finding composed forward): pyproject's dist-metadata literal; the wheel-filename pins at ci.yml + release.yml carrying 0.4.0 (the exact-filename-never-a-glob law; the stale-filename grep zero); the README's op-count claims truthed at 33; the AGENTS.md pack-routing row's growth through the scaffold regen (the standing regen chain at the convenor's seat — the hikari-side source + the emission, never a hand-edit); the uv.lock re-resolution the collaborator's hand (the no-shell law — the lock never a wrapper target), its receipt priced at the verify (kensho verifies)",
+          "the suite green + the standing bars re-fired at the bumped tree: the battery all green (no row pinning the version literal — the KAT's --version row reads the single source, version-independent), ruff zero findings, pyright 0 errors 0 warnings 0 informations, zero ignores (kensho verifies)",
+          "the arc's close landed — the whole arc anchored at main through shinko's git[land] (kepric-calculate has NO worktrees: the build wrote this tree's src/, the land the anchor), the route's fold (the status set done) riding the land's receipt; the parked candidates carried forward at their named triggers, the honest boundary named (hyoka assesses)"
+        ]
+      }
+    },
+    "checkpoints": [],
+    "protocol": "v2.1",
+    "amendments": [
+      {
+        "what": "THE BIRTH: the store minted from the birth template — The 0.4.0 inclusions build — the hidden-power article's earned expansions shipped: find_peaks → bootstrap → sobol (the ruled disposition, risk-ascending), each op zero-dependency with the trace line its proof and same inputs the same bytes, the KAT rows landing with the code (the battery the gate), the parked candidates (CubicSpline + spline calculus, BCa) waiting at their named triggers",
+        "ruled_at": "2026-12-14",
+        "why": "the birth record — the founding directives and the founding data on the record before any leg fires",
+        "actor": "shinko",
+        "timestamp": "2026-12-14T18:14:30Z",
+        "op": "store-birth"
+      },
+      {
+        "what": "add-question {\"question\": \"Q-op-name-form\", \"text\": \"Q-op-name-form: What is the find_peaks op's engine-table name form — the symbol's home law, ruled before the first parser entry lands? THE FORK (the composition's census noticed it, priced it, never buried it): the ruled disposition and this store's own birth title name the op find_peaks (the underscore form — the article's own word, carried verbatim through the fit-recommend pricing), while the engine's own table carries an UNBROKEN hyphen convention across all seven multi-word ops (log-factorial, log-combination, log-beta, binom-test, normal-cdf, normal-ppf, derive-seed — the parser's subcommand, the catalog's tool record, the KAT's rows, the README's table all in the hyphen form; verified at the parser table, engine.py:1368-1495). THE PROPOSAL (keikaku's, the composition's recommendation): find-peaks — the engine-native form; the symbol's home is the engine's table and its convention is the law there (an underscored subcommand would be the engine's first, a silent divergence from its own surface); the disposition's find_peaks names the CONCEPT (the ruled order's word), never the symbol's byte form. bootstrap and sobol are single words — unaffected by the fork. THE RULING'S REACH: the find-peaks build's parser entry, its catalog record, its KAT rows, its README row — the build sequences behind the ruling (the inclusions stage's entry names it; the convenor's judgment at the first dispatch).\"}",
+        "ruled_at": "2026-12-14",
+        "why": "junro route-op provenance stamp (design-spec §6: every route op stamps actor, timestamp, and arguments into the route's amendments)",
+        "actor": "keikaku",
+        "timestamp": "2026-12-14T18:20:21Z",
+        "op": "add-question"
+      },
+      {
+        "what": "add-gate {\"conditions\": \"[\\\"the battery green at the grown count — each op's KAT rows landing WITH its code (the priced targets: find-peaks ~6-8 rows, bootstrap ~10-12, sobol ~8-10; the battery 133 -> 157-163 at the close), the suite green whole (kensho verifies)\\\", \\\"every op trace-line-proven and refusal-complete: the positives byte-asserted (the {\\\\\\\"op\\\\\\\",\\\\\\\"args\\\\\\\",\\\\\\\"result\\\\\\\"} line, the raw flag values as sent, the int coercion), every refusal domain carrying the ThreePart block (REFUSED / Expected / Found / Next-action, exit 1, stdout byte-empty, never a traceback) — find-peaks: the array shorter than three (no interior can exist) + the finiteness contract, both riding _require_numeric_array's existing doctrine, while a monotone length>=3 array returns the empty list (the well-defined empty answer); bootstrap: the missing seed (the teaching block, shuffle's own shape), B=0 / B*n past the compute ceiling, the statistic outside the vocabulary, the empty array, the n=1 degenerate; sobol: n=0, d=0, d past the direction-table ceiling, n*d past the compute ceiling (kensho verifies)\\\", \\\"same inputs same bytes — the determinism law at all three: find-peaks pure comparison (no entropy, no float accumulation, no libm); bootstrap the controlled-entropy seam (the seed REQUIRED at the door — no RNG-without-seed op enters the engine; the same values+B+level+seed -> the same [lo, hi] bytes; the re-fire row pinned, shuffle's own form); sobol ZERO entropy (no seed at all — the exact dyadic rationals, the power-of-two division exact in float64, platform-stable bytes by construction) (kensho verifies)\\\", \\\"zero-dependency grep-clean — numpy/scipy/sympy never enter (the mission law, the engine's identity): find-peaks pure comparison over the parsed array; bootstrap the stdlib seam shuffle already carries (random.Random(seed) — the S311 ruled seam) + the carried statistics' own stdlib calls; sobol integer/bitwise arithmetic + the direction-numbers table shipping as DATA in the source, never a dependency (kensho verifies)\\\", \\\"the count-census riders true at every growth — the parser description's op-count string, the catalog's _EXPECTED_TOOL_COUNT, the README's op table: 30 -> 31 -> 32 -> 33 as each op lands, the startup census's drift guard never firing (kensho verifies)\\\", \\\"the fixed-method law held at every new op — the method FIXED AND NAMED in the five-field docstring (the quantile precedent, engine.py:886), never flags or knobs: find-peaks strict interior local maxima (the plateau ruling named, the endpoints excluded); bootstrap's statistic vocabulary (mean and median first — the engine's own op names, the --form enum precedent) + the B*n compute-cost ceiling at the door (the binom-test pre-gate precedent's second application); sobol's unscrambled form + the direction-table ceiling named at the door — the refusals teaching their true routes, never silently coercing (hyoka assesses)\\\", \\\"the parked candidates untouched — CubicSpline + spline calculus and BCa STAY PARKED: no increments, no code, no scope creep past the ruled disposition; their named triggers carried in the route's records (hyoka assesses)\\\"]\", \"gate\": \"inclusions-gate\", \"type\": \"assessment\"}",
+        "ruled_at": "2026-12-14",
+        "why": "junro route-op provenance stamp (design-spec §6: every route op stamps actor, timestamp, and arguments into the route's amendments)",
+        "actor": "keikaku",
+        "timestamp": "2026-12-14T18:20:28Z",
+        "op": "add-gate"
+      },
+      {
+        "what": "add-gate {\"conditions\": \"[\\\"the version bumped honestly: 0.3.0 -> 0.4.0 at the single source engine.py:102 (the minor's reason: additive — three ops included, no op removed or redefined), __init__'s re-export untouched, the literal ONCE in src (kensho verifies)\\\", \\\"the riders fresh (the 0.2.0/0.3.0 records precedent's own finding composed forward): pyproject's dist-metadata literal; the wheel-filename pins at ci.yml + release.yml carrying 0.4.0 (the exact-filename-never-a-glob law; the stale-filename grep zero); the README's op-count claims truthed at 33; the AGENTS.md pack-routing row's growth through the scaffold regen (the standing regen chain at the convenor's seat — the hikari-side source + the emission, never a hand-edit); the uv.lock re-resolution the collaborator's hand (the no-shell law — the lock never a wrapper target), its receipt priced at the verify (kensho verifies)\\\", \\\"the suite green + the standing bars re-fired at the bumped tree: the battery all green (no row pinning the version literal — the KAT's --version row reads the single source, version-independent), ruff zero findings, pyright 0 errors 0 warnings 0 informations, zero ignores (kensho verifies)\\\", \\\"the arc's close landed — the whole arc anchored at main through shinko's git[land] (kepric-calculate has NO worktrees: the build wrote this tree's src/, the land the anchor), the route's fold (the status set done) riding the land's receipt; the parked candidates carried forward at their named triggers, the honest boundary named (hyoka assesses)\\\"]\", \"gate\": \"records-0-4-0-gate\", \"type\": \"assessment\"}",
+        "ruled_at": "2026-12-14",
+        "why": "junro route-op provenance stamp (design-spec §6: every route op stamps actor, timestamp, and arguments into the route's amendments)",
+        "actor": "keikaku",
+        "timestamp": "2026-12-14T18:20:33Z",
+        "op": "add-gate"
+      },
+      {
+        "what": "compose-stage {\"entry_condition\": \"the disposition ruled (the collaborator's full-set adoption at the gate, 2026-12-14 — the fit-recommend's three RECOMMENDs taken, the order risk-ascending) + the route executing (the composition landed, the status set) + Q-op-name-form ruled (the find-peaks build's parser entry carries the ruled form — the convenor's sequencing at the first dispatch) + no collaborator hand blocking the build\", \"purpose\": \"the three ruled ops built and landed with their KAT rows, in the ruled risk-ascending order — find-peaks FIRST (local-maxima detection over value sequences: pure comparison, zero new primitives, the list-form emission for the indices, the smallest KAT burden, the arc's confidence-builder, green immediately), bootstrap SECOND (seeded resampling over any carried statistic: the sampler on shuffle's own required-seed seam — the seed REQUIRED, no RNG-without-seed op enters the engine; the carried statistics the surface, mean and median first; the percentile CI — BCa parked; the B*n compute-cost ceiling at the door; the sampler the stack point for BCa and the future distribution-draw lane), sobol THIRD (low-discrepancy sequence generation: deterministic integer/bitwise arithmetic, ZERO entropy — no seed at all; exact power-of-two float bytes, platform-stable by construction; the engine's first value-GENERATING op; the direction-numbers table its one prerequisite — DATA not code, shipping in the source at a ruled d-ceiling, never a dependency) — every op zero-dependency, trace-line-proven, refusal-complete, same inputs same bytes, the count-census riders growing 30 -> 33 with each landing\", \"stage\": \"inclusions\"}",
+        "ruled_at": "2026-12-14",
+        "why": "junro route-op provenance stamp (design-spec §6: every route op stamps actor, timestamp, and arguments into the route's amendments)",
+        "actor": "keikaku",
+        "timestamp": "2026-12-14T18:20:39Z",
+        "op": "compose-stage"
+      },
+      {
+        "what": "compose-stage {\"entry_condition\": \"inclusions-gate green — the three ops landed at the battery green with the mission laws held (zero-dependency grep-clean, the trace-line proof, same inputs same bytes, the refusals teaching, the parked candidates untouched); the riders' lines read fresh at the act, never composed stale — the 0.2.0 records precedent's own finding\", \"purpose\": \"the 0.4.0 version record lands + the arc's close — the bump at the single source engine.py:102 (the honest minor: additive — three ops included, no op removed or redefined) with the riders fresh (the records precedent's own finding composed forward: pyproject's dist-metadata literal, the wheel-filename pins at ci.yml + release.yml, the README's op-count claims truthed at 33, the AGENTS.md pack-routing row's growth through the scaffold regen — the standing regen chain, never a hand-edit — and the uv.lock re-resolution at the collaborator's hand, the no-shell law) — and the land through shinko's git[land] anchoring the whole arc at main (kepric-calculate has NO worktrees: the build wrote this tree's src/, the land the anchor), the route's fold riding the land's receipt\", \"stage\": \"records-0-4-0\"}",
+        "ruled_at": "2026-12-14",
+        "why": "junro route-op provenance stamp (design-spec §6: every route op stamps actor, timestamp, and arguments into the route's amendments)",
+        "actor": "keikaku",
+        "timestamp": "2026-12-14T18:20:44Z",
+        "op": "compose-stage"
+      },
+      {
+        "what": "add-increment {\"gate\": \"inclusions-gate\", \"increment\": \"inclusions/find-peaks\", \"owner\": \"jikko\", \"stage\": \"inclusions\", \"steps\": \"[{\\\"id\\\": \\\"peaks-build\\\", \\\"executor\\\": \\\"deterministic\\\", \\\"verification\\\": \\\"gate\\\", \\\"member\\\": \\\"jikko\\\", \\\"tool\\\": \\\"patch\\\"}, {\\\"id\\\": \\\"peaks-readback\\\", \\\"executor\\\": \\\"semantic\\\", \\\"verification\\\": \\\"assessment\\\", \\\"member\\\": \\\"jikko\\\"}]\"}",
+        "ruled_at": "2026-12-14",
+        "why": "junro route-op provenance stamp (design-spec §6: every route op stamps actor, timestamp, and arguments into the route's amendments)",
+        "actor": "keikaku",
+        "timestamp": "2026-12-14T18:20:47Z",
+        "op": "add-increment"
+      },
+      {
+        "what": "add-increment {\"gate\": \"inclusions-gate\", \"increment\": \"inclusions/bootstrap\", \"owner\": \"jikko\", \"stage\": \"inclusions\", \"steps\": \"[{\\\"id\\\": \\\"bootstrap-build\\\", \\\"executor\\\": \\\"deterministic\\\", \\\"verification\\\": \\\"gate\\\", \\\"member\\\": \\\"jikko\\\", \\\"tool\\\": \\\"patch\\\"}, {\\\"id\\\": \\\"bootstrap-readback\\\", \\\"executor\\\": \\\"semantic\\\", \\\"verification\\\": \\\"assessment\\\", \\\"member\\\": \\\"jikko\\\"}]\"}",
+        "ruled_at": "2026-12-14",
+        "why": "junro route-op provenance stamp (design-spec §6: every route op stamps actor, timestamp, and arguments into the route's amendments)",
+        "actor": "keikaku",
+        "timestamp": "2026-12-14T18:20:51Z",
+        "op": "add-increment"
+      },
+      {
+        "what": "add-increment {\"gate\": \"inclusions-gate\", \"increment\": \"inclusions/sobol\", \"owner\": \"jikko\", \"stage\": \"inclusions\", \"steps\": \"[{\\\"id\\\": \\\"sobol-build\\\", \\\"executor\\\": \\\"deterministic\\\", \\\"verification\\\": \\\"gate\\\", \\\"member\\\": \\\"jikko\\\", \\\"tool\\\": \\\"patch\\\"}, {\\\"id\\\": \\\"sobol-readback\\\", \\\"executor\\\": \\\"semantic\\\", \\\"verification\\\": \\\"assessment\\\", \\\"member\\\": \\\"jikko\\\"}]\"}",
+        "ruled_at": "2026-12-14",
+        "why": "junro route-op provenance stamp (design-spec §6: every route op stamps actor, timestamp, and arguments into the route's amendments)",
+        "actor": "keikaku",
+        "timestamp": "2026-12-14T18:20:55Z",
+        "op": "add-increment"
+      },
+      {
+        "what": "add-increment {\"gate\": \"inclusions-gate\", \"increment\": \"inclusions/verify\", \"owner\": \"kensho\", \"stage\": \"inclusions\", \"steps\": \"[{\\\"id\\\": \\\"suite-fire\\\", \\\"executor\\\": \\\"deterministic\\\", \\\"verification\\\": \\\"gate\\\", \\\"member\\\": \\\"kensho\\\", \\\"tool\\\": \\\"test\\\"}, {\\\"id\\\": \\\"zero-dep-grep\\\", \\\"executor\\\": \\\"deterministic\\\", \\\"verification\\\": \\\"gate\\\", \\\"member\\\": \\\"kensho\\\", \\\"tool\\\": \\\"grep\\\"}, {\\\"id\\\": \\\"verify-record\\\", \\\"executor\\\": \\\"semantic\\\", \\\"verification\\\": \\\"assessment\\\", \\\"member\\\": \\\"kensho\\\"}]\"}",
+        "ruled_at": "2026-12-14",
+        "why": "junro route-op provenance stamp (design-spec §6: every route op stamps actor, timestamp, and arguments into the route's amendments)",
+        "actor": "keikaku",
+        "timestamp": "2026-12-14T18:20:59Z",
+        "op": "add-increment"
+      },
+      {
+        "what": "add-increment {\"gate\": \"inclusions-gate\", \"increment\": \"inclusions/assess\", \"owner\": \"hyoka\", \"stage\": \"inclusions\", \"steps\": \"[{\\\"id\\\": \\\"surface-read\\\", \\\"executor\\\": \\\"deterministic\\\", \\\"verification\\\": \\\"gate\\\", \\\"member\\\": \\\"hyoka\\\", \\\"tool\\\": \\\"read\\\"}, {\\\"id\\\": \\\"assess-record\\\", \\\"executor\\\": \\\"semantic\\\", \\\"verification\\\": \\\"assessment\\\", \\\"member\\\": \\\"hyoka\\\"}]\"}",
+        "ruled_at": "2026-12-14",
+        "why": "junro route-op provenance stamp (design-spec §6: every route op stamps actor, timestamp, and arguments into the route's amendments)",
+        "actor": "keikaku",
+        "timestamp": "2026-12-14T18:21:03Z",
+        "op": "add-increment"
+      },
+      {
+        "what": "add-increment {\"gate\": \"records-0-4-0-gate\", \"increment\": \"records-0-4-0/version-bump\", \"owner\": \"jikko\", \"stage\": \"records-0-4-0\", \"steps\": \"[{\\\"id\\\": \\\"version-bump-patch\\\", \\\"executor\\\": \\\"deterministic\\\", \\\"verification\\\": \\\"gate\\\", \\\"member\\\": \\\"jikko\\\", \\\"tool\\\": \\\"patch\\\"}, {\\\"id\\\": \\\"version-readback\\\", \\\"executor\\\": \\\"semantic\\\", \\\"verification\\\": \\\"assessment\\\", \\\"member\\\": \\\"jikko\\\"}]\"}",
+        "ruled_at": "2026-12-14",
+        "why": "junro route-op provenance stamp (design-spec §6: every route op stamps actor, timestamp, and arguments into the route's amendments)",
+        "actor": "keikaku",
+        "timestamp": "2026-12-14T18:21:07Z",
+        "op": "add-increment"
+      },
+      {
+        "what": "add-increment {\"gate\": \"records-0-4-0-gate\", \"increment\": \"records-0-4-0/verify\", \"owner\": \"kensho\", \"stage\": \"records-0-4-0\", \"steps\": \"[{\\\"id\\\": \\\"suite-refire\\\", \\\"executor\\\": \\\"deterministic\\\", \\\"verification\\\": \\\"gate\\\", \\\"member\\\": \\\"kensho\\\", \\\"tool\\\": \\\"test\\\"}, {\\\"id\\\": \\\"riders-read\\\", \\\"executor\\\": \\\"deterministic\\\", \\\"verification\\\": \\\"gate\\\", \\\"member\\\": \\\"kensho\\\", \\\"tool\\\": \\\"read\\\"}, {\\\"id\\\": \\\"verify-record\\\", \\\"executor\\\": \\\"semantic\\\", \\\"verification\\\": \\\"assessment\\\", \\\"member\\\": \\\"kensho\\\"}]\"}",
+        "ruled_at": "2026-12-14",
+        "why": "junro route-op provenance stamp (design-spec §6: every route op stamps actor, timestamp, and arguments into the route's amendments)",
+        "actor": "keikaku",
+        "timestamp": "2026-12-14T18:21:11Z",
+        "op": "add-increment"
+      },
+      {
+        "what": "add-increment {\"gate\": \"records-0-4-0-gate\", \"increment\": \"records-0-4-0/land\", \"owner\": \"shinko\", \"stage\": \"records-0-4-0\", \"steps\": \"[{\\\"id\\\": \\\"arc-land\\\", \\\"executor\\\": \\\"deterministic\\\", \\\"verification\\\": \\\"gate\\\", \\\"member\\\": \\\"shinko\\\", \\\"tool\\\": \\\"git\\\"}, {\\\"id\\\": \\\"land-record\\\", \\\"executor\\\": \\\"semantic\\\", \\\"verification\\\": \\\"assessment\\\", \\\"member\\\": \\\"shinko\\\"}]\"}",
+        "ruled_at": "2026-12-14",
+        "why": "junro route-op provenance stamp (design-spec §6: every route op stamps actor, timestamp, and arguments into the route's amendments)",
+        "actor": "keikaku",
+        "timestamp": "2026-12-14T18:21:15Z",
+        "op": "add-increment"
+      },
+      {
+        "what": "set-route-status {\"from\": \"composed\", \"status\": \"executing\"}",
+        "ruled_at": "2026-12-14",
+        "why": "junro route-op provenance stamp (design-spec §6: every route op stamps actor, timestamp, and arguments into the route's amendments)",
+        "actor": "keikaku",
+        "timestamp": "2026-12-14T18:21:18Z",
+        "op": "set-route-status"
+      },
+      {
+        "what": "THE 0.4.0 ROUTE COMPOSED (INC-1, keikaku, 2026-12-14 — the spec-to-plan handoff: the ruled disposition decomposed into the route's records): 2 STAGES, 2 GATES, 8 INCREMENTS, 1 QUESTION. (1) THE INCLUSIONS STAGE — the three ruled ops in the risk-ascending order, one build increment each (jikko: find-peaks, bootstrap, sobol), the verify (kensho) + the assess (hyoka) at the close, all -> the inclusions-gate (assessment, 7 conditions): find-peaks FIRST (pure comparison, zero new primitives, the list-form emission for the indices, the smallest KAT burden, the arc's confidence-builder); bootstrap SECOND (the seeded resampler on shuffle's own required-seed seam — the seed REQUIRED, no RNG-without-seed op enters the engine; the carried statistics the surface, mean and median first; the percentile CI, BCa parked; the B*n compute-cost ceiling at the door, the binom-test pre-gate precedent's second application; the sampler the stack point for BCa and the future distribution-draw lane); sobol THIRD (deterministic integer/bitwise arithmetic, ZERO entropy — no seed at all; the exact power-of-two float bytes, platform-stable by construction; the engine's first value-GENERATING op; the direction-numbers table its one prerequisite — DATA not code, shipping in the source at a ruled d-ceiling, never a dependency). THE KAT ROW TARGETS PRICED PER OP (the fit-recommend projection): find-peaks ~6-8, bootstrap ~10-12, sobol ~8-10 — the battery 133 -> 157-163 at the grown count, the rows landing WITH each op's code, the count-census riders growing 30 -> 33 (the parser description, the catalog's _EXPECTED_TOOL_COUNT, the README table). (2) THE RECORDS-0-4-0 STAGE — the version bump at the single source engine.py:102 (0.3.0 -> 0.4.0, the honest minor: additive — three ops included, no op removed or redefined) + the riders fresh (pyproject's dist-metadata literal, the wheel-filename pins, the README's op-count claims truthed at 33, the AGENTS.md pack-routing row through the scaffold regen, the uv.lock at the collaborator's hand) + the arc's land through shinko's git[land] (kepric-calculate has NO worktrees — the build wrote this tree's src/, the land the anchor) -> the records-0-4-0-gate (assessment, 4 conditions): version-bump (jikko) + verify (kensho) + land (shinko). (3) THE QUESTION OPENED — Q-op-name-form (the find_peaks op's engine-table name: the engine-native hyphen form proposed — the seven multi-word ops' unbroken convention — against the disposition's word; the find-peaks build's parser entry sequences behind the ruling). (4) THE PARKED CANDIDATES' TRIGGERS RECORDED (never silent): CubicSpline + spline calculus — a member or route need naming sub-sample precision (a peak-time-of-a-metric question between samples), OR the 0.4.0 arc landing and the interpolation story ruled the next deepening — composing ON the landed find-peaks op; BCa — bootstrap landed and exercised in the field, and a lopsided-data CI need naming the correction tier — a small, fully-precedented rider on the shared sampler. No increments for either: the ruled disposition's boundary held.",
+        "ruled_at": "2026-12-14",
+        "why": "the composition's meta-record (the 0.3.0 precedent — the sitting's composition recorded at the amendment ledger): the route's shape, the priced KAT row targets, the parked candidates' triggers, and the opened question carried on the record before the first dispatch fires"
+      },
+      {
+        "what": "add-ruling {\"question\": \"Q-op-name-form\", \"resolution\": \"The op lands as find-peaks — the engine-native hyphen form; the README's op table stays hyphen-coherent, the lineage noted (the scipy find_peaks concept from the hidden-power article, priced and dispositioned at the evaluation store).\", \"ruling\": \"The collaborator ruled the engine-table name: \\\"find-peaks (Recommended)\\\" — the engine's unbroken hyphen convention (log-factorial … the parser table at engine.py:1368–1495) held over the disposition's scipy-form word; the concept keeps its scipy name in the records.\", \"status\": \"ruled\"}",
+        "ruled_at": "2026-12-14",
+        "why": "junro route-op provenance stamp (design-spec §6: every route op stamps actor, timestamp, and arguments into the route's amendments)",
+        "actor": "shinko",
+        "timestamp": "2026-12-14T18:24:17Z",
+        "op": "add-ruling"
+      },
+      {
+        "what": "The README census-line boundary corrected: the count-census riders ride EACH build increment at every growth (30 → 31 → 32 → 33 — the inclusions-gate's own condition), not the records stage alone. The find-peaks dispatch's boundary line over-restricted the README to the records stage, leaving test_readme_tool_names_equal_catalog red (the ruled interim red, 141/142, named in jikko's filed report); the cure — the README census line grown to 31 — completes the find-peaks increment's own gate condition (re-dispatched to jikko, the increment's owner). The records stage keeps the version bump, pyproject, the wheel pins, and the AGENTS.md scaffold regen.",
+        "ruled_at": "2026-12-14",
+        "why": "keikaku's composition ruled the count-census riders true at every growth (the inclusions-gate condition); the convenor's dispatch boundary (the README to the records stage) contradicted it — the conflict surfaced as the one red battery row at find-peaks' landing, named by jikko for the convenor's sequencing. The amendment reconciles the two records in the composition's favor: the gate's condition governs."
+      }
+    ],
+    "stop_conditions": [
+      "the three ruled ops land at the battery green with their KAT rows and the mission laws held (zero-dependency grep-clean, the trace-line proof, same inputs same bytes)",
+      "further polish would change no gate verdict",
+      "the parked candidates stay parked — no scope creep past the ruled disposition"
+    ],
+    "record_layout": "in-repo",
+    "landing_rhythm": "one-commit-per-increment"
+  },
+  "open_questions": [
+    {
+      "id": "Q-op-name-form",
+      "question": "Q-op-name-form: What is the find_peaks op's engine-table name form — the symbol's home law, ruled before the first parser entry lands? THE FORK (the composition's census noticed it, priced it, never buried it): the ruled disposition and this store's own birth title name the op find_peaks (the underscore form — the article's own word, carried verbatim through the fit-recommend pricing), while the engine's own table carries an UNBROKEN hyphen convention across all seven multi-word ops (log-factorial, log-combination, log-beta, binom-test, normal-cdf, normal-ppf, derive-seed — the parser's subcommand, the catalog's tool record, the KAT's rows, the README's table all in the hyphen form; verified at the parser table, engine.py:1368-1495). THE PROPOSAL (keikaku's, the composition's recommendation): find-peaks — the engine-native form; the symbol's home is the engine's table and its convention is the law there (an underscored subcommand would be the engine's first, a silent divergence from its own surface); the disposition's find_peaks names the CONCEPT (the ruled order's word), never the symbol's byte form. bootstrap and sobol are single words — unaffected by the fork. THE RULING'S REACH: the find-peaks build's parser entry, its catalog record, its KAT rows, its README row — the build sequences behind the ruling (the inclusions stage's entry names it; the convenor's judgment at the first dispatch).",
+      "status": "ruled",
+      "rulings": [
+        {
+          "text": "The collaborator ruled the engine-table name: \"find-peaks (Recommended)\" — the engine's unbroken hyphen convention (log-factorial … the parser table at engine.py:1368–1495) held over the disposition's scipy-form word; the concept keeps its scipy name in the records.",
+          "ruled_at": "2026-12-14",
+          "actor": "shinko"
+        }
+      ],
+      "resolution": "The op lands as find-peaks — the engine-native hyphen form; the README's op table stays hyphen-coherent, the lineage noted (the scipy find_peaks concept from the hidden-power article, priced and dispositioned at the evaluation store)."
+    }
+  ]
+}

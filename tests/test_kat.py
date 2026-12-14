@@ -226,6 +226,26 @@ _FINAL_BAND: list[tuple[tuple[str, ...], dict[str, Any]]] = [
     (("log-beta", "--a=1", "--b=1"), {"op": "log-beta", "args": {"a": "1", "b": "1"}, "result": 0}),
 ]
 
+# THE INCLUSIONS (the 0.4.0 ruling, 2026-12-14) — find-peaks first: the strict
+# interior local maxima, the indices-list emission (the list form); the plateau
+# ruling and the endpoint exclusion pinned in one row; the ruled degenerate
+# answer — a monotone length-3 array the well-defined EMPTY indices list.
+_FIND_PEAKS: list[tuple[tuple[str, ...], dict[str, Any]]] = [
+    (
+        ("find-peaks", "--values=[1,3,2,5,4,7,6]"),
+        {"op": "find-peaks", "args": {"values": "[1,3,2,5,4,7,6]"}, "result": [1, 3, 5]},
+    ),
+    (("find-peaks", "--values=[1,2,3]"), {"op": "find-peaks", "args": {"values": "[1,2,3]"}, "result": []}),
+    (
+        ("find-peaks", "--values=[5,1,3,3,4,1,9]"),
+        {"op": "find-peaks", "args": {"values": "[5,1,3,3,4,1,9]"}, "result": [4]},
+    ),
+    (
+        ("find-peaks", "--values=[0.5,1.5,1.0,2.5,2.0]"),
+        {"op": "find-peaks", "args": {"values": "[0.5,1.5,1.0,2.5,2.0]"}, "result": [1, 3]},
+    ),
+]
+
 # THE REFUSAL ROWS — every refusal domain banked at the section-2 lists (argv, signature phrases).
 _REFUSALS: list[tuple[tuple[str, ...], tuple[str, ...]]] = [
     # ask A — the finiteness contract + the two standing refusals (unchanged)
@@ -299,6 +319,13 @@ _REFUSALS: list[tuple[tuple[str, ...], tuple[str, ...]]] = [
     (("combination", "--n=100000", "--k=50000"), ("past the 4300-digit emission cap", "log-space lane")),
     (("power", "--a=2", "--b=14285"), ("past the 4300-digit emission cap",)),
     (("power", "--a=10", "--b=4300"), ("Exceeds the limit (4300 digits)", "log-space lane")),
+    # THE INCLUSIONS (2026-12-14) — find-peaks' ruled refusal domains: the
+    # shorter-than-three class (no interior index can exist); the empty array and
+    # the finiteness contract riding _require_numeric_array's existing doctrine.
+    (("find-peaks", "--values=[7]"), ("shorter than three", "at least three numbers")),
+    (("find-peaks", "--values=[1,2]"), ("shorter than three", "no interior index can exist")),
+    (("find-peaks", "--values=[]"), ("an empty array", "of nothing is undefined")),
+    (("find-peaks", "--values=[1,NaN,3]"), ("finiteness contract",)),
 ]
 
 
@@ -329,6 +356,12 @@ def test_the_composite_positives(argv: tuple[str, ...], expected: dict[str, Any]
 @pytest.mark.parametrize(("argv", "expected"), _FINAL_BAND)
 def test_the_final_band_positives(argv: tuple[str, ...], expected: dict[str, Any]) -> None:
     """Ask E's positives — the final band's banked values fired live."""
+    _assert_trace(argv, expected)
+
+
+@pytest.mark.parametrize(("argv", "expected"), _FIND_PEAKS)
+def test_the_find_peaks_positives(argv: tuple[str, ...], expected: dict[str, Any]) -> None:
+    """The inclusions' first op — the indices list byte-asserted (the list form)."""
     _assert_trace(argv, expected)
 
 
@@ -473,6 +506,18 @@ def test_derive_seed_blake2b_form() -> None:
         ("derive-seed", "--text=RUN-0001"),
         {"op": "derive-seed", "args": {"text": "RUN-0001"}, "result": expected},
     )
+
+
+def test_find_peaks_determinism() -> None:
+    """find-peaks [1,3,2,5,4,7,6] twice — pure comparison, the IDENTICAL RE-RUN bytes."""
+    expected_line = json.dumps(
+        {"op": "find-peaks", "args": {"values": "[1,3,2,5,4,7,6]"}, "result": [1, 3, 5]}
+    )
+    first = _fire("find-peaks", "--values=[1,3,2,5,4,7,6]")
+    assert first.returncode == 0, first.stderr
+    assert first.stdout == (expected_line + "\n").encode("utf-8"), first.stdout
+    second = _fire("find-peaks", "--values=[1,3,2,5,4,7,6]")
+    assert second.stdout == first.stdout  # the determinism proof — identical trace bytes
 
 
 def test_the_exp_residue_three_part_refusal_never_a_traceback() -> None:

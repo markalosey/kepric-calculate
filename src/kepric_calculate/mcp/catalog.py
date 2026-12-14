@@ -1,11 +1,11 @@
-"""catalog.py — the catalog walk: the engine's subparser table rendered as the neutral 30-tool
+"""catalog.py — the catalog walk: the engine's subparser table rendered as the neutral 31-tool
 MCP catalog (Q-mcp-surface).
 
-Purpose: the catalog walk — the engine's subparser table rendered as the neutral 30-tool
+Purpose: the catalog walk — the engine's subparser table rendered as the neutral 31-tool
 MCP catalog at import time, each record's description the engine's help joined with its
 usage-guidance clause (the side-table below — the ouncemcp check's teaching law held at
 composition).
-Refuses when: the census fails — the table drifted from the 30-op law — the refusal naming
+Refuses when: the census fails — the table drifted from the 31-op law — the refusal naming
 the divergence; a walked op missing from the usage-guidance side-table refuses at the
 walk, the drift named.
 Re-run: import-time — the walk at every server start.
@@ -61,9 +61,9 @@ class _ChoiceHelp(Protocol):
     help: str | None
 
 
-# The expected tool count — the 30-op law (Q-CALC-1's six arithmetic and counting +
-# Q-CALC-EXPANSION's 24); the census refuses on divergence.
-_EXPECTED_TOOL_COUNT = 30
+# The expected tool count — the 31-op law (Q-CALC-1's six arithmetic and counting +
+# Q-CALC-EXPANSION's 24 + the 0.4.0 inclusion find-peaks); the census refuses on divergence.
+_EXPECTED_TOOL_COUNT = 31
 
 # The enum side-table — the three constraints the argparse layer deliberately does not
 # own: engine.py's --form lines (:1401, :1406) and the --sided line (:1436) carry no
@@ -115,6 +115,7 @@ _USAGE_GUIDANCE: dict[str, str] = {
     "chisquare": "Equal-length arrays; the p-value composes stepwise, not here.",
     "shuffle": "The seed is required — use kepric_derive_seed first to derive one from any handle.",
     "derive-seed": "A pure function of the text — use it first, then pass the seed to kepric_shuffle.",
+    "find-peaks": "Interior maxima — plateaus and endpoints never qualify; use kepric_max for the global maximum.",
 }
 
 
@@ -160,7 +161,7 @@ def _build_thunk(op: str) -> Callable[[dict[str, str]], tuple[int, str, str]]:
     """Build the op's dispatch thunk — the record's handler closing over the in-process run.
 
     Purpose: the neutral record's handler (the design's (b)) — a closure over the op's
-    bare engine name and run_op; the framework meets one adapter boundary, not 30
+    bare engine name and run_op; the framework meets one adapter boundary, not 31
     registrations; the trace line's op field stays the engine's bare name (the
     dispatch by record, no string surgery).
     Refuses when: never — the closure; the engine's refusals ride through run_op.
@@ -294,12 +295,12 @@ def _walk() -> list[ToolRecord]:
 def _census(records: list[ToolRecord]) -> list[ToolRecord]:
     """Census the walk's product — the drift guard, refusing loud on every divergence.
 
-    Purpose: the startup census (the design's (b)) — the count (30 records, the 30-op
+    Purpose: the startup census (the design's (b)) — the count (31 records, the 31-op
     law), the enum side-table's ops and flags resolved against the walked schemas,
     every description non-empty; a divergence refuses doctrine-shaped (REFUSED /
     Expected / Found / Next-action — engine.py:108-111's shape) at import, failing
     loud at server start.
-    Refuses when: the count diverges from the 30-op law; a side-table op or flag is
+    Refuses when: the count diverges from the 31-op law; a side-table op or flag is
     absent from the walk's product; a description walked empty — the refusal naming
     the divergence.
     Re-run: import-time — once per server start, before any registration.
@@ -310,8 +311,8 @@ def _census(records: list[ToolRecord]) -> list[ToolRecord]:
     if len(records) != _EXPECTED_TOOL_COUNT:
         raise RuntimeError(
             "REFUSED\n"
-            f"Expected: {_EXPECTED_TOOL_COUNT} catalog records (the 30-op law — Q-CALC-1's "
-            "six arithmetic and counting + Q-CALC-EXPANSION's 24)\n"
+            f"Expected: {_EXPECTED_TOOL_COUNT} catalog records (the 31-op law — Q-CALC-1's "
+            "six arithmetic and counting + Q-CALC-EXPANSION's 24 + the find-peaks inclusion)\n"
             f"Found: {len(records)} catalog records — the engine's subparser table drifted\n"
             "Next-action: re-align this walk with the engine's subparser table "
             "(src/kepric_calculate/engine.py:1353-1480), or amend the census count under a ruling"
