@@ -18,9 +18,9 @@ surface exists to kill: FR-MEM-0068 (the member-seat arithmetic gap —
 derived numbers had no destination surface, so seats did inline math by
 hand or buried it in prose).
 
-THE RULED SHAPE — 31 deterministic ops (Q-CALC-1's six arithmetic and
+THE RULED SHAPE — 32 deterministic ops (Q-CALC-1's six arithmetic and
 counting + Q-CALC-EXPANSION's 24: statistics, combinatorics, distribution,
-seeded permutation + the 0.4.0 inclusions' find-peaks),
+seeded permutation + the 0.4.0 inclusions' find-peaks and bootstrap),
 each a PURE QUERY:
   stateless      no store, no session, no sidecar, no lock — nothing mutates.
   actorless      no --actor anywhere; a query refuses nothing on the
@@ -65,8 +65,10 @@ double-refusal class dead):
   - a DOMAIN violation (the log's non-positive a, the ppf's q outside
     (0, 1), the chisquare's mismatched lengths or non-positive expected
     cells, the shuffle's non-integer seed, the find-peaks' array shorter
-    than three — no interior index can exist) refuses naming the domain
-    (Q-CALC-EXPANSION Q4).
+    than three — no interior index can exist, the bootstrap's non-positive
+    B, level outside (0, 1), or single observation — one observation's every
+    resample is itself, and the bootstrap's B*n work bound past the compute
+    ceiling) refuses naming the domain (Q-CALC-EXPANSION Q4).
 
 EXPANSION PROVENANCE (Q-CALC-EXPANSION, ruled 2026-11-25): the six ops'
   grammar extends to 30 — the 24 statistical ops LANDED band by band (the
@@ -76,8 +78,10 @@ INCLUSIONS PROVENANCE (the 0.4.0 ruling, 2026-12-14): the hidden-power
   article's earned expansions, ruled risk-ascending — find-peaks LANDED
   first (the strict interior local maxima, the indices-list emission; the
   name Q-op-name-form's ruling: the engine's hyphen convention, the scipy
-  find_peaks concept the lineage); bootstrap and sobol the ruled next;
-  the census grows per landing (30 -> 31 here).
+  find_peaks concept the lineage); bootstrap LANDED second (the seeded
+  resampler on shuffle's required-seed seam, the mean/median statistics
+  surface, the percentile CI — BCa parked at its named trigger); sobol the
+  ruled next; the census grows per landing (30 -> 31 -> 32 here).
 
 Usage:
     kepric-calculate <op> --flags
@@ -508,6 +512,38 @@ def _gate_binom_test(args: argparse.Namespace, n: int) -> int | None:
         next_action=(
             "pass the smaller n, or price the terms in log space (log-combination + log), "
             "or the normal approximation (normal-cdf)"
+        ),
+    )
+
+
+_BOOTSTRAP_ELEMENT_CEILING = 10000000
+
+
+def _gate_bootstrap(args: argparse.Namespace, resamples: int, data_length: int) -> int | None:
+    """Refuse bootstrap's B*n work bound past the compute-cost ceiling BEFORE the run (the pre-gate).
+
+    Purpose: the binom-test pre-gate's second application (the
+    memory-DoS class) — the work bound B*n (resamples * data length)
+    priced at the door: the run draws B*n elements from the seed's
+    stream and holds B resample statistics, so the one bound caps the
+    seconds-class compute AND the statistics array's memory; the door
+    refuses BEFORE the first draw, never a partially-run experiment.
+    """
+    work = resamples * data_length
+    if work <= _BOOTSTRAP_ELEMENT_CEILING:
+        return None
+    return _refuse(
+        expected=(
+            f"a computable resample run "
+            f"(the work bound B*n within the compute-cost ceiling: B*n <= {_BOOTSTRAP_ELEMENT_CEILING})"
+        ),
+        found=(
+            f"B='{args.B}', values carries {data_length} element(s) — the run draws "
+            f"B*n = {work} elements, past the compute-cost ceiling"
+        ),
+        next_action=(
+            "pass the smaller B or the shorter values — the article's own scale "
+            "(B=2000 at n=200, B*n = 400000) fits the ceiling"
         ),
     )
 
@@ -1400,14 +1436,158 @@ def _cmd_find_peaks(args: argparse.Namespace) -> int:
     return _emit_list("find-peaks", args, peaks)
 
 
+def _quantile_at(ordered: list[int | float], position: float) -> int | float:
+    """Quantile-at — the ordered array's value at a fractional position, by the (n-1) method.
+
+    Purpose: the order-statistic interpolation the quantile op fixed
+    (pos = p * (n - 1); a whole position returns the element; the
+    fractional position interpolates linearly between the neighbors)
+    carried as the percentile CI's bound step — the position
+    generalized to any point in [0, len - 1]. THE METHOD FIXED
+    (determinism demands one method, never a flag).
+    Refuses when: never — a pure interpolation; the caller owns the
+    position's domain.
+    Re-run: deterministic — same ordered + position, same value.
+    Touches: nothing — a pure function.
+    Provenance: the 0.4.0 bootstrap inclusion (2026-12-14) — the
+    quantile op's own method, named as the CI's interpolation law.
+    """
+    lower = int(position)
+    if lower == len(ordered) - 1:
+        return ordered[lower]
+    fraction = position - lower
+    return ordered[lower] + fraction * (ordered[lower + 1] - ordered[lower])
+
+
+def _cmd_bootstrap(args: argparse.Namespace) -> int:
+    """bootstrap — the seeded percentile confidence interval of a carried statistic.
+
+    Purpose: the nonparametric bootstrap — B resamples of the data, each
+    n draws WITH replacement from random.Random(seed)'s stream (the
+    S311 ruled seam shuffle rides: the seed REQUIRED by law, no
+    RNG-without-seed op; the resample stream a pure function of the
+    seed), each resample's statistic computed by the SAME stdlib call
+    the standalone op fires (statistics.fmean at mean,
+    statistics.median at median — same bytes by construction); the
+    result the PERCENTILE CI [lo, hi] at the caller's level — the
+    ((1-level)/2)- and ((1+level)/2)-quantiles of the B resample
+    statistics by the (n-1)-based linear interpolation the quantile op
+    fixed. THE METHOD FIXED: the with-replacement n-draw resample; the
+    order-statistic interpolation; the level the caller's operand (the
+    conventional 0.95, never a default). BCa PARKED at its named trigger
+    — the lopsided-data correction a later rider on this sampler, never
+    this increment.
+    Refuses when: values is not a JSON array of finite numbers, is
+    empty, or carries a single observation (the degenerate class: one
+    observation's every resample is itself — the interval carries no
+    information); statistic outside the legal vocabulary (mean |
+    median); B non-integer or <= 0 (a positive resample count); level
+    non-numeric or outside (0, 1) (at 0 the interval degenerates to a
+    point, at 1 the certainty claim an empirical resample distribution
+    cannot make); the seed non-integer (the teaching block, shuffle's
+    own door — the derive-seed route named); the work bound B*n past
+    the compute-cost ceiling (the pre-gate: the memory-DoS class,
+    refused BEFORE the first draw).
+    Re-run: deterministic — same values + statistic + B + level + seed,
+    same trace bytes.
+    Touches: stdout only.
+    Provenance: the 0.4.0 inclusion ruling (2026-12-14) — the
+    hidden-power article's bootstrap, priced and dispositioned second of
+    the three inclusions (find-peaks -> bootstrap -> sobol); the
+    contract keikaku's composition (the trace line the full experiment
+    recipe: values, statistic, B, level, seed); the sampler the stack
+    point for BCa and the future distribution-draw lane.
+    """
+    statistic = _require_enum(str(args.statistic), ("mean", "median"), "statistic")
+    if statistic is None:
+        return 1
+    values = _require_numeric_array(str(args.values), "bootstrap")
+    if values is None:
+        return 1
+    if len(values) < 2:
+        return _refuse(
+            expected=(
+                "a JSON array of at least two observations (a single observation's "
+                "bootstrap is degenerate: every resample is itself, the interval "
+                "carries no information)"
+            ),
+            found=(
+                f"values='{args.values}' — carries {len(values)} element(s); the "
+                "resample of one observation is the observation itself"
+            ),
+            next_action="pass at least two observations (resampling needs a choice to make)",
+        )
+    resamples = _require_int("B", str(args.B))
+    if resamples is None:
+        return 1
+    if resamples <= 0:
+        return _refuse(
+            expected="a positive integer resample count B (the interval is an order statistic of B resamples)",
+            found=(
+                f"B='{args.B}' — a non-positive resample count; no resamples means "
+                "no distribution to take quantiles of"
+            ),
+            next_action="pass B >= 1 — the conventional 1000+ (the article's own scale B=2000)",
+        )
+    level = _parse_number(str(args.level))
+    if level is None:
+        _refuse_operand("level", str(args.level))
+        return 1
+    if level <= 0 or level >= 1:
+        return _refuse(
+            expected="level as a confidence level strictly inside (0, 1) (the conventional 0.95)",
+            found=(
+                f"level='{args.level}' — at 0 the interval degenerates to a point, at 1 the "
+                "certainty claim an empirical resample distribution cannot make"
+            ),
+            next_action="pass level strictly inside (0, 1) — the conventional 0.95",
+        )
+    # The shape pre-check — the non-integer seed refused at THIS door (the
+    # teaching block the single print); the int-shaped class rides _require_int
+    # (its cap block the single print, the short-circuit below silent).
+    if not _INT_RE.fullmatch(str(args.seed).strip()):
+        return _refuse(
+            expected=(
+                "seed as an integer (as a string) — the seed is REQUIRED: determinism "
+                "demands the operand (the one place entropy could creep, foreclosed "
+                "by construction; the same seed always yields the same resamples)"
+            ),
+            found=f"seed='{args.seed}' — not an integer",
+            next_action=(
+                "pass an explicit integer seed — or derive one from any handle "
+                "(a run_id, a sitting's name) via derive-seed, then pass it here"
+            ),
+        )
+    seed = _require_int("seed", str(args.seed))
+    if seed is None:
+        return 1
+    doomed = _gate_bootstrap(args, resamples, len(values))
+    if doomed is not None:
+        return doomed
+    rng = random.Random(seed)
+    resample_stats: list[int | float] = []
+    for _ in range(resamples):
+        resample = rng.choices(values, k=len(values))
+        if statistic == "mean":
+            resample_stats.append(statistics.fmean(resample))
+        else:
+            resample_stats.append(statistics.median(resample))
+    resample_stats.sort()
+    span = len(resample_stats) - 1
+    lo = _quantile_at(resample_stats, ((1 - level) / 2) * span)
+    hi = _quantile_at(resample_stats, ((1 + level) / 2) * span)
+    return _emit_pair("bootstrap", args, (float(lo), float(hi)))
+
+
 def _build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
         prog="kepric-calculate",
         description=(
-            "pure-query arithmetic and counting (Q-CALC-1) — 31 "
+            "pure-query arithmetic and counting (Q-CALC-1) — 32 "
             "deterministic ops (Q-CALC-1's six arithmetic and counting + "
             "Q-CALC-EXPANSION's 24: statistics, combinatorics, "
-            "distribution, seeded permutation + the 0.4.0 inclusions' find-peaks)"
+            "distribution, seeded permutation + the 0.4.0 inclusions' "
+            "find-peaks and bootstrap)"
         ),
     )
     # --version at the parser's root, before the subparsers
@@ -1550,6 +1730,15 @@ def _build_parser() -> argparse.ArgumentParser:
     sub = subparsers.add_parser("find-peaks", help="the interior local maxima of a JSON array — the indices list")
     sub.add_argument("--values", required=True, help="the list (a JSON array of at least three finite numbers)")
     sub.set_defaults(handler=_cmd_find_peaks)
+    sub = subparsers.add_parser("bootstrap", help="the seeded percentile CI [lo, hi] of a carried statistic")
+    sub.add_argument("--values", required=True, help="the data (a JSON array of at least two finite numbers)")
+    sub.add_argument("--statistic", required=True, help="the carried statistic: mean or median")
+    sub.add_argument("--B", required=True, help="the resample count (a positive integer, as a string)")
+    sub.add_argument(
+        "--level", required=True, help="the confidence level strictly inside (0, 1) (a number, as a string)"
+    )
+    sub.add_argument("--seed", required=True, help="the seed (an integer, as a string — required, never random)")
+    sub.set_defaults(handler=_cmd_bootstrap)
     return parser
 
 

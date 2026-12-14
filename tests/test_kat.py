@@ -121,6 +121,46 @@ def _assert_refused(argv: tuple[str, ...], *signatures: str) -> None:
         assert signature in text, (argv, signature, text)
 
 
+def _trace_value(value: int | float) -> int | float:
+    """The pair emission's int coercion mirrored from the engine's own law
+    (the engine's _coerce_result) — an integral float carries no .0 in the
+    trace (4, never 4.0)."""
+    if isinstance(value, float) and value.is_integer():
+        return int(value)
+    return value
+
+
+def _bootstrap_ci(
+    values: list[int | float], statistic: str, resamples: int, level: float, seed: int
+) -> list[int | float]:
+    """Re-derive bootstrap's [lo, hi] in-process — the same seeded stream and
+    the same stdlib calls the engine rides (the shuffle row's own derivation
+    form), the (n-1) interpolation restated, the pair emission's int coercion
+    applied (the engine's _emit_pair law mirrored at _trace_value)."""
+    rng = random.Random(seed)
+    stats: list[int | float] = []
+    for _ in range(resamples):
+        resample = rng.choices(values, k=len(values))
+        if statistic == "mean":
+            stats.append(statistics.fmean(resample))
+        else:
+            stats.append(statistics.median(resample))
+    stats.sort()
+    span = len(stats) - 1
+
+    def at(position: float) -> int | float:
+        lower = int(position)
+        if lower == span:
+            return stats[lower]
+        fraction = position - lower
+        return stats[lower] + fraction * (stats[lower + 1] - stats[lower])
+
+    return [
+        _trace_value(at(((1 - level) / 2) * span)),
+        _trace_value(at(((1 + level) / 2) * span)),
+    ]
+
+
 # THE SIX (ask A) — the trace lines live; the int coercion pinned (result 4, never 4.0).
 _THE_SIX: list[tuple[tuple[str, ...], dict[str, Any]]] = [
     (("add", "--a=2", "--b=2"), {"op": "add", "args": {"a": "2", "b": "2"}, "result": 4}),
@@ -326,6 +366,71 @@ _REFUSALS: list[tuple[tuple[str, ...], tuple[str, ...]]] = [
     (("find-peaks", "--values=[1,2]"), ("shorter than three", "no interior index can exist")),
     (("find-peaks", "--values=[]"), ("an empty array", "of nothing is undefined")),
     (("find-peaks", "--values=[1,NaN,3]"), ("finiteness contract",)),
+    # THE INCLUSIONS (2026-12-14) — bootstrap's ruled refusal domains: the seed
+    # door (shuffle's own teaching block), the B and level domains, the B*n
+    # pre-gate (the work bound refused BEFORE the first draw), the statistic
+    # vocabulary, the single-observation degenerate; the empty array and the
+    # finiteness contract riding _require_numeric_array's existing doctrine.
+    (
+        ("bootstrap", "--values=[1,2,3]", "--statistic=mean", "--B=0", "--level=0.95", "--seed=42"),
+        ("a non-positive resample count",),
+    ),
+    (
+        (
+            "bootstrap",
+            "--values=[1,2,3]",
+            "--statistic=mode",
+            "--B=100",
+            "--level=0.95",
+            "--seed=42",
+        ),
+        ("outside the legal vocabulary",),
+    ),
+    (
+        ("bootstrap", "--values=[1,2,3]", "--statistic=mean", "--B=100", "--level=1", "--seed=42"),
+        ("strictly inside (0, 1)",),
+    ),
+    (
+        (
+            "bootstrap",
+            "--values=[1,2,3]",
+            "--statistic=mean",
+            "--B=100",
+            "--level=0.95",
+            "--seed=abc",
+        ),
+        ("the seed is REQUIRED", "via derive-seed"),
+    ),
+    (
+        ("bootstrap", "--values=[7]", "--statistic=mean", "--B=100", "--level=0.95", "--seed=42"),
+        ("degenerate", "every resample is itself"),
+    ),
+    (
+        ("bootstrap", "--values=[]", "--statistic=mean", "--B=100", "--level=0.95", "--seed=42"),
+        ("an empty array",),
+    ),
+    (
+        (
+            "bootstrap",
+            "--values=[1,NaN,3]",
+            "--statistic=mean",
+            "--B=100",
+            "--level=0.95",
+            "--seed=42",
+        ),
+        ("finiteness contract",),
+    ),
+    (
+        (
+            "bootstrap",
+            "--values=[1,2,3,4,5,6,7,8,9,10]",
+            "--statistic=mean",
+            "--B=1000001",
+            "--level=0.95",
+            "--seed=42",
+        ),
+        ("past the compute-cost ceiling", "the smaller B or the shorter values"),
+    ),
 ]
 
 
@@ -518,6 +623,102 @@ def test_find_peaks_determinism() -> None:
     assert first.stdout == (expected_line + "\n").encode("utf-8"), first.stdout
     second = _fire("find-peaks", "--values=[1,3,2,5,4,7,6]")
     assert second.stdout == first.stdout  # the determinism proof — identical trace bytes
+
+
+def test_bootstrap_mean_ci_derived() -> None:
+    """bootstrap mean [1,2,3,4,5] B=100 level=0.95 seed=42 — the [lo, hi]
+    pair byte-asserted, the expectation re-derived in-process (the shuffle
+    row's own form: random.Random(42) the seeded seam, statistics.fmean the
+    same stdlib call the standalone op fires, the (n-1) interpolation the
+    quantile op's own method); the CI bounds sane — lo <= point <= hi."""
+    expected = _bootstrap_ci([1, 2, 3, 4, 5], "mean", 100, 0.95, 42)
+    lo, hi = expected
+    point = statistics.fmean([1, 2, 3, 4, 5])
+    assert lo <= point <= hi
+    _assert_trace(
+        ("bootstrap", "--values=[1,2,3,4,5]", "--statistic=mean", "--B=100", "--level=0.95", "--seed=42"),
+        {
+            "op": "bootstrap",
+            "args": {"values": "[1,2,3,4,5]", "statistic": "mean", "B": "100", "level": "0.95", "seed": "42"},
+            "result": expected,
+        },
+    )
+
+
+def test_bootstrap_median_ci_derived() -> None:
+    """bootstrap median [1,2,3,4,5,6,7,8,9,10] B=200 level=0.9 seed=7 — the
+    article's own example class (the median's CI, the case with no tidy
+    textbook formula), the same in-process derivation; the bounds sane: the
+    standalone median's own point inside the interval."""
+    expected = _bootstrap_ci([1, 2, 3, 4, 5, 6, 7, 8, 9, 10], "median", 200, 0.9, 7)
+    lo, hi = expected
+    point = statistics.median([1, 2, 3, 4, 5, 6, 7, 8, 9, 10])
+    assert lo <= point <= hi
+    _assert_trace(
+        (
+            "bootstrap",
+            "--values=[1,2,3,4,5,6,7,8,9,10]",
+            "--statistic=median",
+            "--B=200",
+            "--level=0.9",
+            "--seed=7",
+        ),
+        {
+            "op": "bootstrap",
+            "args": {
+                "values": "[1,2,3,4,5,6,7,8,9,10]",
+                "statistic": "median",
+                "B": "200",
+                "level": "0.9",
+                "seed": "7",
+            },
+            "result": expected,
+        },
+    )
+
+
+def test_bootstrap_determinism_same_seed() -> None:
+    """bootstrap twice at the same seed — the resample stream a pure function
+    of the seed, the IDENTICAL RE-RUN bytes (the determinism law, the
+    shuffle row's own form)."""
+    argv = (
+        "bootstrap",
+        "--values=[1.5,2.25,3.125,4.5,5.75,6.5,7.125,8.25,9.5,10.75]",
+        "--statistic=mean",
+        "--B=200",
+        "--level=0.95",
+        "--seed=42",
+    )
+    first = _fire(*argv)
+    assert first.returncode == 0, first.stderr
+    second = _fire(*argv)
+    assert second.stdout == first.stdout  # the determinism proof — identical trace bytes
+
+
+def test_bootstrap_different_seed_different_stream() -> None:
+    """bootstrap seed 42 vs seed 43 — a different seed, a different resample
+    stream: the trace lines DIFFER (the pure-function proof's complement; the
+    pair verified distinct at the row's landing — the engine's own determinism
+    makes the pin permanent)."""
+    first = _fire(
+        "bootstrap",
+        "--values=[1.5,2.25,3.125,4.5,5.75,6.5,7.125,8.25,9.5,10.75]",
+        "--statistic=mean",
+        "--B=200",
+        "--level=0.95",
+        "--seed=42",
+    )
+    assert first.returncode == 0, first.stderr
+    second = _fire(
+        "bootstrap",
+        "--values=[1.5,2.25,3.125,4.5,5.75,6.5,7.125,8.25,9.5,10.75]",
+        "--statistic=mean",
+        "--B=200",
+        "--level=0.95",
+        "--seed=43",
+    )
+    assert second.returncode == 0, second.stderr
+    assert second.stdout != first.stdout  # the different-seed proof — the streams differ
 
 
 def test_the_exp_residue_three_part_refusal_never_a_traceback() -> None:

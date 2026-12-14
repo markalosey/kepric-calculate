@@ -1,6 +1,6 @@
-"""The -m entry — python -m kepric_calculate.mcp serves the 31 tools over stdio.
+"""The -m entry — python -m kepric_calculate.mcp serves the 32 tools over stdio.
 
-Purpose: the -m entry — python -m kepric_calculate.mcp serves the 31 tools over stdio through
+Purpose: the -m entry — python -m kepric_calculate.mcp serves the 32 tools over stdio through
 serve.main.
 Refuses when: the ouncemcp extra absent — the doctrine refusal through serve's guard.
 Re-run: python -m kepric_calculate.mcp.
