@@ -44,6 +44,17 @@ typed refusal (eol_mismatch), never silently applied. CONCURRENCY: serialized
 by the session loop (one mutation per turn); no lock until a real adopter
 hits the race (earned abstraction).
 
+THE STORE-FILE GUARD (amendment 43, the GOVERNED-STORE RULING, 2026-12-09 —
+FR-MEM-0600's cure): the stores' backing files — friction-ledger.jsonl by
+name (any tree's store home) and any path under .junro/ (the junro heart's
+members: junro.json, packets.jsonl, the packets store included) — are the
+friction/junro tools' governed surfaces. patch REFUSES them at the target's
+FIRST touch, before the snapshot read and before any write, every shape
+(creates included — the create path was the incident's lane, where
+guard_surface never fired; the docstring's protected-surfaces contract is
+now code-enforced for store-file creates). The refusal names the owning
+surface; zero bytes land — the refusal IS the protection.
+
 THE CHECKS (ride every mutation's output — apply-then-report, never
 refuse-on-red; the HARD gates stay at the commit hook and kensho):
   .py -> ruff + pyright | .json/.toml -> the parse check | .ts -> tsc
@@ -100,7 +111,7 @@ def guard_surface(path: Path, root: Path) -> None:
             "fix the diff's paths — the tool confines to the tree it runs in",
         )
     parts = resolved.parts
-    if any(part in PROTECTED_DIRS for part in parts[len(root.parts):]):
+    if any(part in PROTECTED_DIRS for part in parts[len(root.parts) :]):
         refuse(
             "a mutable target (the store is born memory, never patch-mutated)",
             f"{path} sits inside the store",
@@ -121,12 +132,59 @@ def guard_surface(path: Path, root: Path) -> None:
     # maintained index.md docs uneditable through any governed instrument;
     # the scoping choice lands hyoka's MEDIUM-3). Hand-maintained index.md
     # files are patch's lane.
-    if path.name == "index.md" and "clarity-theorem" in parts[len(root.parts):]:
+    if path.name == "index.md" and "clarity-theorem" in parts[len(root.parts) :]:
         refuse(
             "a mutable target",
             f"{path.name} is a protected surface (the render-home index.md — "
             "the clarity-theorem component's cycle render)",
             "regenerate renders through the cycle",
+        )
+
+
+# ---------------------------------------------------------------------------
+# The store-file guard (amendment 43, the GOVERNED-STORE RULING, 2026-12-09 —
+# FR-MEM-0600's cure; FR-MEM-0119's known gap closed at its store-file class)
+# ---------------------------------------------------------------------------
+
+STORE_FILE_NAMES = {"friction-ledger.jsonl"}
+STORE_HEART_DIRS = (".junro",)
+
+
+def guard_store_file(path: Path) -> None:
+    """Refuse the governed stores' backing files — pre-write, every shape.
+
+    The class (amendment 43, tree-independent — a store's home is a store's
+    home in every tree, never a root-relative slice): a friction store file
+    by NAME (friction-ledger.jsonl, any tree's store home) or a junro store
+    heart member by DIRECTORY (any path under .junro/ — junro.json,
+    packets.jsonl, the packets store included). Fired at the target's FIRST
+    touch — before the snapshot read, before any write — so a refused store
+    target lands zero bytes and is never even read (the refusal IS the
+    protection).
+
+    FR-MEM-0600's cure: the lessons-seed's create of the composer's
+    store-home ledger rode patch with zero refusal — the create path
+    (is_new) never called guard_surface (FR-MEM-0119's known gap, open
+    since 2026-10-25), so the store names protected edits and deletes while
+    creates slipped through. This guard closes the class on every shape.
+    The refusal names the owning surface — file friction through the
+    friction tool's write, land junro records through the junro op family.
+    """
+    resolved = path.resolve(strict=False)
+    if path.name in STORE_FILE_NAMES or any(part in STORE_HEART_DIRS for part in resolved.parts):
+        owner = (
+            "the friction store file — the friction tool's store home"
+            if path.name in STORE_FILE_NAMES
+            else "a junro store heart member (under .junro/ — junro.json, packets.jsonl, the packets store included)"
+        )
+        refuse(
+            "a mutable target — the store files are the friction/junro tools' "
+            "governed surfaces (amendment 43: the stores are read, appended, "
+            "and mutated ONLY through their owning governed surface)",
+            f"{path} is a governed store's backing file ({owner})",
+            "file friction through the friction tool's write; land junro "
+            "records through the junro op family — patch refuses store "
+            "files, the refusal IS the protection (zero bytes land)",
         )
 
 
@@ -145,6 +203,7 @@ def parse_diff(text: str) -> dict[str, Any]:
     header (the markdown-list-item class, FR-MEM-0111)."""
     files: dict[str, Any] = {}
     current: dict[str, Any] | None = None
+
     def _hunk_incomplete(hunk: dict[str, Any]) -> bool:
         """True while the hunk still requires body lines per its declared
         counts — a header-prefixed line during that window is deletion
@@ -296,8 +355,7 @@ def apply_file(path: Path, entry: dict[str, Any], root: Path) -> str:
                 refuse(
                     "the hunk's pre-image EXACTLY at line "
                     f"{hunk['old_start']} (strict semantics — line numbers are load-bearing)",
-                    "the file has: "
-                    f"{json.dumps([('...' + ln[:60] if len(ln) > 60 else ln) for ln in actual][:6])}",
+                    f"the file has: {json.dumps([('...' + ln[:60] if len(ln) > 60 else ln) for ln in actual][:6])}",
                     "the file and the diff disagree — re-read the file and regenerate the diff (the caller's loop)",
                 )
         else:
@@ -445,6 +503,13 @@ def main(argv: list[str] | None = None) -> int:
                     else path_str.removeprefix("b/").removeprefix("a/")
                 )
                 path = root / target_str
+                # THE STORE-FILE GUARD (amendment 43, the GOVERNED-STORE
+                # RULING, 2026-12-09 — FR-MEM-0600's cure): the governed
+                # stores' backing files refuse at the target's FIRST touch,
+                # before the snapshot read and before any write — every
+                # shape, the create path included (the is_new branch was
+                # the incident's lane, where guard_surface never fired).
+                guard_store_file(path)
                 snapshot[path] = path.read_bytes() if path.is_file() else None
                 verdict = apply_file(path, entry, root)
                 verdicts.append(verdict)

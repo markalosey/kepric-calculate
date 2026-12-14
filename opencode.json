@@ -521,16 +521,16 @@
   },
   "permission": {
     "edit": {
-      "/Users/marklosey/projects/kepric/hikari/": "deny"
+      "/Users/marklosey/projects/kepric/hikari/**": "deny"
     },
     "external_directory": {
-      "/Users/marklosey/projects/kepric/hikari/": "allow"
+      "/Users/marklosey/projects/kepric/hikari/**": "allow"
     },
     "patch": {
-      "/Users/marklosey/projects/kepric/hikari/": "deny"
+      "/Users/marklosey/projects/kepric/hikari/**": "deny"
     },
     "write": {
-      "/Users/marklosey/projects/kepric/hikari/": "deny"
+      "/Users/marklosey/projects/kepric/hikari/**": "deny"
     }
   }
 }

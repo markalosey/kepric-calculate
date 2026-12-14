@@ -32,7 +32,7 @@ export default tool({
     values: tool.schema.string().optional()
       .describe("a JSON array of numbers to total (sum); a JSON array whose elements to count (count); the list (a non-empty JSON array of numbers) (mean, variance, stddev, max, min, median, quantile); the list (a non-empty JSON array) (shuffle)"),
     n: tool.schema.string().optional()
-      .describe("the count (an integer, as a string) (factorial); the population count (an integer, as a string) (combination, log-combination); the trial count (an integer >= 1, as a string) (wilson); the trial count (an integer >= 0, as a string) (binom-test); the count (a non-negative integer, as a string) (log-factorial)"),
+      .describe("the count (an integer, as a string) (factorial); the population count (an integer, as a string) (combination, log-combination); the trial count (an integer >= 1, as a string) (wilson); the trial count (an integer >= 0, as a string; the p=0.5 exact lane's compute-cost ceiling: n <= 10000 — past it the pre-gate refuses naming the log-combination + normal-cdf route) (binom-test); the count (a non-negative integer, as a string) (log-factorial)"),
     k: tool.schema.string().optional()
       .describe("the selection count (an integer, as a string) (combination, log-combination); the success count (an integer, as a string) (wilson, binom-test)"),
     part: tool.schema.string().optional()
@@ -67,108 +67,108 @@ export default tool({
         const eargs = ["add"]
         if (args.a !== undefined) eargs.push(`--a=${args.a}`)
         if (args.b !== undefined) eargs.push(`--b=${args.b}`)
-        return formatOutput(await runArgv(["uv", "run", "python", ".opencode/scripts/calculate.py", ...eargs], { cwd: context.directory }))
+        return formatOutput(await runArgv(["uv", "run", "python", "-m", "kepric_calculate", ...eargs], { cwd: context.directory }))
       }
       case "subtract": {
         const eargs = ["subtract"]
         if (args.a !== undefined) eargs.push(`--a=${args.a}`)
         if (args.b !== undefined) eargs.push(`--b=${args.b}`)
-        return formatOutput(await runArgv(["uv", "run", "python", ".opencode/scripts/calculate.py", ...eargs], { cwd: context.directory }))
+        return formatOutput(await runArgv(["uv", "run", "python", "-m", "kepric_calculate", ...eargs], { cwd: context.directory }))
       }
       case "multiply": {
         const eargs = ["multiply"]
         if (args.a !== undefined) eargs.push(`--a=${args.a}`)
         if (args.b !== undefined) eargs.push(`--b=${args.b}`)
-        return formatOutput(await runArgv(["uv", "run", "python", ".opencode/scripts/calculate.py", ...eargs], { cwd: context.directory }))
+        return formatOutput(await runArgv(["uv", "run", "python", "-m", "kepric_calculate", ...eargs], { cwd: context.directory }))
       }
       case "divide": {
         const eargs = ["divide"]
         if (args.a !== undefined) eargs.push(`--a=${args.a}`)
         if (args.b !== undefined) eargs.push(`--b=${args.b}`)
-        return formatOutput(await runArgv(["uv", "run", "python", ".opencode/scripts/calculate.py", ...eargs], { cwd: context.directory }))
+        return formatOutput(await runArgv(["uv", "run", "python", "-m", "kepric_calculate", ...eargs], { cwd: context.directory }))
       }
       case "sum": {
         const eargs = ["sum"]
         if (args.values !== undefined) eargs.push(`--values=${args.values}`)
-        return formatOutput(await runArgv(["uv", "run", "python", ".opencode/scripts/calculate.py", ...eargs], { cwd: context.directory }))
+        return formatOutput(await runArgv(["uv", "run", "python", "-m", "kepric_calculate", ...eargs], { cwd: context.directory }))
       }
       case "count": {
         const eargs = ["count"]
         if (args.values !== undefined) eargs.push(`--values=${args.values}`)
-        return formatOutput(await runArgv(["uv", "run", "python", ".opencode/scripts/calculate.py", ...eargs], { cwd: context.directory }))
+        return formatOutput(await runArgv(["uv", "run", "python", "-m", "kepric_calculate", ...eargs], { cwd: context.directory }))
       }
       case "sqrt": {
         const eargs = ["sqrt"]
         if (args.a !== undefined) eargs.push(`--a=${args.a}`)
-        return formatOutput(await runArgv(["uv", "run", "python", ".opencode/scripts/calculate.py", ...eargs], { cwd: context.directory }))
+        return formatOutput(await runArgv(["uv", "run", "python", "-m", "kepric_calculate", ...eargs], { cwd: context.directory }))
       }
       case "power": {
         const eargs = ["power"]
         if (args.a !== undefined) eargs.push(`--a=${args.a}`)
         if (args.b !== undefined) eargs.push(`--b=${args.b}`)
-        return formatOutput(await runArgv(["uv", "run", "python", ".opencode/scripts/calculate.py", ...eargs], { cwd: context.directory }))
+        return formatOutput(await runArgv(["uv", "run", "python", "-m", "kepric_calculate", ...eargs], { cwd: context.directory }))
       }
       case "factorial": {
         const eargs = ["factorial"]
         if (args.n !== undefined) eargs.push(`--n=${args.n}`)
-        return formatOutput(await runArgv(["uv", "run", "python", ".opencode/scripts/calculate.py", ...eargs], { cwd: context.directory }))
+        return formatOutput(await runArgv(["uv", "run", "python", "-m", "kepric_calculate", ...eargs], { cwd: context.directory }))
       }
       case "combination": {
         const eargs = ["combination"]
         if (args.n !== undefined) eargs.push(`--n=${args.n}`)
         if (args.k !== undefined) eargs.push(`--k=${args.k}`)
-        return formatOutput(await runArgv(["uv", "run", "python", ".opencode/scripts/calculate.py", ...eargs], { cwd: context.directory }))
+        return formatOutput(await runArgv(["uv", "run", "python", "-m", "kepric_calculate", ...eargs], { cwd: context.directory }))
       }
       case "proportion": {
         const eargs = ["proportion"]
         if (args.part !== undefined) eargs.push(`--part=${args.part}`)
         if (args.whole !== undefined) eargs.push(`--whole=${args.whole}`)
-        return formatOutput(await runArgv(["uv", "run", "python", ".opencode/scripts/calculate.py", ...eargs], { cwd: context.directory }))
+        return formatOutput(await runArgv(["uv", "run", "python", "-m", "kepric_calculate", ...eargs], { cwd: context.directory }))
       }
       case "mean": {
         const eargs = ["mean"]
         if (args.values !== undefined) eargs.push(`--values=${args.values}`)
-        return formatOutput(await runArgv(["uv", "run", "python", ".opencode/scripts/calculate.py", ...eargs], { cwd: context.directory }))
+        return formatOutput(await runArgv(["uv", "run", "python", "-m", "kepric_calculate", ...eargs], { cwd: context.directory }))
       }
       case "variance": {
         const eargs = ["variance"]
         if (args.values !== undefined) eargs.push(`--values=${args.values}`)
         if (args.form !== undefined) eargs.push(`--form=${args.form}`)
-        return formatOutput(await runArgv(["uv", "run", "python", ".opencode/scripts/calculate.py", ...eargs], { cwd: context.directory }))
+        return formatOutput(await runArgv(["uv", "run", "python", "-m", "kepric_calculate", ...eargs], { cwd: context.directory }))
       }
       case "stddev": {
         const eargs = ["stddev"]
         if (args.values !== undefined) eargs.push(`--values=${args.values}`)
         if (args.form !== undefined) eargs.push(`--form=${args.form}`)
-        return formatOutput(await runArgv(["uv", "run", "python", ".opencode/scripts/calculate.py", ...eargs], { cwd: context.directory }))
+        return formatOutput(await runArgv(["uv", "run", "python", "-m", "kepric_calculate", ...eargs], { cwd: context.directory }))
       }
       case "max": {
         const eargs = ["max"]
         if (args.values !== undefined) eargs.push(`--values=${args.values}`)
-        return formatOutput(await runArgv(["uv", "run", "python", ".opencode/scripts/calculate.py", ...eargs], { cwd: context.directory }))
+        return formatOutput(await runArgv(["uv", "run", "python", "-m", "kepric_calculate", ...eargs], { cwd: context.directory }))
       }
       case "min": {
         const eargs = ["min"]
         if (args.values !== undefined) eargs.push(`--values=${args.values}`)
-        return formatOutput(await runArgv(["uv", "run", "python", ".opencode/scripts/calculate.py", ...eargs], { cwd: context.directory }))
+        return formatOutput(await runArgv(["uv", "run", "python", "-m", "kepric_calculate", ...eargs], { cwd: context.directory }))
       }
       case "median": {
         const eargs = ["median"]
         if (args.values !== undefined) eargs.push(`--values=${args.values}`)
-        return formatOutput(await runArgv(["uv", "run", "python", ".opencode/scripts/calculate.py", ...eargs], { cwd: context.directory }))
+        return formatOutput(await runArgv(["uv", "run", "python", "-m", "kepric_calculate", ...eargs], { cwd: context.directory }))
       }
       case "quantile": {
         const eargs = ["quantile"]
         if (args.values !== undefined) eargs.push(`--values=${args.values}`)
         if (args.p !== undefined) eargs.push(`--p=${args.p}`)
-        return formatOutput(await runArgv(["uv", "run", "python", ".opencode/scripts/calculate.py", ...eargs], { cwd: context.directory }))
+        return formatOutput(await runArgv(["uv", "run", "python", "-m", "kepric_calculate", ...eargs], { cwd: context.directory }))
       }
       case "wilson": {
         const eargs = ["wilson"]
         if (args.k !== undefined) eargs.push(`--k=${args.k}`)
         if (args.n !== undefined) eargs.push(`--n=${args.n}`)
         if (args.z !== undefined) eargs.push(`--z=${args.z}`)
-        return formatOutput(await runArgv(["uv", "run", "python", ".opencode/scripts/calculate.py", ...eargs], { cwd: context.directory }))
+        return formatOutput(await runArgv(["uv", "run", "python", "-m", "kepric_calculate", ...eargs], { cwd: context.directory }))
       }
       case "binom-test": {
         const eargs = ["binom-test"]
@@ -176,64 +176,64 @@ export default tool({
         if (args.n !== undefined) eargs.push(`--n=${args.n}`)
         if (args.p !== undefined) eargs.push(`--p=${args.p}`)
         if (args.sided !== undefined) eargs.push(`--sided=${args.sided}`)
-        return formatOutput(await runArgv(["uv", "run", "python", ".opencode/scripts/calculate.py", ...eargs], { cwd: context.directory }))
+        return formatOutput(await runArgv(["uv", "run", "python", "-m", "kepric_calculate", ...eargs], { cwd: context.directory }))
       }
       case "normal-cdf": {
         const eargs = ["normal-cdf"]
         if (args.x !== undefined) eargs.push(`--x=${args.x}`)
-        return formatOutput(await runArgv(["uv", "run", "python", ".opencode/scripts/calculate.py", ...eargs], { cwd: context.directory }))
+        return formatOutput(await runArgv(["uv", "run", "python", "-m", "kepric_calculate", ...eargs], { cwd: context.directory }))
       }
       case "normal-ppf": {
         const eargs = ["normal-ppf"]
         if (args.q !== undefined) eargs.push(`--q=${args.q}`)
-        return formatOutput(await runArgv(["uv", "run", "python", ".opencode/scripts/calculate.py", ...eargs], { cwd: context.directory }))
+        return formatOutput(await runArgv(["uv", "run", "python", "-m", "kepric_calculate", ...eargs], { cwd: context.directory }))
       }
       case "log": {
         const eargs = ["log"]
         if (args.a !== undefined) eargs.push(`--a=${args.a}`)
-        return formatOutput(await runArgv(["uv", "run", "python", ".opencode/scripts/calculate.py", ...eargs], { cwd: context.directory }))
+        return formatOutput(await runArgv(["uv", "run", "python", "-m", "kepric_calculate", ...eargs], { cwd: context.directory }))
       }
       case "exp": {
         const eargs = ["exp"]
         if (args.a !== undefined) eargs.push(`--a=${args.a}`)
-        return formatOutput(await runArgv(["uv", "run", "python", ".opencode/scripts/calculate.py", ...eargs], { cwd: context.directory }))
+        return formatOutput(await runArgv(["uv", "run", "python", "-m", "kepric_calculate", ...eargs], { cwd: context.directory }))
       }
       case "log-factorial": {
         const eargs = ["log-factorial"]
         if (args.n !== undefined) eargs.push(`--n=${args.n}`)
-        return formatOutput(await runArgv(["uv", "run", "python", ".opencode/scripts/calculate.py", ...eargs], { cwd: context.directory }))
+        return formatOutput(await runArgv(["uv", "run", "python", "-m", "kepric_calculate", ...eargs], { cwd: context.directory }))
       }
       case "log-combination": {
         const eargs = ["log-combination"]
         if (args.n !== undefined) eargs.push(`--n=${args.n}`)
         if (args.k !== undefined) eargs.push(`--k=${args.k}`)
-        return formatOutput(await runArgv(["uv", "run", "python", ".opencode/scripts/calculate.py", ...eargs], { cwd: context.directory }))
+        return formatOutput(await runArgv(["uv", "run", "python", "-m", "kepric_calculate", ...eargs], { cwd: context.directory }))
       }
       case "log-beta": {
         const eargs = ["log-beta"]
         if (args.a !== undefined) eargs.push(`--a=${args.a}`)
         if (args.b !== undefined) eargs.push(`--b=${args.b}`)
-        return formatOutput(await runArgv(["uv", "run", "python", ".opencode/scripts/calculate.py", ...eargs], { cwd: context.directory }))
+        return formatOutput(await runArgv(["uv", "run", "python", "-m", "kepric_calculate", ...eargs], { cwd: context.directory }))
       }
       case "chisquare": {
         const eargs = ["chisquare"]
         if (args.observed !== undefined) eargs.push(`--observed=${args.observed}`)
         if (args.expected !== undefined) eargs.push(`--expected=${args.expected}`)
-        return formatOutput(await runArgv(["uv", "run", "python", ".opencode/scripts/calculate.py", ...eargs], { cwd: context.directory }))
+        return formatOutput(await runArgv(["uv", "run", "python", "-m", "kepric_calculate", ...eargs], { cwd: context.directory }))
       }
       case "shuffle": {
         const eargs = ["shuffle"]
         if (args.values !== undefined) eargs.push(`--values=${args.values}`)
         if (args.seed !== undefined) eargs.push(`--seed=${args.seed}`)
-        return formatOutput(await runArgv(["uv", "run", "python", ".opencode/scripts/calculate.py", ...eargs], { cwd: context.directory }))
+        return formatOutput(await runArgv(["uv", "run", "python", "-m", "kepric_calculate", ...eargs], { cwd: context.directory }))
       }
       case "derive-seed": {
         const eargs = ["derive-seed"]
         if (args.text !== undefined) eargs.push(`--text=${args.text}`)
-        return formatOutput(await runArgv(["uv", "run", "python", ".opencode/scripts/calculate.py", ...eargs], { cwd: context.directory }))
+        return formatOutput(await runArgv(["uv", "run", "python", "-m", "kepric_calculate", ...eargs], { cwd: context.directory }))
       }
       case "help": {
-        return "calculate — Pure-query arithmetic, counting, and statistics — 30 deterministic ops (add, subtract, multiply, divide, sum, count + Q-CALC-EXPANSION's 24: statistics, combinatorics, distribution, seeded permutation), each returning THE TRACE LINE ({\"op\",\"args\",\"result\"} JSON — the provenance inseparable from the number). Stateless, actorless: no store, no session; domain errors refuse ThreePart-shaped (Expected/Found/Next-action) — the same inputs always return the same trace bytes (Q-CALC-1, 2026-09-28 + Q-CALC-EXPANSION, 2026-11-25). anti_scenario: NOT a calculator for prose, NOT a mutation surface, NOT a statistics library beyond the ruled surface — no simulation, no regression suites, no dataset ingestion.\n\nOperations:\n  add  [uv run python .opencode/scripts/calculate.py add]\n    a + b — the sum of two numbers (deterministic)\n      - a [required]: the first operand (a number)\n      - b [required]: the second operand (a number)\n    example: operation=\"add\", a=\"<value>\", b=\"<value>\"\n  subtract  [uv run python .opencode/scripts/calculate.py subtract]\n    a - b — the difference of two numbers (deterministic)\n      - a [required]: the first operand (a number)\n      - b [required]: the second operand (a number)\n    example: operation=\"subtract\", a=\"<value>\", b=\"<value>\"\n  multiply  [uv run python .opencode/scripts/calculate.py multiply]\n    a * b — the product of two numbers (deterministic)\n      - a [required]: the first operand (a number)\n      - b [required]: the second operand (a number)\n    example: operation=\"multiply\", a=\"<value>\", b=\"<value>\"\n  divide  [uv run python .opencode/scripts/calculate.py divide]\n    a / b — the quotient of two numbers (deterministic)\n      - a [required]: the first operand (a number)\n      - b [required]: the second operand (a number)\n    example: operation=\"divide\", a=\"<value>\", b=\"<value>\"\n  sum  [uv run python .opencode/scripts/calculate.py sum]\n    the total of a JSON array of numbers (deterministic)\n      - values [required]: a JSON array of numbers to total\n    example: operation=\"sum\", values=\"<value>\"\n  count  [uv run python .opencode/scripts/calculate.py count]\n    the number of elements in a JSON array (deterministic)\n      - values [required]: a JSON array whose elements to count\n    example: operation=\"count\", values=\"<value>\"\n  sqrt  [uv run python .opencode/scripts/calculate.py sqrt]\n    the principal square root of a (deterministic) — reach for it when a derivation needs a radical (a bound's half-width, a standard deviation from a variance)\n      - a [required]: the radicand (a number, as a string)\n    example: operation=\"sqrt\", a=\"<value>\"\n  power  [uv run python .opencode/scripts/calculate.py power]\n    a raised to b, b real (deterministic) — the threshold constants and growth factors (a z-squared term, a decay ladder)\n      - a [required]: the base (a number, as a string)\n      - b [required]: the exponent (a number, as a string)\n    example: operation=\"power\", a=\"<value>\", b=\"<value>\"\n  factorial  [uv run python .opencode/scripts/calculate.py factorial]\n    n! in exact, arbitrary-precision int (deterministic) — the exact binomial chains' building block\n      - n [required]: the count (an integer, as a string)\n    example: operation=\"factorial\", n=\"<value>\"\n  combination  [uv run python .opencode/scripts/calculate.py combination]\n    C(n, k) in exact int (deterministic) — the count of ways to choose; the sign-test tail's building block\n      - n [required]: the population count (an integer, as a string)\n      - k [required]: the selection count (an integer, as a string)\n    example: operation=\"combination\", n=\"<value>\", k=\"<value>\"\n  proportion  [uv run python .opencode/scripts/calculate.py proportion]\n    the share part/whole (deterministic) — the raw rate; pair with wilson when quoting an interval at small n\n      - part [required]: the part (a number, as a string)\n      - whole [required]: the whole (a nonzero number, as a string)\n    example: operation=\"proportion\", part=\"<value>\", whole=\"<value>\"\n  mean  [uv run python .opencode/scripts/calculate.py mean]\n    the arithmetic mean of a JSON array of finite numbers (deterministic) — the center of a list (pace per vote, counts per pair)\n      - values [required]: the list (a non-empty JSON array of numbers)\n    example: operation=\"mean\", values=\"<value>\"\n  variance  [uv run python .opencode/scripts/calculate.py variance]\n    the population or sample variance of a JSON array (deterministic) — the dispersion behind a plus-or-minus half-width; --form=sample unless the whole population is in hand\n      - values [required]: the list (a non-empty JSON array of numbers)\n      - form [required]: the form: population or sample (one of: population, sample)\n    example: operation=\"variance\", values=\"<value>\", form=\"<value>\"\n  stddev  [uv run python .opencode/scripts/calculate.py stddev]\n    the population or sample standard deviation of a JSON array (deterministic) — the plus-or-minus figure itself; --form=sample unless the whole population is in hand\n      - values [required]: the list (a non-empty JSON array of numbers)\n      - form [required]: the form: population or sample (one of: population, sample)\n    example: operation=\"stddev\", values=\"<value>\", form=\"<value>\"\n  max  [uv run python .opencode/scripts/calculate.py max]\n    the greatest element of a JSON array of finite numbers (deterministic) — the top of a list (a ladder's bound, a ceiling)\n      - values [required]: the list (a non-empty JSON array of numbers)\n    example: operation=\"max\", values=\"<value>\"\n  min  [uv run python .opencode/scripts/calculate.py min]\n    the least element of a JSON array of finite numbers (deterministic) — the bottom of a list (a floor, a fastest pace)\n      - values [required]: the list (a non-empty JSON array of numbers)\n    example: operation=\"min\", values=\"<value>\"\n  median  [uv run python .opencode/scripts/calculate.py median]\n    the middle value of a JSON array of finite numbers (deterministic) — the robust center, unaffected by one extreme\n      - values [required]: the list (a non-empty JSON array of numbers)\n    example: operation=\"median\", values=\"<value>\"\n  quantile  [uv run python .opencode/scripts/calculate.py quantile]\n    the p-quantile by fixed (n-1)-based linear interpolation (deterministic) — the cut point (quartiles at p=0.25/0.75, a datum's tails)\n      - values [required]: the list (a non-empty JSON array of numbers)\n      - p [required]: the quantile position in [0, 1] (a number, as a string)\n    example: operation=\"quantile\", values=\"<value>\", p=\"<value>\"\n  wilson  [uv run python .opencode/scripts/calculate.py wilson]\n    the Wilson score interval [lo, hi] of k in n at z (deterministic) — the honest interval for a share at small n, never the raw k/n alone; supply z from normal-ppf (1.96 for 95%)\n      - k [required]: the success count (an integer, as a string)\n      - n [required]: the trial count (an integer >= 1, as a string)\n      - z [required]: the z constant (a positive number, as a string)\n    example: operation=\"wilson\", k=\"<value>\", n=\"<value>\", z=\"<value>\"\n  binom-test  [uv run python .opencode/scripts/calculate.py binom-test]\n    the exact binomial tail p of k in n at p, one or two sided (deterministic) — the sign test: did k of n exceed chance? the two-sided p answers directly; also the power ladder's atom at a general p\n      - k [required]: the success count (an integer, as a string)\n      - n [required]: the trial count (an integer >= 0, as a string)\n      - p [required]: the null probability in [0, 1] (a number, as a string)\n      - sided [required]: the sidedness: two or one (one of: two, one)\n    example: operation=\"binom-test\", k=\"<value>\", n=\"<value>\", p=\"<value>\", sided=\"<value>\"\n  normal-cdf  [uv run python .opencode/scripts/calculate.py normal-cdf]\n    the standard normal CDF at x (deterministic) — the tail beyond x (the df=1 chi-square p's second step)\n      - x [required]: the point (a number, as a string)\n    example: operation=\"normal-cdf\", x=\"<value>\"\n  normal-ppf  [uv run python .opencode/scripts/calculate.py normal-ppf]\n    the standard normal inverse CDF at q (deterministic) — the z constant from a confidence level (0.975 -> 1.96); feeds wilson\n      - q [required]: the probability strictly inside (0, 1) (a number, as a string)\n    example: operation=\"normal-ppf\", q=\"<value>\"\n  log  [uv run python .opencode/scripts/calculate.py log]\n    the natural logarithm of a (deterministic) — the log-space front door (any base stepwise: log(a)/log(b))\n      - a [required]: the argument (a positive number, as a string)\n    example: operation=\"log\", a=\"<value>\"\n  exp  [uv run python .opencode/scripts/calculate.py exp]\n    e raised to a (deterministic) — the log-space chains' return step\n      - a [required]: the exponent (a number, as a string)\n    example: operation=\"exp\", a=\"<value>\"\n  log-factorial  [uv run python .opencode/scripts/calculate.py log-factorial]\n    the natural log of n! (deterministic) — ln(n!) past the 171! float boundary\n      - n [required]: the count (a non-negative integer, as a string)\n    example: operation=\"log-factorial\", n=\"<value>\"\n  log-combination  [uv run python .opencode/scripts/calculate.py log-combination]\n    the natural log of C(n, k) (deterministic) — ln C(n,k) at large n (the far-ladder route)\n      - n [required]: the population count (an integer, as a string)\n      - k [required]: the selection count (an integer, as a string)\n    example: operation=\"log-combination\", n=\"<value>\", k=\"<value>\"\n  log-beta  [uv run python .opencode/scripts/calculate.py log-beta]\n    the natural log of the Beta function B(a, b) (deterministic) — the Bayes-factor chain's core term (with log and exp the full chain)\n      - a [required]: the first shape (a positive number, as a string)\n      - b [required]: the second shape (a positive number, as a string)\n    example: operation=\"log-beta\", a=\"<value>\", b=\"<value>\"\n  chisquare  [uv run python .opencode/scripts/calculate.py chisquare]\n    the goodness-of-fit [statistic, df] of observed vs expected (deterministic) — the class-balance question (does the observed mix fit expectation?); the df=1 p composes stepwise via sqrt + normal-cdf\n      - observed [required]: the observed counts (a non-empty JSON array of numbers)\n      - expected [required]: the expected counts (a non-empty JSON array of positive numbers)\n    example: operation=\"chisquare\", observed=\"<value>\", expected=\"<value>\"\n  shuffle  [uv run python .opencode/scripts/calculate.py shuffle]\n    the deterministic permutation of a JSON array under a seed (deterministic) — the seeded presentation draw (the order-bias cure); derive the seed from a handle via derive-seed\n      - values [required]: the list (a non-empty JSON array)\n      - seed [required]: the seed (an integer, as a string — required, never random)\n    example: operation=\"shuffle\", values=\"<value>\", seed=\"<value>\"\n  derive-seed  [uv run python .opencode/scripts/calculate.py derive-seed]\n    the stable integer seed derived from a text handle (deterministic) — the stable integer from a run_id or any handle; feeds shuffle's seed\n      - text [required]: the handle (any string)\n    example: operation=\"derive-seed\", text=\"<value>\""
+        return "calculate — Pure-query arithmetic, counting, and statistics — 30 deterministic ops (add, subtract, multiply, divide, sum, count + Q-CALC-EXPANSION's 24: statistics, combinatorics, distribution, seeded permutation), each returning THE TRACE LINE ({\"op\",\"args\",\"result\"} JSON — the provenance inseparable from the number). Stateless, actorless: no store, no session; domain errors refuse ThreePart-shaped (Expected/Found/Next-action) — the same inputs always return the same trace bytes (Q-CALC-1, 2026-09-28 + Q-CALC-EXPANSION, 2026-11-25). anti_scenario: NOT a calculator for prose, NOT a mutation surface, NOT a statistics library beyond the ruled surface — no simulation, no regression suites, no dataset ingestion.\n\nOperations:\n  add  [uv run python -m kepric_calculate add]\n    a + b — the sum of two numbers (deterministic)\n      - a [required]: the first operand (a number)\n      - b [required]: the second operand (a number)\n    example: operation=\"add\", a=\"<value>\", b=\"<value>\"\n  subtract  [uv run python -m kepric_calculate subtract]\n    a - b — the difference of two numbers (deterministic)\n      - a [required]: the first operand (a number)\n      - b [required]: the second operand (a number)\n    example: operation=\"subtract\", a=\"<value>\", b=\"<value>\"\n  multiply  [uv run python -m kepric_calculate multiply]\n    a * b — the product of two numbers (deterministic)\n      - a [required]: the first operand (a number)\n      - b [required]: the second operand (a number)\n    example: operation=\"multiply\", a=\"<value>\", b=\"<value>\"\n  divide  [uv run python -m kepric_calculate divide]\n    a / b — the quotient of two numbers (deterministic)\n      - a [required]: the first operand (a number)\n      - b [required]: the second operand (a number)\n    example: operation=\"divide\", a=\"<value>\", b=\"<value>\"\n  sum  [uv run python -m kepric_calculate sum]\n    the total of a JSON array of numbers (deterministic)\n      - values [required]: a JSON array of numbers to total\n    example: operation=\"sum\", values=\"<value>\"\n  count  [uv run python -m kepric_calculate count]\n    the number of elements in a JSON array (deterministic)\n      - values [required]: a JSON array whose elements to count\n    example: operation=\"count\", values=\"<value>\"\n  sqrt  [uv run python -m kepric_calculate sqrt]\n    the principal square root of a (deterministic) — reach for it when a derivation needs a radical (a bound's half-width, a standard deviation from a variance)\n      - a [required]: the radicand (a number, as a string)\n    example: operation=\"sqrt\", a=\"<value>\"\n  power  [uv run python -m kepric_calculate power]\n    a raised to b, b real (deterministic) — the threshold constants and growth factors (a z-squared term, a decay ladder)\n      - a [required]: the base (a number, as a string)\n      - b [required]: the exponent (a number, as a string)\n    example: operation=\"power\", a=\"<value>\", b=\"<value>\"\n  factorial  [uv run python -m kepric_calculate factorial]\n    n! in exact int within the 4300-digit emission cap (deterministic; past the cap the pre-gate refuses naming log-factorial) — the exact binomial chains' building block\n      - n [required]: the count (an integer, as a string)\n    example: operation=\"factorial\", n=\"<value>\"\n  combination  [uv run python -m kepric_calculate combination]\n    C(n, k) in exact int (deterministic) — the count of ways to choose; the sign-test tail's building block\n      - n [required]: the population count (an integer, as a string)\n      - k [required]: the selection count (an integer, as a string)\n    example: operation=\"combination\", n=\"<value>\", k=\"<value>\"\n  proportion  [uv run python -m kepric_calculate proportion]\n    the share part/whole (deterministic) — the raw rate; pair with wilson when quoting an interval at small n\n      - part [required]: the part (a number, as a string)\n      - whole [required]: the whole (a nonzero number, as a string)\n    example: operation=\"proportion\", part=\"<value>\", whole=\"<value>\"\n  mean  [uv run python -m kepric_calculate mean]\n    the arithmetic mean of a JSON array of finite numbers (deterministic) — the center of a list (pace per vote, counts per pair)\n      - values [required]: the list (a non-empty JSON array of numbers)\n    example: operation=\"mean\", values=\"<value>\"\n  variance  [uv run python -m kepric_calculate variance]\n    the population or sample variance of a JSON array (deterministic) — the dispersion behind a plus-or-minus half-width; --form=sample unless the whole population is in hand\n      - values [required]: the list (a non-empty JSON array of numbers)\n      - form [required]: the form: population or sample (one of: population, sample)\n    example: operation=\"variance\", values=\"<value>\", form=\"<value>\"\n  stddev  [uv run python -m kepric_calculate stddev]\n    the population or sample standard deviation of a JSON array (deterministic) — the plus-or-minus figure itself; --form=sample unless the whole population is in hand\n      - values [required]: the list (a non-empty JSON array of numbers)\n      - form [required]: the form: population or sample (one of: population, sample)\n    example: operation=\"stddev\", values=\"<value>\", form=\"<value>\"\n  max  [uv run python -m kepric_calculate max]\n    the greatest element of a JSON array of finite numbers (deterministic) — the top of a list (a ladder's bound, a ceiling)\n      - values [required]: the list (a non-empty JSON array of numbers)\n    example: operation=\"max\", values=\"<value>\"\n  min  [uv run python -m kepric_calculate min]\n    the least element of a JSON array of finite numbers (deterministic) — the bottom of a list (a floor, a fastest pace)\n      - values [required]: the list (a non-empty JSON array of numbers)\n    example: operation=\"min\", values=\"<value>\"\n  median  [uv run python -m kepric_calculate median]\n    the middle value of a JSON array of finite numbers (deterministic) — the robust center, unaffected by one extreme\n      - values [required]: the list (a non-empty JSON array of numbers)\n    example: operation=\"median\", values=\"<value>\"\n  quantile  [uv run python -m kepric_calculate quantile]\n    the p-quantile by fixed (n-1)-based linear interpolation (deterministic) — the cut point (quartiles at p=0.25/0.75, a datum's tails)\n      - values [required]: the list (a non-empty JSON array of numbers)\n      - p [required]: the quantile position in [0, 1] (a number, as a string)\n    example: operation=\"quantile\", values=\"<value>\", p=\"<value>\"\n  wilson  [uv run python -m kepric_calculate wilson]\n    the Wilson score interval [lo, hi] of k in n at z (deterministic) — the honest interval for a share at small n, never the raw k/n alone; supply z from normal-ppf (1.96 for 95%)\n      - k [required]: the success count (an integer, as a string)\n      - n [required]: the trial count (an integer >= 1, as a string)\n      - z [required]: the z constant (a positive number, as a string)\n    example: operation=\"wilson\", k=\"<value>\", n=\"<value>\", z=\"<value>\"\n  binom-test  [uv run python -m kepric_calculate binom-test]\n    the exact binomial tail p of k in n at p, one or two sided (deterministic) — the sign test: did k of n exceed chance? the two-sided p is the likelihood method (the sum over all j with P(X=j) <= P(X=k), never the doubled smaller tail); also the power ladder's atom at a general p\n      - k [required]: the success count (an integer, as a string)\n      - n [required]: the trial count (an integer >= 0, as a string; the p=0.5 exact lane's compute-cost ceiling: n <= 10000 — past it the pre-gate refuses naming the log-combination + normal-cdf route)\n      - p [required]: the null probability in [0, 1] (a number, as a string)\n      - sided [required]: the sidedness: two or one (one of: two, one)\n    example: operation=\"binom-test\", k=\"<value>\", n=\"<value>\", p=\"<value>\", sided=\"<value>\"\n  normal-cdf  [uv run python -m kepric_calculate normal-cdf]\n    the standard normal CDF at x (deterministic) — the tail beyond x (the df=1 chi-square p's second step)\n      - x [required]: the point (a number, as a string)\n    example: operation=\"normal-cdf\", x=\"<value>\"\n  normal-ppf  [uv run python -m kepric_calculate normal-ppf]\n    the standard normal inverse CDF at q (deterministic) — the z constant from a confidence level (0.975 -> 1.96); feeds wilson\n      - q [required]: the probability strictly inside (0, 1) (a number, as a string)\n    example: operation=\"normal-ppf\", q=\"<value>\"\n  log  [uv run python -m kepric_calculate log]\n    the natural logarithm of a (deterministic) — the log-space front door (any base stepwise: log(a)/log(b))\n      - a [required]: the argument (a positive number, as a string)\n    example: operation=\"log\", a=\"<value>\"\n  exp  [uv run python -m kepric_calculate exp]\n    e raised to a (deterministic) — the log-space chains' return step\n      - a [required]: the exponent (a number, as a string)\n    example: operation=\"exp\", a=\"<value>\"\n  log-factorial  [uv run python -m kepric_calculate log-factorial]\n    the natural log of n! (deterministic) — ln(n!) past the 171! float boundary\n      - n [required]: the count (a non-negative integer, as a string)\n    example: operation=\"log-factorial\", n=\"<value>\"\n  log-combination  [uv run python -m kepric_calculate log-combination]\n    the natural log of C(n, k) (deterministic) — ln C(n,k) at large n (the far-ladder route)\n      - n [required]: the population count (an integer, as a string)\n      - k [required]: the selection count (an integer, as a string)\n    example: operation=\"log-combination\", n=\"<value>\", k=\"<value>\"\n  log-beta  [uv run python -m kepric_calculate log-beta]\n    the natural log of the Beta function B(a, b) (deterministic) — the Bayes-factor chain's core term (with log and exp the full chain)\n      - a [required]: the first shape (a positive number, as a string)\n      - b [required]: the second shape (a positive number, as a string)\n    example: operation=\"log-beta\", a=\"<value>\", b=\"<value>\"\n  chisquare  [uv run python -m kepric_calculate chisquare]\n    the goodness-of-fit [statistic, df] of observed vs expected (deterministic) — the class-balance question (does the observed mix fit expectation?); the df=1 p composes stepwise via sqrt + normal-cdf\n      - observed [required]: the observed counts (a non-empty JSON array of numbers)\n      - expected [required]: the expected counts (a non-empty JSON array of positive numbers)\n    example: operation=\"chisquare\", observed=\"<value>\", expected=\"<value>\"\n  shuffle  [uv run python -m kepric_calculate shuffle]\n    the deterministic permutation of a JSON array under a seed (deterministic) — the seeded presentation draw (the order-bias cure); derive the seed from a handle via derive-seed\n      - values [required]: the list (a non-empty JSON array)\n      - seed [required]: the seed (an integer, as a string — required, never random)\n    example: operation=\"shuffle\", values=\"<value>\", seed=\"<value>\"\n  derive-seed  [uv run python -m kepric_calculate derive-seed]\n    the stable integer seed derived from a text handle (deterministic) — the stable integer from a run_id or any handle; feeds shuffle's seed\n      - text [required]: the handle (any string)\n    example: operation=\"derive-seed\", text=\"<value>\""
       }
     }
     return `Unknown operation: ${args.operation}`
