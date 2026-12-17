@@ -6,22 +6,23 @@ import { tmpdir } from "node:os"
 import { basename, dirname, join, resolve } from "node:path"
 
 /**
- * content-query — the content system's six-op query surface (Q1's ruled id,
+ * content-query — the content system's four-op query surface (Q1's ruled id,
  * the cgc mirror: code-graph-context wraps scripts/code_graph_context.py;
- * content-query wraps scripts/content/query.py).
+ * content-query wraps the package's module form: kepric_kiroku.query).
  *
- * ONE query surface, composite backend (the successor-absorption law):
- * fuzzy/ranked/faceted queries route to the Typesense index
- * (content__{repo}__{tree}); exact-literal/coverage-complete queries route
- * to the deterministic scan channel (rg-class, git-admitted); agents never
- * choose engines. The five INDEX ops (search/citations-of/resolve/info/
- * browse) SELF-ENSURE the per-tree watcher daemon before serving (Q10's
- * start choreography — present -> no-op with pids; absent -> spawn + ready
- * wait); exact (the scan channel) is daemon-free and network-free — the
- * exact-lane diet (FR-MEM-0584 + amendment 69, 2026-12-08): the scan is
- * coordinates -> walk -> rg -> post-filter ONLY. The refusal shape
- * throughout: Expected / Found /
- * Next-action on stderr — a refusal never serves degraded results.
+ * ONE query surface (the successor-absorption law, the rg kill — amendment
+ * 67, 2026-12-11): every query routes to the tree's EMBEDDED index
+ * (content__{repo}__{tree} at .plans/state/content-index/); agents never
+ * choose engines. The scan channel is DELETED (the index is the read
+ * system; its gaps are friction to file and cure, never bypasses). THE
+ * READ-FLIP (amendment 103's cure, the completeness-gap analysis's
+ * build/read-flip, 2026-12-14): the watcher self-ensure RETIRED (the
+ * embedded plane needs no watcher — the write-trigger + the parity organ
+ * serve it); the alias-flip mint dissolved into search's lazy floor;
+ * citations-of RETIRED TAUGHT (F6 — the argv composition stands, a named
+ * refusal served through the engine, never a usage error). The refusal
+ * shape throughout: Expected / Found / Next-action on stderr — a refusal
+ * never serves degraded results.
  *
  * Worktree-aware via `project` (the cgc re-root pattern, CA-2): member
  * sessions inherit the coordinator's cwd (the main clone), so the
@@ -75,12 +76,10 @@ function formatOutput(result: {
 
 /** The args shape the schema below declares — composeQueryArgv's input contract. */
 export type QueryArgs = {
-  operation: "search" | "exact" | "citations-of" | "resolve" | "info" | "browse" | "help"
+  operation: "search" | "citations-of" | "resolve" | "info" | "browse" | "help"
   query?: string
-  pattern?: string
   target?: string
   identifier?: string
-  regex?: boolean
   citing?: string
   status?: string
   kind?: string
@@ -116,14 +115,6 @@ export function composeQueryArgv(args: QueryArgs): string[] {
       if (args.filter_by !== undefined) argv.push("--filter-by", args.filter_by)
       if (args.facet_by !== undefined) argv.push("--facet-by", args.facet_by)
       if (args.limit !== undefined) argv.push("--limit", String(args.limit))
-      if (args.mint) argv.push("--mint")
-      if (args.staleness_check) argv.push("--staleness-check")
-      return argv
-    }
-    case "exact": {
-      if (!args.pattern) throw new Error("exact requires --pattern <the literal or regex>")
-      const argv = ["exact", args.pattern]
-      if (args.regex) argv.push("--regex")
       if (args.mint) argv.push("--mint")
       if (args.staleness_check) argv.push("--staleness-check")
       return argv
@@ -214,7 +205,7 @@ function sanitizeLockToken(token: string): string {
 /**
  * serialLockPath — the lock key: the tool + tree coordinates
  * ($TMPDIR/hikari-content-query-{repo}-{tree}.lock). The derivation mirrors
- * the substrate's own (scripts/content/walk.py: derive_repo_name /
+ * the package's own (kepric_kiroku.content.walk: derive_repo_name /
  * derive_tree_coordinate) at zero subprocess cost: the tree root is the
  * nearest ancestor carrying a .git entry; a .git DIRECTORY is the main
  * clone ({tree} = "main", {repo} = the root's basename); a .git FILE is a
@@ -338,44 +329,36 @@ export async function withSerialLock<T>(queryCwd: string, serve: () => Promise<T
 
 export default tool({
   description:
-    "Query the content system (the indexed corpus + the citations channel): search (fuzzy/ranked/faceted over the Typesense index), exact (coverage-complete literal/regex scan of the git-admitted tree, file:line:match with zero-indexed lines), citations-of (the citation records pointing at a target), resolve (the canonical record for a bare identifier — admitted path or fuzzy title), info (a collection's metadata: doc count, freshness, field definitions), browse (the faceted drill-down: list a facet's values, then drill into one). ONE query surface, composite backend — agents never choose engines. anti_scenario: do NOT use search for exact-literal or coverage-complete matching (exact owns it: every match, not a ranked subset); do NOT use content-query for single-hop Python symbol lookups (symbol-lookup) or multi-hop code questions (code-graph-context); a refusal (Expected/Found/Next-action) is data — never retry it as a degraded query. SERIAL (amendment 69): one invocation at a time — the wrapper's single-flight lock makes parallel callers wait their turn, never a refusal.",
+    "Query the content system (the indexed corpus): search (fuzzy/ranked/faceted over the tree's embedded index — the carrier line riding every serve), resolve (the canonical record for a bare identifier — admitted path, registry family, or fuzzy title), info (the collection's metadata: doc count, the parity receipt's freshness, field definitions), browse (the faceted drill-down: list a facet's values, then drill into one); citations-of RETIRED (a named refusal — the citations channel is the standing non-goal). ONE query surface over the embedded index — agents never choose engines. anti_scenario: the scan channel is DELETED (the rg kill, amendment 67, 2026-12-11) — coverage-complete enumeration is not served at seats (the parity instrument owns the proof); if the index does not serve a read, file friction and correct the index — never reach for a raw scan; do NOT use content-query for single-hop Python symbol lookups (symbol-lookup) or multi-hop code questions (code-graph-context); a refusal (Expected/Found/Next-action) is data — never retry it as a degraded query. SERIAL (amendment 69): one invocation at a time — the wrapper's single-flight lock makes parallel callers wait their turn, never a refusal.",
   args: {
     operation: tool.schema
-      .enum(["search", "exact", "citations-of", "resolve", "info", "browse"])
+      .enum(["search", "citations-of", "resolve", "info", "browse"])
       .or(tool.schema.literal("help"))
       .describe("Operation to perform (use \"help\" to print usage)"),
     query: tool.schema
       .string()
       .optional()
       .describe("search: the multi-word typo-tolerant query (required by search)"),
-    pattern: tool.schema
-      .string()
-      .optional()
-      .describe("exact: the literal pattern (or regex with regex=true) — required by exact"),
     target: tool.schema
       .string()
       .optional()
-      .describe("citations-of: the identifier or file the citations point at — required by citations-of"),
+      .describe("citations-of (RETIRED TAUGHT — F6): the identifier or file the retired op's refusal names (required by citations-of; the flags ride the taught refusal, never a serve)"),
     identifier: tool.schema
       .string()
       .optional()
       .describe("resolve: a doc handle, a title, a file path — the bare identifier (required by resolve)"),
-    regex: tool.schema
-      .boolean()
-      .optional()
-      .describe("exact: treat the pattern as a regex (rg's grammar) — literal by default"),
     citing: tool.schema
       .string()
       .optional()
-      .describe("citations-of: filter to one citing path"),
+      .describe("citations-of (RETIRED TAUGHT — F6): filter to one citing path (rides the taught refusal, never a serve)"),
     status: tool.schema
       .string()
       .optional()
-      .describe("citations-of: filter by resolution_status (valid/dead_path)"),
+      .describe("citations-of (RETIRED TAUGHT — F6): filter by resolution_status valid/dead_path (rides the taught refusal, never a serve)"),
     kind: tool.schema
       .string()
       .optional()
-      .describe("info: which channel's collection — content | citations (default content)"),
+      .describe("info: which channel's collection — content | citations (default content; the citations kind is RETIRED TAUGHT — F6, a named refusal)"),
     facet: tool.schema
       .string()
       .optional()
@@ -387,7 +370,7 @@ export default tool({
     filter_by: tool.schema
       .string()
       .optional()
-      .describe("search: Typesense filter_by over the schema's facet fields"),
+      .describe("search: the engine's filter grammar (field:value terms, AND/OR/NOT) over the schema's facet fields"),
     facet_by: tool.schema
       .string()
       .optional()
@@ -399,11 +382,11 @@ export default tool({
     mint: tool.schema
       .boolean()
       .optional()
-      .describe("the five index ops (search/citations-of/resolve/info/browse): on a missing collection, lazily mint it (extract the tree -> create -> import -> verify -> flip the alias) — exact (the scan channel) takes no --mint (argparse rejects it loudly)"),
+      .describe("the explicit operator act at any op: build the tree's content index when absent, then serve (the parity check's --build precedent); search's lazy floor owns the quiet first-build"),
     staleness_check: tool.schema
       .boolean()
       .optional()
-      .describe("search/citations-of/resolve/browse: refuse (Expected/Found/Next-action) when the index is stale beyond the per-tree staleness contract — exact (the scan channel) takes no --staleness-check (argparse rejects it loudly)"),
+      .describe("search/resolve/browse: refuse (Expected/Found/Next-action) when the parity organ's cached receipt is divergent — an absent receipt is 'unchecked' honest, never a refusal on the absence of knowledge"),
     project: tool.schema
       .string()
       .optional()
@@ -432,35 +415,44 @@ export default tool({
 
     switch (args.operation) {
       case "help":
-        return `content-query — the content system's six-op query surface (Q1's ruled id, the cgc mirror)
+        return `content-query — the content system's four-op query surface over
+the EMBEDDED index (Q1's ruled id, the cgc mirror; the read-flip)
 
 Operations:
-  search        fuzzy/ranked/faceted -> the Typesense index (exit 0 for ANY
-                completed search — an empty result set is a valid answer,
-                never a soft-fail; exit 1 NEVER used; exit 2 operational)
-  exact         the deterministic scan channel (rg-class, git-admitted):
-                coverage-complete file:line:match with ZERO-INDEXED line
-                numbers. Exit 0 matches / 1 no matches / 2 operational
-  citations-of  the citation records pointing at an identifier or file.
-                Exit 0 found / 1 none / 2 operational
-  resolve       the canonical record for a bare identifier — composite: the
-                deterministic leg for an admitted repo-relative path (its
-                floor record), the index's fuzzy leg otherwise; an ambiguous
-                top-score tie REFUSES with the disambiguation payload (the
-                candidates listed on stdout). Exit 0 / 1 no match / 2
-                operational-or-ambiguous
-  info          a collection's metadata: doc count, freshness (the per-tree
-                staleness contract's state), the field definitions.
-                Exit 0 returned / 2 operational
+  search        fuzzy/ranked/faceted -> the tree's embedded index. The LAZY
+                FLOOR fires here alone (the first reader pays — no partial
+                serve); the malformed filter/facet lane refuses TEACHING the
+                grammar. Exit 0 for ANY completed search — an empty result
+                set is a valid answer, never a soft-fail; exit 1 NEVER
+                used; exit 2 operational
+  citations-of  RETIRED at the flip (F6 — the citations channel is the
+                standing named non-goal): the argv still composes, the
+                engine serves a named refusal naming the migration plan's
+                lane, never a usage error. Exit 2
+  resolve       the canonical record for a bare identifier — composite:
+                the floor leg for an admitted repo-relative path (its
+                floor record, served WHOLE), the REGISTRY leg for
+                identifier-family shapes (the LIVE registries — the
+                never-fall rule, index-free), the fuzzy leg otherwise; an
+                ambiguous top-score tie REFUSES with the disambiguation
+                payload (the candidates listed on stdout). Exit 0 / 1 no
+                match / 2 operational-or-ambiguous
+  info          the collection's metadata: doc count, the receipt-gate's
+                freshness form (the parity organ's cached verdict —
+                'unchecked' honest when no receipt stands), the field
+                definitions. Exit 0 returned / 2 operational
   browse        the faceted drill-down: --facet lists the facet's values with
                 counts; --facet + --value drills into one value's documents.
                 Exit 0 / 1 no values / 2 operational
 
 The refusal shape throughout: Expected / Found / Next-action on stderr —
-a refusal never serves degraded results. A missing collection refuses
-(re-run with mint=true to lazily provision it); a staleness-beyond-contract
-condition refuses when staleness_check=true (the ALWAYS-ON binding is the
-stage-4-gate's riding ruling: the opt-in flag stands).
+a refusal never serves degraded results. The mount guard (op-grained):
+an absent index home REFUSES naming the build — search's lazy floor
+owns the first-build alone. --mint is the explicit operator act at any
+op (build-then-serve, the parity check's --build precedent);
+staleness_check=true refuses on KNOWN staleness — a divergent parity
+receipt refuses; an absent receipt is 'unchecked', honest, never a
+refusal on the absence of knowledge.
 
 Params:
   project [optional]: Plan slug under .worktrees/ — re-roots the
@@ -468,12 +460,12 @@ Params:
                      into that worktree (all ops); a missing worktree
                      refuses loudly. Omit for the current checkout.
 
-The five index ops (search/citations-of/resolve/info/browse) SELF-ENSURE the
-per-tree watcher daemon before serving (Q10): present -> no-op with pids;
-absent -> spawn + ready wait. exact (the scan channel) is daemon-free and
-network-free — the exact-lane diet (FR-MEM-0584 + amendment 69, 2026-12-08):
-the scan is coordinates -> walk -> rg -> post-filter ONLY, no --mint, no
---staleness-check (argparse rejects unknown flags loudly).
+The carrier line (U6's frozen contract — mount_state, state,
+divergences, epoch) rides EVERY serve on stdout. The watcher
+choreography RETIRED at the read-flip (the embedded plane needs no
+watcher — the write-trigger + the parity organ serve it). The scan
+channel is DELETED (the rg kill, amendment 67): every query routes to
+the index.
 
 The wrapper-level serial guard (amendment 69's structural cure, the retro's
 corrective action §4-A-5 — retro/w3-t2-close): every op dispatch rides a
@@ -482,12 +474,11 @@ WAIT (a bounded poll, never an error); a crashed holder's lock self-cures
 at the TTL (120s).
 
 Examples:
-  uv run python /Users/marklosey/projects/kepric/hikari/scripts/content/query.py search "multi word query" --facet-by doc_class
-  uv run python /Users/marklosey/projects/kepric/hikari/scripts/content/query.py exact needle_alpha
-  uv run python /Users/marklosey/projects/kepric/hikari/scripts/content/query.py citations-of target.md --status valid
-  uv run python /Users/marklosey/projects/kepric/hikari/scripts/content/query.py resolve alpha.md
-  uv run python /Users/marklosey/projects/kepric/hikari/scripts/content/query.py info --kind citations
-  uv run python /Users/marklosey/projects/kepric/hikari/scripts/content/query.py browse --facet doc_class --value markdown_section`
+  uv run python -m kepric_kiroku.query search "multi word query" --facet-by doc_class
+  uv run python -m kepric_kiroku.query citations-of target.md
+  uv run python -m kepric_kiroku.query resolve alpha.md
+  uv run python -m kepric_kiroku.query info
+  uv run python -m kepric_kiroku.query browse --facet doc_class --value markdown_section`
     }
 
     // D-1's fix (the wiring verification §7's error, packet
@@ -512,7 +503,7 @@ Examples:
     // rides the single-flight lock — the re-rooting above derived queryCwd
     // FIRST, so the lock keys on the tree this invocation actually serves.
     return formatOutput(
-      await withSerialLock(queryCwd, () => runArgv(["uv", "run", "--project", "/Users/marklosey/projects/kepric/hikari", "python", "/Users/marklosey/projects/kepric/hikari/scripts/content/query.py", ...argv], { cwd: queryCwd })),
+      await withSerialLock(queryCwd, () => runArgv(["uv", "run", "python", "-m", "kepric_kiroku.query", ...argv], { cwd: queryCwd })),
     )
   },
 })

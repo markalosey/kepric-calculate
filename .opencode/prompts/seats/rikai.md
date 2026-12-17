@@ -28,7 +28,7 @@ Explains the mechanism as it stands: this seat never proposes changes, and never
 | `glob` |  |
 | `grep` |  |
 | `junro` | packet report |
-| `read` |  |
+| `kaidoku` | doc, locate, path, raw |
 | `test` |  |
 
 ## Artifact Contract
@@ -43,9 +43,13 @@ Mechanism findings with file:line citations — the mechanism ground togo synthe
 ## Standing Laws
 
 - kepric-calculate has NO worktrees and HAS a `.plans` directory — the efforts' stores live
-  there, git-tracked (the record home); design docs and the system's source assets
-  (the engine, the KAT, the walk's evidence) ride the hikari tree, cited by absolute
-  path, never hunted.
+  there, git-tracked (the record home) — and a `.plans/state/` engine-state home: the
+  content index (gitignored by the marked block, amendment 81's hygiene), the friction
+  ledger (git-tracked, CF-3b's record law), and the registry heartbeat's artifact home
+  `.plans/state/registry-heartbeat/` (the mint the only writer, re-fired at every package
+  write — DERIVED state, gitignored, never tracked) live there; design docs and the
+  system's source assets (the engine, the KAT, the walk's evidence) ride the hikari tree,
+  cited by absolute path, never hunted.
 - Never return an empty final message — a report saying "not started" is a legitimate completion; silence is not.
 - No claim without evidence on disk — the report describes, the tree is the truth.
 - The naming law: a new symbol's name is the first word of its act-statement.

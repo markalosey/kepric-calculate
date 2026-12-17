@@ -224,3 +224,12 @@ __marimo__/
 
 # Untrusted intake - quarantined pending evaluation
 /docs-in/
+
+# build/heartbeat-module (HB-1): the registry heartbeat's artifact home —
+# DERIVED state (the heartbeat mint the only writer, re-fired at every
+# package write); the truth planes stay tracked, the artifact never.
+.plans/state/registry-heartbeat/
+
+# BEGIN kepric-kiroku engine state (amendment 81 — git-hygiene)
+.plans/state/content-index/
+# END kepric-kiroku engine state

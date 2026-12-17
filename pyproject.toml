@@ -30,22 +30,23 @@ version = "0.3.0"
 # parse never breaking.
 description = 'To make every number carry its proof: zero-dependency arithmetic and statistics where the trace line {"op","args","result"} returns the provenance with the number'
 readme = "README.md"
-# The ruled package floor — the matrix {3.11-3.14}, the oldest still-supported
-# release (the corpus §7's recommendation adopted): the birth's floor-3.8 guard
-# absorbed and re-judged here ("the floor-3.8 guard absorbed for the package");
-# the top-level tools floor above stands as its marker, the history preserved.
-requires-python = ">=3.11"
+# The ruled package floor — the matrix {3.12-3.14}, re-baselined 2026-12-17 at
+# the kiroku-migration window (the collaborator's ruling "move it up to 3.12":
+# the family's harness plane — kepric-kiroku at >=3.12 — joined at this tree,
+# the 3.11 split retired); the birth's floor-3.8 guard absorbed and re-judged
+# here; the top-level tools floor above stands as its marker, the history
+# preserved.
+requires-python = ">=3.12"
 # The PEP 639 form (the corpus §3): the SPDX expression + the license file.
 license = "MIT"
 license-files = ["LICENSE"]
 # The LICENSE's copyright line ("Copyright (c) 2026 Mark A Losey").
 authors = [{ name = "Mark A Losey" }]
-# The ruled set: the floor matrix {3.11-3.14}, the license, the Typed marker
+# The ruled set: the floor matrix {3.12-3.14}, the license, the Typed marker
 # (PEP 561 — py.typed ships in the wheel), the base Python line, the topic.
 classifiers = [
     "License :: OSI Approved :: MIT License",
     "Programming Language :: Python",
-    "Programming Language :: Python :: 3.11",
     "Programming Language :: Python :: 3.12",
     "Programming Language :: Python :: 3.13",
     "Programming Language :: Python :: 3.14",
@@ -95,6 +96,13 @@ dev = [
     "pyright",
     "ruff",
     "pytest",
+    # kepric-kiroku — the family's memory plane, a CONSUMER row (the kiroku
+    # migration's calculate window): the [knowledge] extra the offered gate's
+    # promise (the index floor aboard at one install); the bounded pin at
+    # the family's 0.2 baseline admitting 0.2.7; the explicit index serves
+    # only through the sources pin below — a member tool, never a
+    # production dependency (the zero-dep core untouched).
+    "kepric-kiroku[knowledge]>=0.2.0,<0.3",
 ]
 
 [tool.hatch.build.targets.wheel]
@@ -138,3 +146,19 @@ target-version = "py311"
 # form deprecated — the rider's warning over this very file, fixed
 # same-turn; the set's bytes unchanged).
 select = ["E", "F", "I", "N", "UP", "B", "SIM", "RUF"]
+
+[[tool.uv.index]]
+# The kepric Gitea PyPI registry — kepric-kiroku's publish target (and the
+# family's), NEVER a resolution default (default = false + explicit = true —
+# the replacement trap's anti-form); the credentials ride the publish
+# hand's env (UV_INDEX_KEPRIC_USERNAME / UV_INDEX_KEPRIC_PASSWORD), never a file.
+name = "kepric"
+url = "https://gitea.kepric.io/api/packages/mlosey/pypi/simple/"
+publish-url = "https://gitea.kepric.io/api/packages/mlosey/pypi"
+default = false
+explicit = true
+
+[tool.uv.sources]
+# The consumer pin: the explicit index serves only through this row (the
+# decomp-inversion law — the pin the only lane consulting the registry).
+kepric-kiroku = { index = "kepric" }

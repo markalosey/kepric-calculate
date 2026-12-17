@@ -527,6 +527,27 @@ def main(argv: list[str] | None = None) -> int:
         if not mutated:
             print("no-op — nothing mutated, nothing committed")
             return 0
+        # THE 93 RIDER (amendment 93 — the staying engine's own tail cured,
+        # the A1 guard class at the engine that never joined the package): a
+        # missing trigger degrades on stderr naming the re-fire — the write's
+        # exit NEVER changes (projection_trigger._degrade's law, composed
+        # inline: this engine rides verbatim to trees without the package).
+        try:
+            from kepric_kiroku.content import projection_trigger
+        except ImportError as exc:
+            print(
+                "the projection did not land (the package's content plane unimportable — "
+                f"kepric_kiroku.content.projection_trigger absent: ImportError: {exc}; the "
+                "engines ride the package install — uv pip install 'kepric-kiroku[knowledge]'"
+                f" — re-fire: uv run python -m kepric_kiroku.content.projection_trigger"
+                f" --repo-root {root} --re-fire {' '.join(str(p) for p in mutated)}",
+                file=sys.stderr,
+            )
+        else:
+            projection_trigger.fire(
+                root,
+                [{"path": str(p), "kind": "deleted" if not p.is_file() else "applied"} for p in mutated],
+            )
         findings: list[str] = []
         for path in mutated:
             if not path.is_file():
