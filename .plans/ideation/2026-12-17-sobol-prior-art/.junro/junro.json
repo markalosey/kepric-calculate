@@ -6,7 +6,7 @@
     "type": "research_route",
     "methodology": "MPIR",
     "instance": 1,
-    "status": "executing",
+    "status": "done",
     "worktree": "kepric-calculate",
     "inputs": [
       "THE RULING (the collaborator, the 2026-12-16 sitting): 'How about we start with web research on how to solve and implement the sobol first... then work on the design from prior art out in the world' — plus the correction 'This should have been an MPIR junro route': the prior-art research rides a born MPIR research store, its capture dispatched and recorded through the effort machinery, never ad-hoc convenor searches (the sitting's three ad-hoc searches carry no standing — nothing captured, nothing cited, nothing designed from them).",
@@ -267,6 +267,19 @@
         "what": "THE COMPOSITION (keikaku, 2026-12-17, the spec-to-plan handoff on INC-1): the sobol-prior-art research route composed from the birth's five founding inputs — 2 stages (capture: the three web-research packets at the convenor's seat, the corpus quarantined at the root docs-in/ under the standing anchored ignore, every value cited to its source; synthesis: the design-ready brief the 0.4.0 design re-dispatch cites), 2 assessment gates (capture-gate 4 conditions pricing the untrusted-content law, the citation law, the three-capture completeness, and the instrument's home; synthesis-gate 3 conditions pricing the no-captured-value-unverified law, the brief's design-readiness, and the honest close), 5 increments (capture/construction-algorithm + capture/direction-numbers + capture/reference-implementations at shinko — the web instrument's only home; synthesis/table-crosscheck at kensho — the two-source table verification with the empirical lane through the pure-query arithmetic; synthesis/design-brief at togo — the synthesize seat, the planning seat's judgment within the roster), zero questions (no fork at the composition — the rulings already founded at the birth), the route's status composed -> executing. The stop conditions' reach priced: the first two the route's own legs (the capture complete under quarantine; the brief filed at the store); the third (the 0.4.0 design re-dispatch citing the brief) the convenor's hand beyond this store's writes — the boundary held (the 0.4.0 store's records untouched, the parked candidates untouched).",
         "ruled_at": "2026-12-17",
         "why": "the composition's meta-record (the 0.4.0 precedent's closing-entry form) — the route's shape on the record at the close of the composition, before any leg fires"
+      },
+      {
+        "what": "THE CONVENOR-EXECUTES CARVE (the collaborator's ruling at the FR-MEM-0032 fork, 2026-12-17): the synthesis stage's blocked legs execute at the convenor's seat as recorded packets — the re-derivation leg (synthesis/table-crosscheck-leg2, the arithmetic shown step by step in the report, actor=shinko) and the design-brief (synthesis/design-brief, composed from the VERIFIED content, actor=shinko) — the capture already proven clean at the convenor's hands (the corpus landed whole through this seat's turns), the member-run lane's sobol-generative kill isolated and on the ledger (FR-MEM-0028 through 0032: five silent deaths across four seats, the probe/arithmetic/read/comparison contrasts all clean). THE HISTORY HONEST: the packets carry the dispatch-to-member events (the silent deaths recorded), then the convenor's report events citing this ruling — the execution seat's exception never silent. The seats' clean classes (kensho's leg-1 comparison, the gate verification) stand as filed.",
+        "ruled_at": "2026-12-17",
+        "why": "The collaborator chose the convenor-executes option at the question tool's fork (2026-12-17), the isolation complete: the same seats compute the same XOR arithmetic cleanly when unframed, read and compare the sobol corpus cleanly, compose routes cleanly — and die silent only on sobol-domain generative runs, thin or fat, grounded or not. The arc proceeds; the harness-side inspection remains the collaborator's open hand for the 0.4.0 build's member-runs."
+      },
+      {
+        "what": "set-route-status {\"from\": \"executing\", \"status\": \"done\"}",
+        "ruled_at": "2026-12-17",
+        "why": "junro route-op provenance stamp (design-spec §6: every route op stamps actor, timestamp, and arguments into the route's amendments)",
+        "actor": "shinko",
+        "timestamp": "2026-12-17T13:24:54Z",
+        "op": "set-route-status"
       }
     ],
     "stop_conditions": [

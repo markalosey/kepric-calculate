@@ -3,20 +3,21 @@
 
 To make every number carry its proof: zero-dependency arithmetic and statistics where the trace line {"op","args","result"} returns the provenance with the number, the refusals teach the route forward, and the same inputs always yield the same bytes.
 
-**kepric-calculate** is a command-line calculator and statistics tool where every result is returned together with a record of exactly how it was computed. Each answer is a single JSON object — the operation, the arguments you passed, and the result — so you always know what was calculated, and you can re-run or verify any computation. It has no external dependencies (pure Python standard library), works on Python 3.11+, and runs from the command line, from Python, or as MCP tools for AI agents.
+**kepric-calculate** is a command-line calculator and statistics tool where every result is returned together with a record of exactly how it was computed. Each answer is a single JSON object — the operation, the arguments you passed, and the result — so you always know what was calculated, and you can re-run or verify any computation. It has no external dependencies (pure Python standard library), works on Python 3.12+, and runs from the command line, from Python, or as MCP tools for AI agents.
 
 One file here is written by a human: [HUMAN.md](HUMAN.md) — the collaborator's note, and the only human-written file in the repository. Everything else is machine-composed through the governed route: the seats' work, the records at `.plans/`, the engine — its canonical home (born at hikari, canonical here since 2026-11-29, published to PyPI; hikari a consumer at the collaborator's word).
 
 Calculators and math libraries give you a number and nothing else. Where did it come from? What exactly was computed? Can you reproduce it? Can an agent trust it? kepric-calculate answers with the full receipt: the JSON output is the provenance itself — copy it, paste it, re-run it, and you get the identical output, byte for byte. And when input is invalid, you never get a stack trace: a refusal tells you what was expected, what was wrong, and how to fix it. Humans and AI agents both learn the route forward.
 
-**30 operations**, all with the same receipt-carrying output:
+**33 operations**, all with the same receipt-carrying output:
 
 - **Arithmetic**: add, subtract, multiply, divide, sqrt, power, log, exp
 - **Aggregation & statistics**: sum, count, mean, variance, stddev, min, max, median, quantile, proportion
 - **Combinatorics & exact integers**: factorial, combination (and their log-space counterparts: log-factorial, log-combination)
 - **Distributions**: binom-test, normal-cdf, normal-ppf, wilson score interval, chisquare, log-beta
 - **Deterministic utilities**: shuffle (a permutation under a required seed — the same seed always produces the same permutation), derive-seed (a stable integer seed derived from any text)
-- **For AI agents**: the same 30 operations as MCP tools (`pip install kepric-calculate[mcp]`)
+- **The 0.4.0 inclusions**: find-peaks (the interior local maxima — the indices list), bootstrap (the seeded percentile CI of a carried statistic), sobol (the deterministic low-discrepancy points — zero entropy, no seed)
+- **For AI agents**: the same 33 operations as MCP tools (`pip install kepric-calculate[mcp]`)
 
 Instead of an answer like `5` with no context, every operation returns its full receipt:
 
@@ -79,7 +80,7 @@ $ pip install kepric-calculate[mcp]
 $ kepric-calculate-mcp
 ```
 
-`kepric-calculate-mcp` serves the engine over stdio. All 32 ops ship as tools named `kepric_<op>` (hyphens normalized to underscores), generated at every server start from the engine's own subparser table and census-checked at 32: `kepric_add`, `kepric_subtract`, `kepric_multiply`, `kepric_divide`, `kepric_sum`, `kepric_count`, `kepric_sqrt`, `kepric_power`, `kepric_factorial`, `kepric_combination`, `kepric_proportion`, `kepric_mean`, `kepric_variance`, `kepric_stddev`, `kepric_max`, `kepric_min`, `kepric_median`, `kepric_quantile`, `kepric_wilson`, `kepric_binom_test`, `kepric_normal_cdf`, `kepric_normal_ppf`, `kepric_log`, `kepric_exp`, `kepric_log_factorial`, `kepric_log_combination`, `kepric_log_beta`, `kepric_chisquare`, `kepric_shuffle`, `kepric_derive_seed`, `kepric_find_peaks`, `kepric_bootstrap`.
+`kepric-calculate-mcp` serves the engine over stdio. All 33 ops ship as tools named `kepric_<op>` (hyphens normalized to underscores), generated at every server start from the engine's own subparser table and census-checked at 33: `kepric_add`, `kepric_subtract`, `kepric_multiply`, `kepric_divide`, `kepric_sum`, `kepric_count`, `kepric_sqrt`, `kepric_power`, `kepric_factorial`, `kepric_combination`, `kepric_proportion`, `kepric_mean`, `kepric_variance`, `kepric_stddev`, `kepric_max`, `kepric_min`, `kepric_median`, `kepric_quantile`, `kepric_wilson`, `kepric_binom_test`, `kepric_normal_cdf`, `kepric_normal_ppf`, `kepric_log`, `kepric_exp`, `kepric_log_factorial`, `kepric_log_combination`, `kepric_log_beta`, `kepric_chisquare`, `kepric_shuffle`, `kepric_derive_seed`, `kepric_find_peaks`, `kepric_bootstrap`, `kepric_sobol`.
 
 Client wiring — the conventional `mcpServers` block for a host's config (the bare `command` suffices: `pip install` puts the console script on `PATH`):
 
@@ -110,10 +111,10 @@ The error content reflects the caller's own argument: the only caller-supplied b
 ## The facts
 
 - **Zero runtime dependencies** — `dependencies = []`: pure stdlib by law. The MCP surface rides the optional `[mcp]` extra; the core never imports it.
-- **Python >= 3.11, no upper bound** — the tested matrix: 3.11, 3.12, 3.13, 3.14; newer Pythons guarded loudly by the MCP surface's startup census (a breaking argparse caught at CI before any user, a loud refusal at import — never a silent wrong catalog).
+- **Python >= 3.12, no upper bound** — the tested matrix: 3.12, 3.13, 3.14; newer Pythons guarded loudly by the MCP surface's startup census (a breaking argparse caught at CI before any user, a loud refusal at import — never a silent wrong catalog).
 - **MIT licensed** — see [LICENSE](LICENSE).
 - **The version** — `kepric-calculate --version` (the `-m` form the same bytes); the module attribute `kepric_calculate.__version__` re-exports the single source at the engine; the package metadata carries it too (`pip show kepric-calculate`).
-- **30 ops** — arithmetic and counting, statistics, combinatorics, distribution, seeded permutation:
+- **33 ops** — arithmetic and counting, statistics, combinatorics, distribution, seeded permutation, the 0.4.0 inclusions (find-peaks, bootstrap, sobol):
 
 | op | the operation |
 | --- | --- |
@@ -147,6 +148,9 @@ The error content reflects the caller's own argument: the only caller-supplied b
 | `chisquare` | the goodness-of-fit [statistic, df] of observed vs expected |
 | `shuffle` | the deterministic permutation of a JSON array under a seed |
 | `derive-seed` | the stable integer seed derived from a text handle |
+| `find-peaks` | the interior local maxima of a JSON array — the indices list |
+| `bootstrap` | the seeded percentile CI [lo, hi] of a carried statistic (mean or median) |
+| `sobol` | the deterministic low-discrepancy Sobol points (d ≤ 8 dimensions, zero entropy — no seed) |
 
 - **The trace-line contract** — stateless, no store, no session: the same inputs always yield the same trace bytes. `shuffle` takes a required seed; nothing is ever random.
 - **Typed** — `py.typed` ships in the wheel (PEP 561).

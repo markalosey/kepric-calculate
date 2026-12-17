@@ -3,10 +3,10 @@ byte-identity across both layers, the refusal doctrine, the wire's honest mappin
 (mcp/smoke — durable evidence, the ci workflow's test job the runner).
 
 Purpose: the MCP surface's smoke test — the registration (the module-head import
-below: serve.py's import-time registration of the 32 catalog records under the
+below: serve.py's import-time registration of the 33 catalog records under the
 Trace-return form — U1 answered: the str return refused at registration, TypeError
 at ouncemcp/core/server.py:1273; a registration refusal still errors the collection
-itself, the first and loudest signal), the census (list_tools' thirty-two definitions),
+itself, the first and loudest signal), the census (list_tools' thirty-three definitions),
 the byte-identity across both layers (call_tool's extracted line — the Trace
 envelope's line member when the payload parses as the model's JSON, the raw text
 otherwise — vs run_op's stdout: the identity law held at the line level, the
@@ -26,10 +26,10 @@ catch's second class, amendment #84's carried rider, smoked this sitting):
 kepric_factorial with n='99999999999999999999' (math.factorial's huge-int guard
 raising OverflowError at the CLI — the raw class the blind walk watched leak),
 converted at the seam, the doctrine contained at the same budget-priced head
-form; the README's tool-name line (amendment #86's rider): the 31 kepric_<op>
+form; the README's tool-name line (amendment #86's rider): the 33 kepric_<op>
 names parsed from the README's MCP-section line, set-equal the live catalog's
 tool_names — doc == disk, no second hardcoded list (content-in-configuration;
-the count's pin (32) riding the census test); the wire's honest mapping (the
+the count's pin (33) riding the census test); the wire's honest mapping (the
 seam rows — the wire act's deleted one-off made durable, Q-refusal-error-split's
 ruled C): the repair lane pinned at the CATEGORY (exit 1's refusal through
 call_tool -> the failure meta's category 'validation', InvalidInput's caste —
@@ -70,7 +70,7 @@ from typing import cast
 
 import pytest
 
-# The registration fires HERE — serve.py's import-time registration of the 32 catalog
+# The registration fires HERE — serve.py's import-time registration of the 33 catalog
 # records under the Trace-return form (U1 answered: the str return refused at
 # registration, TypeError at ouncemcp/core/server.py:1273 — the (d)-fallback composed;
 # any future registration refusal still errors the collection itself — the smoke's
@@ -657,10 +657,10 @@ def test_call_tool_drift_lane_internal_category(monkeypatch: pytest.MonkeyPatch)
 
 
 def test_list_tools_census() -> None:
-    """Test the registration's census — list_tools' thirty-two definitions (the 32-op
+    """Test the registration's census — list_tools' thirty-three definitions (the 33-op
     law; discovery='direct' the ruled client-visible shape)."""
     tools = asyncio.run(mcp_server.list_tools())
-    assert len(tools) == 32
+    assert len(tools) == 33
 
 
 def test_binom_test_sided_enum() -> None:
@@ -685,15 +685,15 @@ def test_variance_form_enum() -> None:
 
 def test_readme_tool_names_equal_catalog() -> None:
     """Test the README's tool-name line against the live catalog — set equality,
-    the doc == disk law (amendment #86's rider): the 32 kepric_<op> names parsed
+    the doc == disk law (amendment #86's rider): the 33 kepric_<op> names parsed
     from the README's MCP-section line (README.md:82 at this sitting; the marker
-    'census-checked at 32:' the line's anchor — exactly one line carries it),
+    'census-checked at 33:' the line's anchor — exactly one line carries it),
     the names set-equal the live catalog's tool_names. NO second hardcoded list
     (content-in-configuration: the enumeration in ONE place, the README; this
-    test holds doc == disk); the count's pin (32) rides the census test above —
+    test holds doc == disk); the count's pin (33) rides the census test above —
     the set equality catches the rename class a count-only pin misses."""
     readme = Path(__file__).resolve().parent.parent / "README.md"
-    marker = "census-checked at 32:"
+    marker = "census-checked at 33:"
     name_lines = [line for line in readme.read_text(encoding="utf-8").splitlines() if marker in line]
     assert len(name_lines) == 1, "expected exactly one tool-name line carrying the census marker"
     enumeration = name_lines[0].split(marker, 1)[1]

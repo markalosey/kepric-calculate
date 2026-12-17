@@ -286,6 +286,33 @@ _FIND_PEAKS: list[tuple[tuple[str, ...], dict[str, Any]]] = [
     ),
 ]
 
+# THE INCLUSIONS (the 0.4.0 ruling, 2026-12-14) — sobol third: the zero-entropy
+# low-discrepancy points; the first point the zero vector (pinned twice in the
+# captured prior art), the d=1 walk and the d=2 sample rows (the classic and
+# Joe-Kuo tables' agreement zone — the published sample output's own bytes).
+_SOBOL: list[tuple[tuple[str, ...], dict[str, Any]]] = [
+    (
+        ("sobol", "--dimensions=2", "--count=1"),
+        {"op": "sobol", "args": {"dimensions": "2", "count": "1"}, "result": [[0, 0]]},
+    ),
+    (
+        ("sobol", "--dimensions=1", "--count=8"),
+        {
+            "op": "sobol",
+            "args": {"dimensions": "1", "count": "8"},
+            "result": [[0], [0.5], [0.75], [0.25], [0.375], [0.875], [0.625], [0.125]],
+        },
+    ),
+    (
+        ("sobol", "--dimensions=2", "--count=4"),
+        {
+            "op": "sobol",
+            "args": {"dimensions": "2", "count": "4"},
+            "result": [[0, 0], [0.5, 0.5], [0.75, 0.25], [0.25, 0.75]],
+        },
+    ),
+]
+
 # THE REFUSAL ROWS — every refusal domain banked at the section-2 lists (argv, signature phrases).
 _REFUSALS: list[tuple[tuple[str, ...], tuple[str, ...]]] = [
     # ask A — the finiteness contract + the two standing refusals (unchanged)
@@ -431,6 +458,22 @@ _REFUSALS: list[tuple[tuple[str, ...], tuple[str, ...]]] = [
         ),
         ("past the compute-cost ceiling", "the smaller B or the shorter values"),
     ),
+    # THE INCLUSIONS (2026-12-14) — sobol's ruled refusal domains: the d-ceiling
+    # (the classic table's extent, named), the non-positive dimensions and count,
+    # the non-integer forms riding _require_int's existing doctrine, and the
+    # count*dimensions pre-gate (the work bound refused BEFORE the first point).
+    (("sobol", "--dimensions=0", "--count=4"), ("a dimension count from 1 through 8",)),
+    (
+        ("sobol", "--dimensions=9", "--count=4"),
+        ("past the table's 8 dimensions", "the d-ceiling"),
+    ),
+    (("sobol", "--dimensions=1.5", "--count=4"), ("the int contract",)),
+    (("sobol", "--dimensions=2", "--count=0"), ("a non-positive point count",)),
+    (("sobol", "--dimensions=2", "--count=abc"), ("the int contract",)),
+    (
+        ("sobol", "--dimensions=8", "--count=1250001"),
+        ("past the compute-cost ceiling", "the smaller count or the fewer dimensions"),
+    ),
 ]
 
 
@@ -467,6 +510,12 @@ def test_the_final_band_positives(argv: tuple[str, ...], expected: dict[str, Any
 @pytest.mark.parametrize(("argv", "expected"), _FIND_PEAKS)
 def test_the_find_peaks_positives(argv: tuple[str, ...], expected: dict[str, Any]) -> None:
     """The inclusions' first op — the indices list byte-asserted (the list form)."""
+    _assert_trace(argv, expected)
+
+
+@pytest.mark.parametrize(("argv", "expected"), _SOBOL)
+def test_the_sobol_positives(argv: tuple[str, ...], expected: dict[str, Any]) -> None:
+    """The inclusions' third op — the dyadic d-tuple rows byte-asserted (the list-of-lists form)."""
     _assert_trace(argv, expected)
 
 
@@ -719,6 +768,29 @@ def test_bootstrap_different_seed_different_stream() -> None:
     )
     assert second.returncode == 0, second.stderr
     assert second.stdout != first.stdout  # the different-seed proof — the streams differ
+
+
+def test_sobol_determinism_no_seed_axis() -> None:
+    """sobol dimensions=3 count=16 twice — ZERO ENTROPY (no seed at all), the
+    IDENTICAL RE-RUN bytes: the index the only driver, the purest determinism
+    in the engine."""
+    argv = ("sobol", "--dimensions=3", "--count=16")
+    first = _fire(*argv)
+    assert first.returncode == 0, first.stderr
+    second = _fire(*argv)
+    assert second.stdout == first.stdout  # the determinism proof — identical trace bytes
+
+
+def test_sobol_first_power_of_two_coordinates_distinct() -> None:
+    """sobol dimensions=1 count=8 — the first 2^3 points' dimension-1 coordinates
+    are k/2^3 for k = 0..7 (the bit-reversal permutation): DISTINCT by
+    construction, the low-discrepancy property pinned in-form."""
+    first = _fire("sobol", "--dimensions=1", "--count=8")
+    assert first.returncode == 0, first.stderr
+    coords = [row[0] for row in json.loads(first.stdout)["result"]]
+    assert len(coords) == 8
+    assert len(set(coords)) == 8  # the first-2^m distinct property
+    assert set(coords) == {k / 8 for k in range(8)}  # the dyadic partition, exactly
 
 
 def test_the_exp_residue_three_part_refusal_never_a_traceback() -> None:

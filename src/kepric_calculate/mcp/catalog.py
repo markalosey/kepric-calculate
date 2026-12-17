@@ -1,16 +1,16 @@
-"""catalog.py — the catalog walk: the engine's subparser table rendered as the neutral 32-tool
+"""catalog.py — the catalog walk: the engine's subparser table rendered as the neutral 33-tool
 MCP catalog (Q-mcp-surface).
 
-Purpose: the catalog walk — the engine's subparser table rendered as the neutral 32-tool
+Purpose: the catalog walk — the engine's subparser table rendered as the neutral 33-tool
 MCP catalog at import time, each record's description the engine's help joined with its
 usage-guidance clause (the side-table below — the ouncemcp check's teaching law held at
 composition).
-Refuses when: the census fails — the table drifted from the 32-op law — the refusal naming
+Refuses when: the census fails — the table drifted from the 33-op law — the refusal naming
 the divergence; a walked op missing from the usage-guidance side-table refuses at the
 walk, the drift named.
 Re-run: import-time — the walk at every server start.
 Touches: the engine's parser table, read-only introspection (the argparse privates —
-stable in practice, scoped to the floor matrix {3.11-3.14}, the census the drift guard).
+stable in practice, scoped to the floor matrix {3.12-3.14}, the census the drift guard).
 Provenance: the mcp stage's design — content in data, code renders; the usage-guidance
 side-table the ci stage's lint cure (packet ci/workflow, 2026-11-28 — the engine
 untouched, the guidance an MCP-layer concern).
@@ -61,9 +61,9 @@ class _ChoiceHelp(Protocol):
     help: str | None
 
 
-# The expected tool count — the 32-op law (Q-CALC-1's six arithmetic and counting +
-# Q-CALC-EXPANSION's 24 + the 0.4.0 inclusions find-peaks and bootstrap); the census refuses on divergence.
-_EXPECTED_TOOL_COUNT = 32
+# The expected tool count — the 33-op law (Q-CALC-1's six arithmetic and counting +
+# Q-CALC-EXPANSION's 24 + the 0.4.0 inclusions find-peaks, bootstrap, and sobol); the census refuses on divergence.
+_EXPECTED_TOOL_COUNT = 33
 
 # The enum side-table — the four constraints the argparse layer deliberately does not
 # own: engine.py's --form lines and the --sided and --statistic lines carry no
@@ -118,6 +118,8 @@ _USAGE_GUIDANCE: dict[str, str] = {
     "derive-seed": "A pure function of the text — use it first, then pass the seed to kepric_shuffle.",
     "find-peaks": "Interior maxima — plateaus and endpoints never qualify; use kepric_max for the global maximum.",
     "bootstrap": "The seeded percentile CI — use kepric_derive_seed for the seed; proportions ride kepric_wilson.",
+    "sobol": "Zero entropy by construction — no seed; the deterministic space-filling fill, "
+    "kepric_shuffle for seeded permutation.",
 }
 
 
@@ -163,7 +165,7 @@ def _build_thunk(op: str) -> Callable[[dict[str, str]], tuple[int, str, str]]:
     """Build the op's dispatch thunk — the record's handler closing over the in-process run.
 
     Purpose: the neutral record's handler (the design's (b)) — a closure over the op's
-    bare engine name and run_op; the framework meets one adapter boundary, not 32
+    bare engine name and run_op; the framework meets one adapter boundary, not 33
     registrations; the trace line's op field stays the engine's bare name (the
     dispatch by record, no string surgery).
     Refuses when: never — the closure; the engine's refusals ride through run_op.
@@ -205,7 +207,7 @@ def _walk() -> list[ToolRecord]:
     silently stale — content in data, code renders).
     Touches: the engine's parser table, read-only (the parser built and discarded).
     Provenance: the mcp stage's design (b) — the argparse-privates walk (stable in
-    practice, scoped to the floor matrix {3.11-3.14}).
+    practice, scoped to the floor matrix {3.12-3.14}).
     """
     # The engine seam: the builder reached by name — the deliberate reach the design
     # blessed (the argparse-privates walk's own class), never a symbolic cross-module
@@ -297,12 +299,12 @@ def _walk() -> list[ToolRecord]:
 def _census(records: list[ToolRecord]) -> list[ToolRecord]:
     """Census the walk's product — the drift guard, refusing loud on every divergence.
 
-    Purpose: the startup census (the design's (b)) — the count (32 records, the 32-op
+    Purpose: the startup census (the design's (b)) — the count (33 records, the 33-op
     law), the enum side-table's ops and flags resolved against the walked schemas,
     every description non-empty; a divergence refuses doctrine-shaped (REFUSED /
     Expected / Found / Next-action — engine.py:108-111's shape) at import, failing
     loud at server start.
-    Refuses when: the count diverges from the 32-op law; a side-table op or flag is
+    Refuses when: the count diverges from the 33-op law; a side-table op or flag is
     absent from the walk's product; a description walked empty — the refusal naming
     the divergence.
     Re-run: import-time — once per server start, before any registration.
@@ -313,8 +315,8 @@ def _census(records: list[ToolRecord]) -> list[ToolRecord]:
     if len(records) != _EXPECTED_TOOL_COUNT:
         raise RuntimeError(
             "REFUSED\n"
-            f"Expected: {_EXPECTED_TOOL_COUNT} catalog records (the 32-op law — Q-CALC-1's "
-            "six arithmetic and counting + Q-CALC-EXPANSION's 24 + the find-peaks and bootstrap inclusions)\n"
+            f"Expected: {_EXPECTED_TOOL_COUNT} catalog records (the 33-op law — Q-CALC-1's "
+            "six arithmetic and counting + Q-CALC-EXPANSION's 24 + the find-peaks, bootstrap, and sobol inclusions)\n"
             f"Found: {len(records)} catalog records — the engine's subparser table drifted\n"
             "Next-action: re-align this walk with the engine's subparser table "
             "(src/kepric_calculate/engine.py:1353-1480), or amend the census count under a ruling"

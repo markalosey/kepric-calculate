@@ -1,6 +1,6 @@
-"""serve.py — the MCP seam: the catalog's 32 records registered as OunceMCP tools over stdio.
+"""serve.py — the MCP seam: the catalog's 33 records registered as OunceMCP tools over stdio.
 
-Purpose: the MCP seam — the 32 catalog records registered as OunceMCP tools over stdio;
+Purpose: the MCP seam — the 33 catalog records registered as OunceMCP tools over stdio;
 the trace line the tool's output (the Trace envelope's line member — U1 answered: the
 str return refused at registration, TypeError at ouncemcp/core/server.py:1273); the
 wire's honest mapping — exit 1's doctrine block riding InvalidInput (the repair lane),
@@ -291,8 +291,8 @@ def _register_tool(server: OunceServer, record: ToolRecord) -> None:
 
 
 # The bootstrap — U2 composed as discovery="direct": the corpus's auto threshold (the
-# startup token budget) would hide the ruled 32-tool catalog behind search meta-tools;
-# direct holds the client-visible shape (the client sees all 32).
+# startup token budget) would hide the ruled 33-tool catalog behind search meta-tools;
+# direct holds the client-visible shape (the client sees all 33).
 server = OunceServer("kepric-calculate", discovery="direct")
 
 for record in CATALOG:

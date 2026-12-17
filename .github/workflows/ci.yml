@@ -12,14 +12,14 @@
 #   named, never silently diverged); the pyright-include question named at
 #   the typecheck job (tests/ a NAMED omission, never a default — the ruling
 #   the collaborator's at the gate); the no-extra leg (the guard's proof);
-#   the two test pins (tests/test_mcp.py — the README's 30-name line held
+#   the two test pins (tests/test_mcp.py — the README's 33-name line held
 #   against the live catalog; the OverflowError lane smoked through the seam).
 # - The ouncemcp corpus's check leg (Q-mcp-surface): ouncemcp check over
 #   serve.py — the token-budget lint + the discovery report, the datum priced
 #   before the tag.
 #
 # THE CI-GATE'S CONDITIONS (the route's record, the gate an assessment):
-# (1) the workflow per the ruled shape — the matrix {3.11, 3.12, 3.13, 3.14}
+# (1) the workflow per the ruled shape — the matrix {3.12, 3.13, 3.14}
 # running the suite via pytest (THE gate job) + the ruff and pyright static
 # jobs; (2) the suite green locally BEFORE the push (the rows never
 # hand-edited; a refusal routed to a ruling, never silenced); (3) the suite
@@ -49,7 +49,7 @@ jobs:
     runs-on: ubuntu-latest
     strategy:
       matrix:
-        python-version: ["3.11", "3.12", "3.13", "3.14"]
+        python-version: ["3.12", "3.13", "3.14"]
     steps:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
       - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
@@ -129,7 +129,7 @@ jobs:
       # the quoted exact path (the version riding pyproject.toml; a glob the
       # shell's to eat).
       - name: Install the bare wheel
-        run: pip install "dist/kepric_calculate-0.3.0-py3-none-any.whl"
+        run: pip install "dist/kepric_calculate-0.4.0-py3-none-any.whl"
       # The guard fired: the four doctrine lines each asserted on the captured
       # stderr, the exit code 2 — set +e so the refusing command's exit is
       # captured; the final chain the step's verdict (any miss fails the step).

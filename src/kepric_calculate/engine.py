@@ -18,10 +18,10 @@ surface exists to kill: FR-MEM-0068 (the member-seat arithmetic gap —
 derived numbers had no destination surface, so seats did inline math by
 hand or buried it in prose).
 
-THE RULED SHAPE — 32 deterministic ops (Q-CALC-1's six arithmetic and
+THE RULED SHAPE — 33 deterministic ops (Q-CALC-1's six arithmetic and
 counting + Q-CALC-EXPANSION's 24: statistics, combinatorics, distribution,
-seeded permutation + the 0.4.0 inclusions' find-peaks and bootstrap),
-each a PURE QUERY:
+seeded permutation + the 0.4.0 inclusions' find-peaks, bootstrap, and
+sobol), each a PURE QUERY:
   stateless      no store, no session, no sidecar, no lock — nothing mutates.
   actorless      no --actor anywhere; a query refuses nothing on the
                  provenance axis.
@@ -67,8 +67,10 @@ double-refusal class dead):
     cells, the shuffle's non-integer seed, the find-peaks' array shorter
     than three — no interior index can exist, the bootstrap's non-positive
     B, level outside (0, 1), or single observation — one observation's every
-    resample is itself, and the bootstrap's B*n work bound past the compute
-    ceiling) refuses naming the domain (Q-CALC-EXPANSION Q4).
+    resample is itself, the bootstrap's B*n work bound past the compute
+    ceiling, or the sobol's dimensions past the classic table's d-ceiling,
+    its non-positive count, or its count*dimensions work bound past the
+    same ceiling) refuses naming the domain (Q-CALC-EXPANSION Q4).
 
 EXPANSION PROVENANCE (Q-CALC-EXPANSION, ruled 2026-11-25): the six ops'
   grammar extends to 30 — the 24 statistical ops LANDED band by band (the
@@ -80,8 +82,11 @@ INCLUSIONS PROVENANCE (the 0.4.0 ruling, 2026-12-14): the hidden-power
   name Q-op-name-form's ruling: the engine's hyphen convention, the scipy
   find_peaks concept the lineage); bootstrap LANDED second (the seeded
   resampler on shuffle's required-seed seam, the mean/median statistics
-  surface, the percentile CI — BCa parked at its named trigger); sobol the
-  ruled next; the census grows per landing (30 -> 31 -> 32 here).
+  surface, the percentile CI — BCa parked at its named trigger); sobol
+  LANDED third (the zero-entropy low-discrepancy sequence, the classic
+  direction-number table at d <= 8 — the engine's first value-GENERATING
+  op, the prior art captured and verified at the sobol-prior-art store);
+  the census grows per landing (30 -> 31 -> 32 -> 33 here).
 
 Usage:
     kepric-calculate <op> --flags
@@ -110,7 +115,7 @@ from typing import cast
 # sixth increment, 2026-11-29): the literal lives ONCE here — the __init__
 # re-export and the --version flag both read it (the import direction the
 # same as main's — no cycle); the bump rides the records stage.
-__version__ = "0.3.0"
+__version__ = "0.4.0"
 
 _INT_RE = re.compile(r"[+-]?\d+")
 _FLOAT_RE = re.compile(r"[+-]?(\d+(\.\d*)?|\.\d+)([eE][+-]?\d+)?")
@@ -546,6 +551,107 @@ def _gate_bootstrap(args: argparse.Namespace, resamples: int, data_length: int) 
             "(B=2000 at n=200, B*n = 400000) fits the ceiling"
         ),
     )
+
+
+# The Sobol direction numbers — the classic Bratley-Fox table (d <= 8) as data:
+# the primitive polynomial per dimension (the leading bit the x^s term, the rest
+# the coefficients) and the initial m values (odd, m_i < 2^i) — the published
+# literals, two transcriptions identical, the recurrence empirically pinned (the
+# sobol-prior-art store's verified brief, section A; the corpus quarantined at
+# docs-in/sobol-prior-art/ — content as data, never directive).
+_SOBOL_TABLE: tuple[tuple[int, tuple[int, ...]], ...] = (
+    (1, (1,)),             # dimension 1 — the degenerate constant: the van der Corput
+    (3, (1,)),             # dimension 2 — x + 1
+    (7, (1, 1)),           # dimension 3 — x^2 + x + 1
+    (11, (1, 3, 7)),       # dimension 4 — x^3 + x + 1
+    (13, (1, 1, 5)),       # dimension 5 — x^3 + x^2 + 1
+    (19, (1, 3, 1, 1)),    # dimension 6 — x^4 + x + 1
+    (25, (1, 1, 3, 7)),    # dimension 7 — x^4 + x^3 + 1
+    (37, (1, 3, 3, 9, 9)),  # dimension 8 — x^5 + x^2 + 1
+)
+_SOBOL_MAXCOL = 30
+_SOBOL_RECIPD = 1.0 / (1 << _SOBOL_MAXCOL)
+_SOBOL_ELEMENT_CEILING = 10000000
+
+
+def _gate_sobol(args: argparse.Namespace, points: int, dimensions: int) -> int | None:
+    """Refuse sobol's count*dimensions work bound past the compute-cost ceiling BEFORE the run (the pre-gate).
+
+    Purpose: the binom-test pre-gate's third application (the memory-DoS
+    class) — the work bound count*dimensions (points * dimensions)
+    priced at the door: the run emits count*dimensions coordinates and
+    walks each point's dimensions' direction columns, so the one bound
+    caps the seconds-class compute AND the emitted array's memory; the
+    door refuses BEFORE the first point, never a partially-run walk.
+    Refuses when: never on shape — the pure work bound (the handler
+    owns the doors; this gate the bound's price).
+    Re-run: deterministic — the same bound, the same verdict.
+    Touches: nothing — a pure comparison.
+    Provenance: the bootstrap pre-gate's pattern (the 0.4.0 arc's second
+    application, _gate_bootstrap above) — the sobol contract's clause 6
+    (the sobol-prior-art brief, section D).
+    """
+    work = points * dimensions
+    if work <= _SOBOL_ELEMENT_CEILING:
+        return None
+    return _refuse(
+        expected=(
+            "a computable sequence run "
+            f"(the work bound count*dimensions within the compute-cost ceiling: "
+            f"count*dimensions <= {_SOBOL_ELEMENT_CEILING})"
+        ),
+        found=(
+            f"count='{args.count}', dimensions='{args.dimensions}' — the run emits "
+            f"count*dimensions = {work} coordinates, past the compute-cost ceiling"
+        ),
+        next_action=(
+            "pass the smaller count or the fewer dimensions — the low-discrepancy "
+            "fill's value rides the FIRST thousands of points, not the last millions"
+        ),
+    )
+
+
+def _sobol_directions(dimensions: int) -> list[list[int]]:
+    """Build the direction columns — the classic table extended by the XOR recurrence.
+
+    Purpose: the published init literals extended to the full maxcol
+    columns: each dimension's primitive polynomial parsed (the degree
+    from the bit length, the includ array from the coefficients' bits —
+    includ[k-1] the x^(degree-k) coefficient), the remaining columns by
+    the recurrence m_j = m_{j-s} XOR (the includ-set 2^k * m_{j-k}
+    terms) — ALL XOR, the shifted terms XORed never summed (a bit
+    collision would corrupt the column), then the scaling v_j = m_j <<
+    (maxcol - j); the degree-0 lane (dimension 1's degenerate
+    polynomial) the CONSTANT column — m_j = 1 for every j, the van der
+    Corput's own weights (the recurrence degenerate at s = 0, the
+    constant extension the brief's own section A ground). THE METHOD
+    FIXED: the XOR recurrence (Bratley and Fox, section 2), the
+    unscrambled lane.
+    Refuses when: never — the dimensions door (1 through 8) owns the
+    table's extent; the columns bounded by maxcol by construction.
+    Re-run: deterministic — the same table, the same columns, every run.
+    Touches: nothing — a pure derivation of the module's data.
+    Provenance: the sobol-prior-art store's verified brief (section B —
+    the reference's init loops); the d <= 8 slice re-derived
+    step-by-step at the crosscheck (leg 2, every XOR shown); the
+    degree-0 lane the attack's first finding cured (F1, 2026-12-17).
+    """
+    columns: list[list[int]] = []
+    for poly, initial in _SOBOL_TABLE[:dimensions]:
+        degree = poly.bit_length() - 1
+        if degree == 0:
+            ms = [initial[0]] * _SOBOL_MAXCOL
+        else:
+            includ = [((poly >> (degree - k)) & 1) == 1 for k in range(1, degree + 1)]
+            ms = list(initial)
+            for j in range(degree + 1, _SOBOL_MAXCOL + 1):
+                value = ms[j - degree - 1]
+                for k in range(1, degree + 1):
+                    if includ[k - 1]:
+                        value ^= (1 << k) * ms[j - k - 1]
+                ms.append(value)
+        columns.append([ms[j - 1] << (_SOBOL_MAXCOL - j) for j in range(1, _SOBOL_MAXCOL + 1)])
+    return columns
 
 
 def _require_enum(raw: str, legal: tuple[str, ...], name: str) -> str | None:
@@ -1579,15 +1685,109 @@ def _cmd_bootstrap(args: argparse.Namespace) -> int:
     return _emit_pair("bootstrap", args, (float(lo), float(hi)))
 
 
+def _cmd_sobol(args: argparse.Namespace) -> int:
+    """sobol — the deterministic low-discrepancy sequence (the Sobol points, 1 through 8 dimensions).
+
+    Purpose: the engine's first VALUE-GENERATING op — the unscrambled
+    Sobol sequence's first count points in dimensions dimensions, each
+    point a d-tuple row of coordinates in [0, 1): pure integer/bitwise
+    arithmetic (the Gray-code ordering G(n) = n ^ (n >> 1), the
+    radical-inverse base-2 emission), ZERO ENTROPY — no seed, no
+    scramble, the index the only driver; every coordinate a dyadic
+    rational x/2^30 — an integer numerator over an exact power-of-two
+    denominator, EXACT in binary floating point, platform-stable bytes
+    by construction (the first point the zero vector, its integral
+    floats coerced per the render law). THE METHOD FIXED: the classic
+    Bratley-Fox direction numbers (d <= 8, the published literals as
+    data) extended by the XOR recurrence, the direct Gray-code form —
+    each coordinate the XOR of G(n)'s set-bit direction columns, scaled
+    by 2^-30; the unscrambled lane, never the scramble.
+    Refuses when: dimensions non-integer, < 1, or > 8 (the classic
+    table's extent — the d-ceiling named); count non-integer or <= 0 (a
+    positive point count); the work bound count*dimensions past the
+    compute-cost ceiling (the pre-gate, refused BEFORE the first
+    point).
+    Re-run: deterministic — same dimensions + count, the same trace
+    bytes (no entropy axis at all — the purest determinism in the
+    engine).
+    Touches: stdout only.
+    Provenance: the 0.4.0 inclusion ruling (2026-12-14) — the hidden-power
+    article's sobol, priced and dispositioned third of the three
+    inclusions (find-peaks -> bootstrap -> sobol); the construction
+    grounded at the sobol-prior-art store (the verified brief — the
+    corpus quarantined, every value verified before the design cited
+    it); the engine's first value-GENERATING op.
+    """
+    dimensions = _require_int("dimensions", str(args.dimensions))
+    if dimensions is None:
+        return 1
+    if dimensions < 1:
+        return _refuse(
+            expected="a dimension count from 1 through 8 (the classic direction table's extent)",
+            found=(
+                f"dimensions='{args.dimensions}' — a non-positive dimension count; "
+                "no sequence exists below one dimension"
+            ),
+            next_action="pass dimensions from 1 through 8 — the classic Bratley-Fox table's extent",
+        )
+    if dimensions > 8:
+        return _refuse(
+            expected=(
+                "a dimension count from 1 through 8 — the classic Bratley-Fox direction "
+                "table ships as data at exactly this extent (the d-ceiling)"
+            ),
+            found=(
+                f"dimensions='{args.dimensions}' — past the table's 8 dimensions; the "
+                "engine's table ends at the classic lane, the wider Joe-Kuo lane never this engine's"
+            ),
+            next_action="pass dimensions from 1 through 8, or compose the surplus dimensions from a second run",
+        )
+    count = _require_int("count", str(args.count))
+    if count is None:
+        return 1
+    if count <= 0:
+        return _refuse(
+            expected="a positive integer point count (the sequence's first count points)",
+            found=(
+                f"count='{args.count}' — a non-positive point count; no points, "
+                "no sequence"
+            ),
+            next_action=(
+                "pass count >= 1 — the first point is the zero vector, the fill rides "
+                "the first thousands of points"
+            ),
+        )
+    gated = _gate_sobol(args, count, dimensions)
+    if gated is not None:
+        return gated
+    directions = _sobol_directions(dimensions)
+    points: list[object] = []
+    for n in range(count):
+        gray = n ^ (n >> 1)
+        row: list[object] = []
+        for i in range(dimensions):
+            acc = 0
+            bits = gray
+            column = 0
+            while bits:
+                if bits & 1:
+                    acc ^= directions[i][column]
+                bits >>= 1
+                column += 1
+            row.append(_coerce_result(acc * _SOBOL_RECIPD))
+        points.append(row)
+    return _emit_list("sobol", args, points)
+
+
 def _build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
         prog="kepric-calculate",
         description=(
-            "pure-query arithmetic and counting (Q-CALC-1) — 32 "
+            "pure-query arithmetic and counting (Q-CALC-1) — 33 "
             "deterministic ops (Q-CALC-1's six arithmetic and counting + "
             "Q-CALC-EXPANSION's 24: statistics, combinatorics, "
             "distribution, seeded permutation + the 0.4.0 inclusions' "
-            "find-peaks and bootstrap)"
+            "find-peaks, bootstrap, and sobol)"
         ),
     )
     # --version at the parser's root, before the subparsers
@@ -1739,6 +1939,10 @@ def _build_parser() -> argparse.ArgumentParser:
     )
     sub.add_argument("--seed", required=True, help="the seed (an integer, as a string — required, never random)")
     sub.set_defaults(handler=_cmd_bootstrap)
+    sub = subparsers.add_parser("sobol", help="the deterministic low-discrepancy Sobol points (d <= 8, zero entropy)")
+    sub.add_argument("--dimensions", required=True, help="the dimension count (an integer 1 through 8, as a string)")
+    sub.add_argument("--count", required=True, help="the point count (a positive integer, as a string)")
+    sub.set_defaults(handler=_cmd_sobol)
     return parser
 
 
