@@ -17,56 +17,56 @@
       "sha256": "d2cf5406f5981fb247ef05056a2c3b6daac9fe42af68214d580dccbb30285052"
     },
     ".opencode/prompts/seats/hansei.md": {
-      "bytes": 3375,
-      "sha256": "3a143b96873758c63782f6d5a8bfc40495f22bb6cf0c6d33c67114bcb4911ce3"
+      "bytes": 3347,
+      "sha256": "c466f8ac1311ec7b577f6f201db6e0753ea3b46f04a20c07211c1dee75be1bd7"
     },
     ".opencode/prompts/seats/hyoka.md": {
-      "bytes": 3388,
-      "sha256": "15807faa132aaf25ebf8f6ff4190ffdf64ea8f56823846bbb68981527df90455"
+      "bytes": 3360,
+      "sha256": "f1f79b8f437b13cfd1219ae311834a0bce74cfcea908e4f9f550788d02d4b5fd"
     },
     ".opencode/prompts/seats/jikko.md": {
-      "bytes": 3869,
-      "sha256": "da2b8c3354bd1040dcd23d618e0c1a960f83f54729420d938178f3f80da7f69c"
+      "bytes": 3841,
+      "sha256": "59336d07a1451dd5ce289f45ceb1a872cdd611a16018b95831f274c74efdf399"
     },
     ".opencode/prompts/seats/keikaku.md": {
-      "bytes": 3590,
-      "sha256": "0101e68dfa5c3d05821ac4bb7c50c6558f87c0f0249361bc4690f6c93a38831a"
+      "bytes": 3562,
+      "sha256": "8c6c4cf42688d8315b952d7278346c3465164acb29f2febae4e5e18a3722a1f6"
     },
     ".opencode/prompts/seats/keisan.md": {
-      "bytes": 3762,
-      "sha256": "5b484bf99b98de3ef6fd1f944959a664b3d1909a2e4fdc0630dee51374f95a76"
+      "bytes": 3734,
+      "sha256": "46f3074854f6ddf38bc8a83c0f632f96ae690cc7ee5a35ea02674a90b59bc7fe"
     },
     ".opencode/prompts/seats/kensho.md": {
-      "bytes": 3471,
-      "sha256": "5d0f4bc998bd32c44d3a02a8f2b6baae9bfbbf6f9457426f4bc7e3e924994041"
+      "bytes": 3443,
+      "sha256": "5c1ccb3f34697aa9cdd8194ae1a229a02bf673ee50c76ad7cc02d27d1ad80fe9"
     },
     ".opencode/prompts/seats/moho.md": {
-      "bytes": 3377,
-      "sha256": "f087a60b3ce83e32f888df92d92b53a64229e7e524b370e9625bc0e0cd411c44"
+      "bytes": 3349,
+      "sha256": "e7424b7dc81c709bf3ce475bcb358fbe1ee3ff3e2e3d40153aba5761d42b0600"
     },
     ".opencode/prompts/seats/rikai.md": {
-      "bytes": 3379,
-      "sha256": "abe7c129af360008cfac916258d9e1adcaa39c72b771fba6131f38c34ff51c66"
+      "bytes": 3351,
+      "sha256": "37c1646ac90954875700c1b76b90241a6ac4aa73558a21cf4991343b504a31ea"
     },
     ".opencode/prompts/seats/shindan.md": {
-      "bytes": 3265,
-      "sha256": "45929a82fb758e80d75b4234f6a3aedb87ba8fa6b95a543dfd86424f8a8a664e"
+      "bytes": 3237,
+      "sha256": "ab396690305c01cfec53967e9c86ed594c087124e660e554be879f5d1fd66aef"
     },
     ".opencode/prompts/seats/shinko.md": {
       "bytes": 3819,
       "sha256": "973516a1664f986c8f9eb79eee92aa837a53d86a01685b64d30a9dc4e186bc8d"
     },
     ".opencode/prompts/seats/suisen.md": {
-      "bytes": 3501,
-      "sha256": "08cb32eaf5f821f0fb8789251d8bbf8db7bf043adf8d598eebee84ea19749bd9"
+      "bytes": 3473,
+      "sha256": "7530065f9ee9deadaa137690c279e6d863e4c0ba625ac24ba5c2c753b5f2fd8c"
     },
     ".opencode/prompts/seats/tansa.md": {
-      "bytes": 3440,
-      "sha256": "f95d7c3d8f40b85fa77a353347cac0e079360662132b32e475446f859bc68002"
+      "bytes": 3412,
+      "sha256": "530d44de7b4ba21a514e0d487c5f61a0e88c7562da5a31a68fa0cd6f0a18b310"
     },
     ".opencode/prompts/seats/togo.md": {
-      "bytes": 3644,
-      "sha256": "2419a17af3d2c7d4e0fc608fd930aed8037482263cd7e18c70bac7d50a6ab2f5"
+      "bytes": 3616,
+      "sha256": "25d8cdd29951bf6f124c154a4b192021123f2b1c2ae3ab270d5df12726509f9c"
     },
     ".opencode/scripts/brave_web.py": {
       "bytes": 46530,
@@ -157,8 +157,8 @@
       "sha256": "ebba89c88ead45ee3e78be8ad72542cc7cf855245bdda181234d18ba9d5f132f"
     },
     "opencode.json": {
-      "bytes": 16202,
-      "sha256": "125ffa2a9935c01a9bf5ea6efdb04ef94284fdceed3b772efa4c083fa14d53ce"
+      "bytes": 16178,
+      "sha256": "b26efd35a706de835b4c7c5ab5bec1c6fbce867b4bc982c7eb272a9129716399"
     }
   },
   "generator": "scripts/generation/clarity_scaffold.py",

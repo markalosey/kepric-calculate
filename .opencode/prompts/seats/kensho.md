@@ -25,8 +25,6 @@ Runs the artifact and reports the run: this seat never builds what it verifies, 
 |------|-----|
 | `calculate` | add, binom-test, chisquare, combination, count, derive-seed, divide, exp, factorial, log, log-beta, log-combination, log-factorial, max, mean, median, min, multiply, normal-cdf, normal-ppf, power, proportion, quantile, shuffle, sqrt, stddev, subtract, sum, variance, wilson |
 | `friction` |  |
-| `glob` |  |
-| `grep` |  |
 | `junro` | packet report |
 | `kaidoku` | doc, locate, path, raw |
 | `lint` | check, typecheck |

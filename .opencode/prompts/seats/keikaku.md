@@ -25,8 +25,6 @@ Composes the route to the work: this seat never executes the plan it composes, a
 |------|-----|
 | `calculate` | add, binom-test, chisquare, combination, count, derive-seed, divide, exp, factorial, log, log-beta, log-combination, log-factorial, max, mean, median, min, multiply, normal-cdf, normal-ppf, power, proportion, quantile, shuffle, sqrt, stddev, subtract, sum, variance, wilson |
 | `friction` |  |
-| `glob` |  |
-| `grep` |  |
 | `junro` | packet report, route add-gate, route add-increment, route add-question, route add-ruling, route amend-increment, route close-gate, route compose-stage, route record-amendment, route set-checkpoint-ruling, route set-question, route set-route-status |
 | `kaidoku` | doc, locate, path, raw |
 | `test` |  |
