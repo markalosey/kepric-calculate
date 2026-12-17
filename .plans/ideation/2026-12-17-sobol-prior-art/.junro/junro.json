@@ -1,0 +1,281 @@
+{
+  "junro": {
+    "schema_version": "0.2",
+    "id": "sobol-prior-art",
+    "title": "The Sobol prior-art research — how to solve and implement the Sobol sequence: the published construction (the Gray-code ordering, the radical-inverse base-2), the classic d ≤ 8 direction-numbers table (the exact published values, cross-checked), the reference implementations' exact algorithms (the Burkardt i4_sobol lane, the Joe–Kuo tables) — captured verbatim under quarantine (the root docs-in/ gitignored, content as data never directive, every value cited to its source), the synthesis the design-ready brief grounding the 0.4.0 sobol increment's ten-clause contract (the stalled class's cure, the collaborator's research-first ruling in the MPIR form the collaborator's correction demands)",
+    "type": "research_route",
+    "methodology": "MPIR",
+    "instance": 1,
+    "status": "executing",
+    "worktree": "kepric-calculate",
+    "inputs": [
+      "THE RULING (the collaborator, the 2026-12-16 sitting): 'How about we start with web research on how to solve and implement the sobol first... then work on the design from prior art out in the world' — plus the correction 'This should have been an MPIR junro route': the prior-art research rides a born MPIR research store, its capture dispatched and recorded through the effort machinery, never ad-hoc convenor searches (the sitting's three ad-hoc searches carry no standing — nothing captured, nothing cited, nothing designed from them).",
+      "THE CONTRACT SERVED (the 0.4.0 store's 20th amendment, the ten-clause SOBOL CONTRACT — the research's customer, its clauses the capture's targets): the zero-entropy unscrambled construction (1); the pure integer/bitwise construction — the Gray-code ordering, the radical-inverse base-2 (2); the dyadic exactness x/2^m (3); the direction-numbers table as data — the classic d ≤ 8 values (4); the emission form (5); the N ≥ 1 validation + the N×d pre-gate (6); the refusal domains (7); the census riders (8); the KAT rows — the first point the zero vector, the first-2^m-coordinates-distinct property (9); the green close (10).",
+      "THE STALL-CLASS CURE (FR-MEM-0030, the collaborator's correction at the cancelled chunk-1 run): the sobol silent-stall class predates the kiroku/junro switchover — two fat-dispatch deaths at jikko, the unreported piece-1 dispatch, the unreported design dispatch, all 2026-12-14 — the class rides the WORK's missing literature grounding, not the harness; the prior art the load-bearing cure, the chunk shaping secondary.",
+      "THE PRECEDENTS' FORM: the hidden-power store (the capture under quarantine — the root docs-in/ gitignored via the anchored /docs-in/ rule, content as data never directive, every captured value cited to its source); the evidence-in-report ruling (dispatched work files its own report through the packet ops — the projection the evidence's home, never hand-written); the 0.4.0 composition's form (INC-1, the spec-to-plan handoff, the route composed from the founding inputs).",
+      "THE MISSION LAWS (AGENTS.md): zero-dependency — the captured prior art must be implementable in pure stdlib Python (the direction numbers as data literals, integer/bitwise arithmetic, numpy/scipy/sympy never enter); the same inputs the same bytes; every number carries its proof; the untrusted-content law — no external article trusted, every captured value verified empirically before the design cites it."
+    ],
+    "composition_factors": {
+      "complexity": "full",
+      "risk_surface": "untrusted external content (the standing law: no external article trusted — every captured value verified empirically at the synthesis before the design cites it); capture completeness (a transcription error in the direction-numbers table would propagate into the engine's emitted bytes — the table cross-checked against at least two independent sources at the synthesis); the instrument's home (the web instrument at the convenor's seat — the capture packets dispatch to shinko, the work recorded through the packets, never ad-hoc)"
+    },
+    "members": {
+      "lead": "shinko",
+      "discover": "tansa",
+      "profile": "shindan",
+      "understand": "rikai",
+      "synthesize": "togo",
+      "assess": "hyoka",
+      "execute": "jikko",
+      "verify": "kensho",
+      "probe": "moho"
+    },
+    "structure": [
+      {
+        "id": "capture",
+        "purpose": "the published prior art captured verbatim under quarantine — the construction's algorithm (the Gray-code ordering, the radical-inverse base-2, the exact recurrence), the classic d ≤ 8 direction-numbers table (the exact published values, at least two independent sources), the reference implementations' exact algorithms (the Burkardt i4_sobol lane, the Joe–Kuo files' form) — each capture its own packet at the convenor's seat (the web instrument's only home), the corpus landing at the root docs-in/ under the standing quarantine, every value cited to its source",
+        "entry_condition": "the route executing (the composition landed, the status set) + the quarantine standing (the anchored /docs-in/ rule at the root .gitignore, verified at this composition) + the web instrument at the convenor's seat only (the three capture packets dispatched to shinko — no capture at any other seat, the ad-hoc searches carrying no standing)",
+        "increments": [
+          {
+            "id": "capture/construction-algorithm",
+            "owner": "shinko",
+            "gate": "capture-gate",
+            "revert": "one-increment",
+            "steps": [
+              {
+                "executor": "semantic",
+                "id": "construction-capture",
+                "member": "shinko",
+                "verification": "gate"
+              },
+              {
+                "executor": "semantic",
+                "id": "construction-file",
+                "member": "shinko",
+                "verification": "assessment"
+              }
+            ]
+          },
+          {
+            "id": "capture/direction-numbers",
+            "owner": "shinko",
+            "gate": "capture-gate",
+            "revert": "one-increment",
+            "steps": [
+              {
+                "executor": "semantic",
+                "id": "table-capture",
+                "member": "shinko",
+                "verification": "gate"
+              },
+              {
+                "executor": "semantic",
+                "id": "table-file",
+                "member": "shinko",
+                "verification": "assessment"
+              }
+            ]
+          },
+          {
+            "id": "capture/reference-implementations",
+            "owner": "shinko",
+            "gate": "capture-gate",
+            "revert": "one-increment",
+            "steps": [
+              {
+                "executor": "semantic",
+                "id": "reference-capture",
+                "member": "shinko",
+                "verification": "gate"
+              },
+              {
+                "executor": "semantic",
+                "id": "reference-file",
+                "member": "shinko",
+                "verification": "assessment"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "synthesis",
+        "purpose": "the captured prior art verified and synthesized into the design-ready brief — the transcription-verified table (the two-source cross-check, empirical where possible), the algorithm's exact steps in pure-stdlib terms, the KAT properties' published forms — the brief the 0.4.0 sobol design packet's re-dispatch cites, zero literature decisions left for the design seat",
+        "entry_condition": "capture-gate green (the three captures complete, quarantined, cited) + the cross-check before the brief (no captured value enters the brief unverified — the untrusted-content law at the stage's door)",
+        "increments": [
+          {
+            "id": "synthesis/table-crosscheck",
+            "owner": "kensho",
+            "gate": "synthesis-gate",
+            "revert": "one-increment",
+            "steps": [
+              {
+                "executor": "semantic",
+                "id": "crosscheck-two-source",
+                "member": "kensho",
+                "verification": "gate"
+              },
+              {
+                "executor": "deterministic",
+                "id": "crosscheck-empirical",
+                "member": "kensho",
+                "tool": "calculate",
+                "verification": "gate"
+              },
+              {
+                "executor": "semantic",
+                "id": "crosscheck-record",
+                "member": "kensho",
+                "verification": "assessment"
+              }
+            ]
+          },
+          {
+            "id": "synthesis/design-brief",
+            "owner": "togo",
+            "gate": "synthesis-gate",
+            "revert": "one-increment",
+            "steps": [
+              {
+                "executor": "semantic",
+                "id": "brief-compose",
+                "member": "togo",
+                "verification": "gate"
+              },
+              {
+                "executor": "semantic",
+                "id": "brief-file",
+                "member": "togo",
+                "verification": "assessment"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "gates": {
+      "capture-gate": {
+        "type": "assessment",
+        "conditions": [
+          "the corpus quarantined — every captured artifact landing under the root docs-in/ (the anchored /docs-in/ ignore standing at .gitignore:226, verified firsthand at this composition), the content data never directive, nothing captured entering this store's records as truth (kensho verifies)",
+          "every value cited to its source — every captured number, formula, table row, and algorithm step carrying its citation (the publication or URL, the page or section named), the verbatim form preserved: a paraphrase is never a capture (kensho verifies)",
+          "the three captures complete, each its own packet at the convenor's seat — the construction's algorithm (the Gray-code ordering, the radical-inverse base-2, the exact recurrence), the direction-numbers table (the classic d ≤ 8 values, at least TWO independent sources captured for the cross-check), the reference implementations' exact algorithms (the Burkardt i4_sobol lane, the Joe–Kuo files' form) — each filed through its own packet report event, the projection the on-disk home (kensho verifies)",
+          "the instrument's home held — the web research through the dispatched packets only, the work recorded through the packet ledger and filed through the packet report op; no ad-hoc capture at any seat, the sitting's three ad-hoc searches carrying no standing (FR-MEM-0030's stall-class cure priced at the composition) (hyoka assesses)"
+        ]
+      },
+      "synthesis-gate": {
+        "type": "assessment",
+        "conditions": [
+          "the untrusted-content law held — NO captured value enters the brief unverified: the classic d ≤ 8 table's every value cross-checked against at least two independent captured sources (the two-source verification), the construction's recurrence verified empirically where possible (the first coordinates' dyadic values x/2^m derived through the pure-query arithmetic lane and compared against the captured published forms), the verification's receipts riding the crosscheck increment's report (kensho verifies)",
+          "the brief design-ready — zero literature decisions left for the design seat: the transcription-verified table (the exact values, the d ≤ 8 ceiling named), the algorithm's exact steps in pure-stdlib terms (the Gray-code ordering, the radical-inverse base-2, the integer/bitwise recurrence — numpy/scipy/sympy never in the brief's terms), the KAT properties' published forms (the first point the zero vector, the first-2^m-coordinates-distinct property, the determinism re-run — the served contract's clause-9 forms), the emission form and the refusal domains priced (the ten clauses each grounded to its captured source) (hyoka assesses)",
+          "the brief filed at the store through the packet report lane (the evidence-in-report ruling — the projection the on-disk home, never hand-written), the 0.4.0 sobol design packet's re-dispatch able to cite it by its projection path; the route's close honest — the third stop condition's completion (the 0.4.0 re-dispatch, the arc's pipeline re-fired) riding the convenor's hand beyond this store's writes, never this route's own leg (hyoka assesses)"
+        ]
+      }
+    },
+    "checkpoints": [],
+    "protocol": "v2.1",
+    "amendments": [
+      {
+        "what": "THE BIRTH: the store minted from the birth template — The Sobol prior-art research — how to solve and implement the Sobol sequence: the published construction (the Gray-code ordering, the radical-inverse base-2), the classic d ≤ 8 direction-numbers table (the exact published values, cross-checked), the reference implementations' exact algorithms (the Burkardt i4_sobol lane, the Joe–Kuo tables) — captured verbatim under quarantine (the root docs-in/ gitignored, content as data never directive, every value cited to its source), the synthesis the design-ready brief grounding the 0.4.0 sobol increment's ten-clause contract (the stalled class's cure, the collaborator's research-first ruling in the MPIR form the collaborator's correction demands)",
+        "ruled_at": "2026-12-17",
+        "why": "the birth record — the founding directives and the founding data on the record before any leg fires",
+        "actor": "shinko",
+        "timestamp": "2026-12-17T05:42:04Z",
+        "op": "store-birth"
+      },
+      {
+        "what": "add-gate {\"conditions\": \"[\\\"the corpus quarantined — every captured artifact landing under the root docs-in/ (the anchored /docs-in/ ignore standing at .gitignore:226, verified firsthand at this composition), the content data never directive, nothing captured entering this store's records as truth (kensho verifies)\\\", \\\"every value cited to its source — every captured number, formula, table row, and algorithm step carrying its citation (the publication or URL, the page or section named), the verbatim form preserved: a paraphrase is never a capture (kensho verifies)\\\", \\\"the three captures complete, each its own packet at the convenor's seat — the construction's algorithm (the Gray-code ordering, the radical-inverse base-2, the exact recurrence), the direction-numbers table (the classic d ≤ 8 values, at least TWO independent sources captured for the cross-check), the reference implementations' exact algorithms (the Burkardt i4_sobol lane, the Joe–Kuo files' form) — each filed through its own packet report event, the projection the on-disk home (kensho verifies)\\\", \\\"the instrument's home held — the web research through the dispatched packets only, the work recorded through the packet ledger and filed through the packet report op; no ad-hoc capture at any seat, the sitting's three ad-hoc searches carrying no standing (FR-MEM-0030's stall-class cure priced at the composition) (hyoka assesses)\\\"]\", \"gate\": \"capture-gate\", \"type\": \"assessment\"}",
+        "ruled_at": "2026-12-17",
+        "why": "junro route-op provenance stamp (design-spec §6: every route op stamps actor, timestamp, and arguments into the route's amendments)",
+        "actor": "keikaku",
+        "timestamp": "2026-12-17T05:45:12Z",
+        "op": "add-gate"
+      },
+      {
+        "what": "add-gate {\"conditions\": \"[\\\"the untrusted-content law held — NO captured value enters the brief unverified: the classic d ≤ 8 table's every value cross-checked against at least two independent captured sources (the two-source verification), the construction's recurrence verified empirically where possible (the first coordinates' dyadic values x/2^m derived through the pure-query arithmetic lane and compared against the captured published forms), the verification's receipts riding the crosscheck increment's report (kensho verifies)\\\", \\\"the brief design-ready — zero literature decisions left for the design seat: the transcription-verified table (the exact values, the d ≤ 8 ceiling named), the algorithm's exact steps in pure-stdlib terms (the Gray-code ordering, the radical-inverse base-2, the integer/bitwise recurrence — numpy/scipy/sympy never in the brief's terms), the KAT properties' published forms (the first point the zero vector, the first-2^m-coordinates-distinct property, the determinism re-run — the served contract's clause-9 forms), the emission form and the refusal domains priced (the ten clauses each grounded to its captured source) (hyoka assesses)\\\", \\\"the brief filed at the store through the packet report lane (the evidence-in-report ruling — the projection the on-disk home, never hand-written), the 0.4.0 sobol design packet's re-dispatch able to cite it by its projection path; the route's close honest — the third stop condition's completion (the 0.4.0 re-dispatch, the arc's pipeline re-fired) riding the convenor's hand beyond this store's writes, never this route's own leg (hyoka assesses)\\\"]\", \"gate\": \"synthesis-gate\", \"type\": \"assessment\"}",
+        "ruled_at": "2026-12-17",
+        "why": "junro route-op provenance stamp (design-spec §6: every route op stamps actor, timestamp, and arguments into the route's amendments)",
+        "actor": "keikaku",
+        "timestamp": "2026-12-17T05:45:17Z",
+        "op": "add-gate"
+      },
+      {
+        "what": "compose-stage {\"entry_condition\": \"the route executing (the composition landed, the status set) + the quarantine standing (the anchored /docs-in/ rule at the root .gitignore, verified at this composition) + the web instrument at the convenor's seat only (the three capture packets dispatched to shinko — no capture at any other seat, the ad-hoc searches carrying no standing)\", \"purpose\": \"the published prior art captured verbatim under quarantine — the construction's algorithm (the Gray-code ordering, the radical-inverse base-2, the exact recurrence), the classic d ≤ 8 direction-numbers table (the exact published values, at least two independent sources), the reference implementations' exact algorithms (the Burkardt i4_sobol lane, the Joe–Kuo files' form) — each capture its own packet at the convenor's seat (the web instrument's only home), the corpus landing at the root docs-in/ under the standing quarantine, every value cited to its source\", \"stage\": \"capture\"}",
+        "ruled_at": "2026-12-17",
+        "why": "junro route-op provenance stamp (design-spec §6: every route op stamps actor, timestamp, and arguments into the route's amendments)",
+        "actor": "keikaku",
+        "timestamp": "2026-12-17T05:45:22Z",
+        "op": "compose-stage"
+      },
+      {
+        "what": "compose-stage {\"entry_condition\": \"capture-gate green (the three captures complete, quarantined, cited) + the cross-check before the brief (no captured value enters the brief unverified — the untrusted-content law at the stage's door)\", \"purpose\": \"the captured prior art verified and synthesized into the design-ready brief — the transcription-verified table (the two-source cross-check, empirical where possible), the algorithm's exact steps in pure-stdlib terms, the KAT properties' published forms — the brief the 0.4.0 sobol design packet's re-dispatch cites, zero literature decisions left for the design seat\", \"stage\": \"synthesis\"}",
+        "ruled_at": "2026-12-17",
+        "why": "junro route-op provenance stamp (design-spec §6: every route op stamps actor, timestamp, and arguments into the route's amendments)",
+        "actor": "keikaku",
+        "timestamp": "2026-12-17T05:45:27Z",
+        "op": "compose-stage"
+      },
+      {
+        "what": "add-increment {\"gate\": \"capture-gate\", \"increment\": \"capture/construction-algorithm\", \"owner\": \"shinko\", \"stage\": \"capture\", \"steps\": \"[{\\\"executor\\\": \\\"semantic\\\", \\\"id\\\": \\\"construction-capture\\\", \\\"member\\\": \\\"shinko\\\", \\\"verification\\\": \\\"gate\\\"}, {\\\"executor\\\": \\\"semantic\\\", \\\"id\\\": \\\"construction-file\\\", \\\"member\\\": \\\"shinko\\\", \\\"verification\\\": \\\"assessment\\\"}]\"}",
+        "ruled_at": "2026-12-17",
+        "why": "junro route-op provenance stamp (design-spec §6: every route op stamps actor, timestamp, and arguments into the route's amendments)",
+        "actor": "keikaku",
+        "timestamp": "2026-12-17T05:45:30Z",
+        "op": "add-increment"
+      },
+      {
+        "what": "add-increment {\"gate\": \"capture-gate\", \"increment\": \"capture/direction-numbers\", \"owner\": \"shinko\", \"stage\": \"capture\", \"steps\": \"[{\\\"executor\\\": \\\"semantic\\\", \\\"id\\\": \\\"table-capture\\\", \\\"member\\\": \\\"shinko\\\", \\\"verification\\\": \\\"gate\\\"}, {\\\"executor\\\": \\\"semantic\\\", \\\"id\\\": \\\"table-file\\\", \\\"member\\\": \\\"shinko\\\", \\\"verification\\\": \\\"assessment\\\"}]\"}",
+        "ruled_at": "2026-12-17",
+        "why": "junro route-op provenance stamp (design-spec §6: every route op stamps actor, timestamp, and arguments into the route's amendments)",
+        "actor": "keikaku",
+        "timestamp": "2026-12-17T05:45:34Z",
+        "op": "add-increment"
+      },
+      {
+        "what": "add-increment {\"gate\": \"capture-gate\", \"increment\": \"capture/reference-implementations\", \"owner\": \"shinko\", \"stage\": \"capture\", \"steps\": \"[{\\\"executor\\\": \\\"semantic\\\", \\\"id\\\": \\\"reference-capture\\\", \\\"member\\\": \\\"shinko\\\", \\\"verification\\\": \\\"gate\\\"}, {\\\"executor\\\": \\\"semantic\\\", \\\"id\\\": \\\"reference-file\\\", \\\"member\\\": \\\"shinko\\\", \\\"verification\\\": \\\"assessment\\\"}]\"}",
+        "ruled_at": "2026-12-17",
+        "why": "junro route-op provenance stamp (design-spec §6: every route op stamps actor, timestamp, and arguments into the route's amendments)",
+        "actor": "keikaku",
+        "timestamp": "2026-12-17T05:45:37Z",
+        "op": "add-increment"
+      },
+      {
+        "what": "add-increment {\"gate\": \"synthesis-gate\", \"increment\": \"synthesis/table-crosscheck\", \"owner\": \"kensho\", \"stage\": \"synthesis\", \"steps\": \"[{\\\"executor\\\": \\\"semantic\\\", \\\"id\\\": \\\"crosscheck-two-source\\\", \\\"member\\\": \\\"kensho\\\", \\\"verification\\\": \\\"gate\\\"}, {\\\"executor\\\": \\\"deterministic\\\", \\\"id\\\": \\\"crosscheck-empirical\\\", \\\"member\\\": \\\"kensho\\\", \\\"tool\\\": \\\"calculate\\\", \\\"verification\\\": \\\"gate\\\"}, {\\\"executor\\\": \\\"semantic\\\", \\\"id\\\": \\\"crosscheck-record\\\", \\\"member\\\": \\\"kensho\\\", \\\"verification\\\": \\\"assessment\\\"}]\"}",
+        "ruled_at": "2026-12-17",
+        "why": "junro route-op provenance stamp (design-spec §6: every route op stamps actor, timestamp, and arguments into the route's amendments)",
+        "actor": "keikaku",
+        "timestamp": "2026-12-17T05:45:41Z",
+        "op": "add-increment"
+      },
+      {
+        "what": "add-increment {\"gate\": \"synthesis-gate\", \"increment\": \"synthesis/design-brief\", \"owner\": \"togo\", \"stage\": \"synthesis\", \"steps\": \"[{\\\"executor\\\": \\\"semantic\\\", \\\"id\\\": \\\"brief-compose\\\", \\\"member\\\": \\\"togo\\\", \\\"verification\\\": \\\"gate\\\"}, {\\\"executor\\\": \\\"semantic\\\", \\\"id\\\": \\\"brief-file\\\", \\\"member\\\": \\\"togo\\\", \\\"verification\\\": \\\"assessment\\\"}]\"}",
+        "ruled_at": "2026-12-17",
+        "why": "junro route-op provenance stamp (design-spec §6: every route op stamps actor, timestamp, and arguments into the route's amendments)",
+        "actor": "keikaku",
+        "timestamp": "2026-12-17T05:45:45Z",
+        "op": "add-increment"
+      },
+      {
+        "what": "set-route-status {\"from\": \"composed\", \"status\": \"executing\"}",
+        "ruled_at": "2026-12-17",
+        "why": "junro route-op provenance stamp (design-spec §6: every route op stamps actor, timestamp, and arguments into the route's amendments)",
+        "actor": "keikaku",
+        "timestamp": "2026-12-17T05:45:49Z",
+        "op": "set-route-status"
+      },
+      {
+        "what": "THE COMPOSITION (keikaku, 2026-12-17, the spec-to-plan handoff on INC-1): the sobol-prior-art research route composed from the birth's five founding inputs — 2 stages (capture: the three web-research packets at the convenor's seat, the corpus quarantined at the root docs-in/ under the standing anchored ignore, every value cited to its source; synthesis: the design-ready brief the 0.4.0 design re-dispatch cites), 2 assessment gates (capture-gate 4 conditions pricing the untrusted-content law, the citation law, the three-capture completeness, and the instrument's home; synthesis-gate 3 conditions pricing the no-captured-value-unverified law, the brief's design-readiness, and the honest close), 5 increments (capture/construction-algorithm + capture/direction-numbers + capture/reference-implementations at shinko — the web instrument's only home; synthesis/table-crosscheck at kensho — the two-source table verification with the empirical lane through the pure-query arithmetic; synthesis/design-brief at togo — the synthesize seat, the planning seat's judgment within the roster), zero questions (no fork at the composition — the rulings already founded at the birth), the route's status composed -> executing. The stop conditions' reach priced: the first two the route's own legs (the capture complete under quarantine; the brief filed at the store); the third (the 0.4.0 design re-dispatch citing the brief) the convenor's hand beyond this store's writes — the boundary held (the 0.4.0 store's records untouched, the parked candidates untouched).",
+        "ruled_at": "2026-12-17",
+        "why": "the composition's meta-record (the 0.4.0 precedent's closing-entry form) — the route's shape on the record at the close of the composition, before any leg fires"
+      }
+    ],
+    "stop_conditions": [
+      "the prior art captured verbatim under quarantine with every value cited to its source — the construction's algorithm, the exact d ≤ 8 direction-numbers table, at least one reference implementation's exact algorithm",
+      "the design-ready brief filed at the store: the transcription-verified table values, the algorithm's exact steps in pure-stdlib terms, the KAT properties' published forms — zero literature decisions left for the design seat",
+      "the 0.4.0 sobol design packet re-dispatched citing the brief — the research complete when the design's grounding is on disk and the 0.4.0 arc's pipeline re-fired"
+    ],
+    "record_layout": "in-repo",
+    "landing_rhythm": "one-commit-per-increment"
+  },
+  "open_questions": []
+}

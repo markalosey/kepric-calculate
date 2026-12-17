@@ -19,6 +19,61 @@ if [ "$KEPRIC_CALCULATE_HOOK_BYPASS" = "1" ]; then
     exit 0
 fi
 
+# The derived-surface staleness guard (the kiroku migration's hook-leg
+# unit, 2026-12-17 — the collaborator's directive: staleness impossible
+# at commit): staged DERIVED surfaces must byte-match the emission's
+# stamp — .opencode/scaffold-stamp.json, the per-file sha256 record
+# minted at every emit (the generator its only writer). Purely local:
+# no hikari needed to RUN this check, only to REGENERATE the view; the
+# ordinary commit never pays (inert unless a derived path is staged).
+
+DERIVED_GATE='^(\.opencode/(tools|scripts|prompts/seats|plugins)/|'
+DERIVED_GATE="$DERIVED_GATE"'\.opencode/(package|tsconfig)\.json$|\.opencode/\.gitignore$|'
+DERIVED_GATE="$DERIVED_GATE"'\.opencode/scaffold-stamp\.json$|opencode\.json$|AGENTS\.md$|\.githooks/)'
+STAGED_DERIVED=$(git diff --cached --name-only --diff-filter=ACM | grep -E "$DERIVED_GATE" || true)
+
+if [ -n "$STAGED_DERIVED" ]; then
+    if ! STAMP_DRIFT=$(echo "$STAGED_DERIVED" | python3 -c '
+import hashlib, json, subprocess, sys
+stamp_rel = ".opencode/scaffold-stamp.json"
+show = subprocess.run(["git", "show", ":" + stamp_rel], capture_output=True)
+if show.returncode != 0:
+    print(stamp_rel + ": MISSING from the index - the emission owes its stamp "
+          "(regenerate at hikari; never a hand edit)")
+    sys.exit(1)
+artifacts = json.loads(show.stdout)["artifacts"]
+drift = False
+for path in sys.stdin.read().splitlines():
+    if not path or path == stamp_rel:
+        continue
+    if path not in artifacts:
+        print(path + ": staged but ABSENT from the stamp - a derived surface "
+              "the emission never wrote (never a hand edit)")
+        drift = True
+        continue
+    blob = subprocess.run(["git", "show", ":" + path], capture_output=True)
+    digest = hashlib.sha256(blob.stdout).hexdigest()
+    if digest != artifacts[path]["sha256"]:
+        print(path + ": staged sha256 " + digest + " != stamp sha256 " + artifacts[path]["sha256"])
+        drift = True
+if drift:
+    sys.exit(1)
+'); then
+        echo "" >&2
+        echo "=== pre-commit: derived-surface drift refused (the scaffold stamp) ===" >&2
+        echo "Expected: every staged derived surface byte-matches .opencode/scaffold-stamp.json" >&2
+        echo "          (the emission's sha256 record - the generator its only writer)." >&2
+        echo "Found:" >&2
+        echo "$STAMP_DRIFT" >&2
+        echo "          (each drifted file named with its staged and stamped sha256)" >&2
+        echo "Next-action: regenerate at hikari - NEVER a hand edit (the derived view" >&2
+        echo "          regenerates; the fix is a re-run):" >&2
+        echo "  uv run python scripts/generation/clarity_scaffold.py --target kepric-calculate" >&2
+        echo "Bypass for coordinator bulk commits: KEPRIC_CALCULATE_HOOK_BYPASS=1" >&2
+        exit 1
+    fi
+fi
+
 STAGED_PY=$(git diff --cached --name-only --diff-filter=ACM | grep '\.py$' || true)
 
 if [ -z "$STAGED_PY" ]; then

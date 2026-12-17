@@ -1,0 +1,167 @@
+{
+  "artifacts": {
+    ".githooks/pre-commit": {
+      "bytes": 4293,
+      "sha256": "c3056df62477c7b1e44ab85da86eb81179f656b6bcd27f6553974c622f8eb267"
+    },
+    ".opencode/.gitignore": {
+      "bytes": 41,
+      "sha256": "9461b5fbcaa60bc28c728cf7c9ab59c87e0853389a42735178a5fa6be6715f1c"
+    },
+    ".opencode/package.json": {
+      "bytes": 121,
+      "sha256": "dde2cfc01ce1a6e67b604d3c0196cfd1eee72685dd7f122511c218c1d9adcae1"
+    },
+    ".opencode/plugins/empty-return-detector.ts": {
+      "bytes": 14255,
+      "sha256": "d2cf5406f5981fb247ef05056a2c3b6daac9fe42af68214d580dccbb30285052"
+    },
+    ".opencode/prompts/seats/hansei.md": {
+      "bytes": 3375,
+      "sha256": "3a143b96873758c63782f6d5a8bfc40495f22bb6cf0c6d33c67114bcb4911ce3"
+    },
+    ".opencode/prompts/seats/hyoka.md": {
+      "bytes": 3388,
+      "sha256": "15807faa132aaf25ebf8f6ff4190ffdf64ea8f56823846bbb68981527df90455"
+    },
+    ".opencode/prompts/seats/jikko.md": {
+      "bytes": 3869,
+      "sha256": "da2b8c3354bd1040dcd23d618e0c1a960f83f54729420d938178f3f80da7f69c"
+    },
+    ".opencode/prompts/seats/keikaku.md": {
+      "bytes": 3590,
+      "sha256": "0101e68dfa5c3d05821ac4bb7c50c6558f87c0f0249361bc4690f6c93a38831a"
+    },
+    ".opencode/prompts/seats/keisan.md": {
+      "bytes": 3762,
+      "sha256": "5b484bf99b98de3ef6fd1f944959a664b3d1909a2e4fdc0630dee51374f95a76"
+    },
+    ".opencode/prompts/seats/kensho.md": {
+      "bytes": 3471,
+      "sha256": "5d0f4bc998bd32c44d3a02a8f2b6baae9bfbbf6f9457426f4bc7e3e924994041"
+    },
+    ".opencode/prompts/seats/moho.md": {
+      "bytes": 3377,
+      "sha256": "f087a60b3ce83e32f888df92d92b53a64229e7e524b370e9625bc0e0cd411c44"
+    },
+    ".opencode/prompts/seats/rikai.md": {
+      "bytes": 3379,
+      "sha256": "abe7c129af360008cfac916258d9e1adcaa39c72b771fba6131f38c34ff51c66"
+    },
+    ".opencode/prompts/seats/shindan.md": {
+      "bytes": 3265,
+      "sha256": "45929a82fb758e80d75b4234f6a3aedb87ba8fa6b95a543dfd86424f8a8a664e"
+    },
+    ".opencode/prompts/seats/shinko.md": {
+      "bytes": 3819,
+      "sha256": "973516a1664f986c8f9eb79eee92aa837a53d86a01685b64d30a9dc4e186bc8d"
+    },
+    ".opencode/prompts/seats/suisen.md": {
+      "bytes": 3501,
+      "sha256": "08cb32eaf5f821f0fb8789251d8bbf8db7bf043adf8d598eebee84ea19749bd9"
+    },
+    ".opencode/prompts/seats/tansa.md": {
+      "bytes": 3440,
+      "sha256": "f95d7c3d8f40b85fa77a353347cac0e079360662132b32e475446f859bc68002"
+    },
+    ".opencode/prompts/seats/togo.md": {
+      "bytes": 3644,
+      "sha256": "2419a17af3d2c7d4e0fc608fd930aed8037482263cd7e18c70bac7d50a6ab2f5"
+    },
+    ".opencode/scripts/brave_web.py": {
+      "bytes": 46530,
+      "sha256": "c074040032669090541b93166457306d3895bfd3e789731d40f5a371325e821d"
+    },
+    ".opencode/scripts/curate.py": {
+      "bytes": 18180,
+      "sha256": "8b9a9d8a7884b2e48a590e7b471fe8cb5f41eb255471b2f394416597de0e02d2"
+    },
+    ".opencode/scripts/patch.py": {
+      "bytes": 28119,
+      "sha256": "6d098a03e0271c1ad075ea11c94eec0fc35456189635421bf1fd048a13883c6d"
+    },
+    ".opencode/scripts/path_info.py": {
+      "bytes": 17731,
+      "sha256": "34cd0981e6d26db829cb5e950e99af4f8e6337ee5d44f07e4970edcd5c3b1064"
+    },
+    ".opencode/scripts/test_runner.py": {
+      "bytes": 1859,
+      "sha256": "f589eeee254bf992482a695bde7aa11c3e3847561756042f7d8e19dd25b9e9b3"
+    },
+    ".opencode/tools/_run.ts": {
+      "bytes": 1805,
+      "sha256": "a49bcc5a933a1677630b16f862d1f6a3e7135bd1c34229aa25602f5fb3919ddc"
+    },
+    ".opencode/tools/calculate.ts": {
+      "bytes": 25868,
+      "sha256": "f7f3c91c799e5484d821a7c7472d4c6c888e3bede16950b1dc9ee1dfc42c38d9"
+    },
+    ".opencode/tools/code-graph-context.ts": {
+      "bytes": 9840,
+      "sha256": "b1c07e2957fb87f06663607062ce28d279405e6e9baf7628e365e6111ed08605"
+    },
+    ".opencode/tools/content-query.ts": {
+      "bytes": 25725,
+      "sha256": "fbfb1738f960be34df89b1d0fa55c89e0ef0de366b07303059944aac1069b2bd"
+    },
+    ".opencode/tools/curate.ts": {
+      "bytes": 3682,
+      "sha256": "d2c3a63fa6795e7c3d909ec04c9307707085fa5e409c1ac754c15e0852f1a15b"
+    },
+    ".opencode/tools/friction.ts": {
+      "bytes": 25734,
+      "sha256": "b6fb30e63251fad48e73c497647c17592bc8261316ac15e404a2e6e189ea68d8"
+    },
+    ".opencode/tools/git.ts": {
+      "bytes": 13253,
+      "sha256": "203fbfc508bd8ac4825c0c048d6678df335bf982a68064fdac87aa5399df4c3a"
+    },
+    ".opencode/tools/junro.ts": {
+      "bytes": 51839,
+      "sha256": "7f0c3ba225146695151d2f6444788c5f4f448ab7b4c74465ec61c154271e5977"
+    },
+    ".opencode/tools/kaidoku.ts": {
+      "bytes": 8186,
+      "sha256": "dce615873f4020350a37cbe2180cb3163d8d387d0a832286217f31b2a4a6949f"
+    },
+    ".opencode/tools/lint.ts": {
+      "bytes": 1871,
+      "sha256": "99a02e538eb5f41a44163cabdf6ec1cef6cb7171f280b36dee4411d734dcb252"
+    },
+    ".opencode/tools/patch.ts": {
+      "bytes": 4262,
+      "sha256": "741d2904aff4a1e4c352aaffd2a2bae470a7808e0c8c3f138b5dc0360ba62c2e"
+    },
+    ".opencode/tools/path-info.ts": {
+      "bytes": 6412,
+      "sha256": "ddef07be8363a19a10ed179bd1e3f03d0acb354098c30f27f1e9499dd7f41cd8"
+    },
+    ".opencode/tools/symbol-lookup.ts": {
+      "bytes": 7056,
+      "sha256": "2b622ded9bbc904d89421ba422d0985d9544c9a9590f1d5971d78d88f407cb9a"
+    },
+    ".opencode/tools/test.ts": {
+      "bytes": 2246,
+      "sha256": "30d0236254e1a7df376fa779ff843280aeafc1995d893275828afcd46c8629ab"
+    },
+    ".opencode/tools/web.ts": {
+      "bytes": 10917,
+      "sha256": "989db5127596885aea6878e948cf79a6fd58fca94448c0a7d451dcebe2c6b166"
+    },
+    ".opencode/tsconfig.json": {
+      "bytes": 1349,
+      "sha256": "d5663d294b4faa986e2c6accb973024679ee90e2a5db1e0c71c849bd3f847e9c"
+    },
+    "AGENTS.md": {
+      "bytes": 585,
+      "sha256": "ebba89c88ead45ee3e78be8ad72542cc7cf855245bdda181234d18ba9d5f132f"
+    },
+    "opencode.json": {
+      "bytes": 16202,
+      "sha256": "125ffa2a9935c01a9bf5ea6efdb04ef94284fdceed3b772efa4c083fa14d53ce"
+    }
+  },
+  "generator": "scripts/generation/clarity_scaffold.py",
+  "regen": "regen: uv run python scripts/generation/clarity_scaffold.py --target kepric-calculate",
+  "target": "kepric-calculate"
+}
