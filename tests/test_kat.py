@@ -313,6 +313,61 @@ _SOBOL: list[tuple[tuple[str, ...], dict[str, Any]]] = [
     ),
 ]
 
+# THE DEEPENING (the 0.5.0 ruling, 2026-12-17) — cubic-spline: the natural cubic
+# spline at a query point, the sub-sample story composing on find-peaks (the
+# peak-time-of-a-metric between samples); the dyadic values EXACT through the
+# float chain (the attack-verified derivations).
+_CUBIC_SPLINE: list[tuple[tuple[str, ...], dict[str, Any]]] = [
+    (
+        ("cubic-spline", "--xs=[0,1,2,3]", "--ys=[0,3,2,0]", "--at=1.5"),
+        {
+            "op": "cubic-spline",
+            "args": {"xs": "[0,1,2,3]", "ys": "[0,3,2,0]", "at": "1.5"},
+            "result": 2.875,
+        },
+    ),
+    (
+        ("cubic-spline", "--xs=[0,1,2,3]", "--ys=[0,3,2,0]", "--at=1"),
+        {
+            "op": "cubic-spline",
+            "args": {"xs": "[0,1,2,3]", "ys": "[0,3,2,0]", "at": "1"},
+            "result": 3,
+        },
+    ),
+    (
+        ("cubic-spline", "--xs=[0,1,2,3]", "--ys=[0,3,2,0]", "--at=0"),
+        {
+            "op": "cubic-spline",
+            "args": {"xs": "[0,1,2,3]", "ys": "[0,3,2,0]", "at": "0"},
+            "result": 0,
+        },
+    ),
+    (
+        ("cubic-spline", "--xs=[0,1,2,3]", "--ys=[0,3,2,0]", "--at=3"),
+        {
+            "op": "cubic-spline",
+            "args": {"xs": "[0,1,2,3]", "ys": "[0,3,2,0]", "at": "3"},
+            "result": 0,
+        },
+    ),
+    (
+        ("cubic-spline", "--xs=[10,11,12,13]", "--ys=[0,3,2,0]", "--at=11.5"),
+        {
+            "op": "cubic-spline",
+            "args": {"xs": "[10,11,12,13]", "ys": "[0,3,2,0]", "at": "11.5"},
+            "result": 2.875,
+        },
+    ),
+    (
+        ("cubic-spline", "--xs=[0,0.5,1.0]", "--ys=[1,2,4]", "--at=0.75"),
+        {
+            "op": "cubic-spline",
+            "args": {"xs": "[0,0.5,1.0]", "ys": "[1,2,4]", "at": "0.75"},
+            "result": 2.90625,
+        },
+    ),
+]
+
 # THE REFUSAL ROWS — every refusal domain banked at the section-2 lists (argv, signature phrases).
 _REFUSALS: list[tuple[tuple[str, ...], tuple[str, ...]]] = [
     # ask A — the finiteness contract + the two standing refusals (unchanged)
@@ -474,6 +529,20 @@ _REFUSALS: list[tuple[tuple[str, ...], tuple[str, ...]]] = [
         ("sobol", "--dimensions=8", "--count=1250001"),
         ("past the compute-cost ceiling", "the smaller count or the fewer dimensions"),
     ),
+    # THE DEEPENING (2026-12-17) — cubic-spline's ruled refusal domains: the
+    # degenerate knots (too few, the duplicate), the uniformity law (the integer
+    # and the decimal-grid classes), the pairing contract, the query range, the
+    # finiteness contract, the type contract, and the scale degenerate (the
+    # system divides by h*h — the attack's cycle-1 catch).
+    (("cubic-spline", "--xs=[0,1]", "--ys=[1,2]", "--at=0.5"), ("fewer than three", "straight line")),
+    (("cubic-spline", "--xs=[0,1,1,2]", "--ys=[1,2,3,4]", "--at=2"), ("strictly increasing", "duplicate")),
+    (("cubic-spline", "--xs=[0,1,3]", "--ys=[1,2,3]", "--at=2"), ("uniform adjacent spacing", "exact-compare")),
+    (("cubic-spline", "--xs=[0,0.1,0.2,0.3]", "--ys=[1,2,3,4]", "--at=0.2"), ("exact-compare", "dyadic")),
+    (("cubic-spline", "--xs=[0,1,2]", "--ys=[1,2]", "--at=1"), ("same length", "pair")),
+    (("cubic-spline", "--xs=[0,1,2]", "--ys=[0,3,2]", "--at=3.5"), ("knot range", "never extrapolates")),
+    (("cubic-spline", "--xs=[0,1,2]", "--ys=[1,NaN,3]", "--at=1"), ("finiteness contract", "finite numbers")),
+    (("cubic-spline", "--xs=[0,1,2]", "--ys=[1,2,3]", "--at=abc"), ("at as a number", "prose")),
+    (("cubic-spline", "--xs=[0,1e-200,2e-200]", "--ys=[1,2,3]", "--at=1e-200"), ("representable", "rescale")),
 ]
 
 
@@ -516,6 +585,12 @@ def test_the_find_peaks_positives(argv: tuple[str, ...], expected: dict[str, Any
 @pytest.mark.parametrize(("argv", "expected"), _SOBOL)
 def test_the_sobol_positives(argv: tuple[str, ...], expected: dict[str, Any]) -> None:
     """The inclusions' third op — the dyadic d-tuple rows byte-asserted (the list-of-lists form)."""
+    _assert_trace(argv, expected)
+
+
+@pytest.mark.parametrize(("argv", "expected"), _CUBIC_SPLINE)
+def test_the_cubic_spline_positives(argv: tuple[str, ...], expected: dict[str, Any]) -> None:
+    """The deepening's op — the dyadic spline values byte-asserted (the scalar form)."""
     _assert_trace(argv, expected)
 
 
@@ -791,6 +866,17 @@ def test_sobol_first_power_of_two_coordinates_distinct() -> None:
     assert len(coords) == 8
     assert len(set(coords)) == 8  # the first-2^m distinct property
     assert set(coords) == {k / 8 for k in range(8)}  # the dyadic partition, exactly
+
+
+def test_cubic_spline_determinism() -> None:
+    """cubic-spline xs=[0,1,2,3] ys=[0,3,2,0] at=1.5 twice — the IDENTICAL
+    RE-RUN bytes: pure +,-,*,/ arithmetic through the whole chain, no entropy,
+    no seed — the same inputs always the same trace bytes."""
+    argv = ("cubic-spline", "--xs=[0,1,2,3]", "--ys=[0,3,2,0]", "--at=1.5")
+    first = _fire(*argv)
+    assert first.returncode == 0, first.stderr
+    second = _fire(*argv)
+    assert second.stdout == first.stdout  # the determinism proof — identical trace bytes
 
 
 def test_the_exp_residue_three_part_refusal_never_a_traceback() -> None:

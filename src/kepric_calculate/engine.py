@@ -18,10 +18,10 @@ surface exists to kill: FR-MEM-0068 (the member-seat arithmetic gap —
 derived numbers had no destination surface, so seats did inline math by
 hand or buried it in prose).
 
-THE RULED SHAPE — 33 deterministic ops (Q-CALC-1's six arithmetic and
+THE RULED SHAPE — 34 deterministic ops (Q-CALC-1's six arithmetic and
 counting + Q-CALC-EXPANSION's 24: statistics, combinatorics, distribution,
 seeded permutation + the 0.4.0 inclusions' find-peaks, bootstrap, and
-sobol), each a PURE QUERY:
+sobol + the 0.5.0 deepening's cubic-spline), each a PURE QUERY:
   stateless      no store, no session, no sidecar, no lock — nothing mutates.
   actorless      no --actor anywhere; a query refuses nothing on the
                  provenance axis.
@@ -70,7 +70,10 @@ double-refusal class dead):
     resample is itself, the bootstrap's B*n work bound past the compute
     ceiling, or the sobol's dimensions past the classic table's d-ceiling,
     its non-positive count, or its count*dimensions work bound past the
-    same ceiling) refuses naming the domain (Q-CALC-EXPANSION Q4).
+    same ceiling, or the cubic-spline's knots fewer than three, mismatched,
+    non-increasing, or non-uniformly spaced, its spacing's square outside
+    the representable range, or its query outside the knot range) refuses
+    naming the domain (Q-CALC-EXPANSION Q4).
 
 EXPANSION PROVENANCE (Q-CALC-EXPANSION, ruled 2026-11-25): the six ops'
   grammar extends to 30 — the 24 statistical ops LANDED band by band (the
@@ -87,6 +90,12 @@ INCLUSIONS PROVENANCE (the 0.4.0 ruling, 2026-12-14): the hidden-power
   direction-number table at d <= 8 — the engine's first value-GENERATING
   op, the prior art captured and verified at the sobol-prior-art store);
   the census grows per landing (30 -> 31 -> 32 -> 33 here).
+DEEPENING PROVENANCE (the 0.5.0 ruling, 2026-12-17): the interpolation
+  story ruled the next deepening — cubic-spline LANDED as the engine's
+  34th op (the natural cubic spline's value at a query point, the
+  sub-sample interpolation composing ON the landed find-peaks op; the
+  parked CubicSpline candidate's satisfaction at its fired trigger);
+  the census grows per landing (33 -> 34 here).
 
 Usage:
     kepric-calculate <op> --flags
@@ -115,7 +124,7 @@ from typing import cast
 # sixth increment, 2026-11-29): the literal lives ONCE here — the __init__
 # re-export and the --version flag both read it (the import direction the
 # same as main's — no cycle); the bump rides the records stage.
-__version__ = "0.4.0"
+__version__ = "0.5.0"
 
 _INT_RE = re.compile(r"[+-]?\d+")
 _FLOAT_RE = re.compile(r"[+-]?(\d+(\.\d*)?|\.\d+)([eE][+-]?\d+)?")
@@ -1779,15 +1788,192 @@ def _cmd_sobol(args: argparse.Namespace) -> int:
     return _emit_list("sobol", args, points)
 
 
+def _cmd_cubic_spline(args: argparse.Namespace) -> int:
+    """cubic-spline — the natural cubic spline's value at a query point.
+
+    Purpose: the natural cubic spline interpolating the knots (xs, ys),
+    evaluated at the query point at — the sub-sample interpolation
+    composing ON find-peaks (the peak's between-samples shape:
+    find-peaks names the sample index, the spline prices the value
+    between the samples). THE METHOD FIXED: the natural spline — the
+    second derivative ZERO at both end knots (the natural boundary, no
+    knob, never clamped, never not-a-knot); the interior system
+    M[i-1] + 4*M[i] + M[i+1] = (6/h^2)*(y[i-1] - 2*y[i] + y[i+1])
+    solved by the Thomas algorithm's scalar passes over the diagonals
+    (forward elimination, back substitution — one-dimensional lists
+    only, NO matrix type, zero-dependency); the evaluation the
+    second-derivative form at t = (at - xs[i]) / h — pure +,-,*,/
+    arithmetic through the whole chain (the cubic terms as repeated
+    multiplication, u*u*u and t*t*t — no power operator, no libm
+    transcendental, no entropy, no seed: platform-stable bytes by
+    construction). The query at an exact knot returns the knot's value
+    within the representable scale bands (the identity case); at
+    either boundary, its knot's. The degraded bands refuse at
+    emission instead — the tiny-scale band (h*h representable —
+    normal or subnormal — but 6/h*h past the finite range) and the
+    data-scale band (the second-difference's scale past the finite
+    range mid-solve, e.g. xs=[0,1e-100,2e-100], ys=[0,1e200,0])
+    land the representable-range refusal — the honest degraded
+    lane, the knot's y never silently mangled in the trace.
+    Refuses when: xs or ys is not a JSON array of finite numbers, or
+    is empty (the array contract's existing doctrine); the lengths
+    mismatch (the knots are pairs); the arrays carry fewer than three
+    knots (a two-knot spline is the straight line — refused, never
+    served under the cubic name); the knots are not strictly
+    increasing (a duplicate or decreasing knot carries no segment);
+    the adjacent spacing is not EXACTLY uniform (the exact-compare
+    law: a tolerance would be a knob; the decimal grid [0, 0.1, 0.2,
+    0.3] is not exactly spaced in float and refuses — pass dyadic
+    spacing, integer indices the canonical form); the spacing's
+    square outside the representable range (h*h zero by underflow or
+    infinite by overflow — the scale degenerate: the system divides
+    by h*h); the query is outside the knot range (the spline
+    interpolates, never extrapolates); at is not a number.
+    Re-run: deterministic — the same inputs yield the same trace
+    bytes.
+    Touches: stdout only.
+    Provenance: the 0.5.0 deepening ruling (2026-12-17) — the parked
+    CubicSpline candidate's satisfaction at its fired trigger (the
+    0.4.0 arc landed, the interpolation story ruled the next
+    deepening), composing ON the landed find-peaks op; the name
+    Q-op-name-form's ruling (the engine's hyphen convention; the
+    CubicSpline concept the scipy lineage in the records).
+    """
+    xs = _require_numeric_array(str(args.xs), "cubic-spline")
+    if xs is None:
+        return 1
+    ys = _require_numeric_array(str(args.ys), "cubic-spline")
+    if ys is None:
+        return 1
+    if len(xs) != len(ys):
+        return _refuse(
+            expected="xs and ys as JSON arrays of the same length (a spline's knots are pairs)",
+            found=(
+                f"xs carries {len(xs)} knots and ys carries {len(ys)} values — "
+                "the arrays must pair one-to-one"
+            ),
+            next_action="pass xs and ys of the same length (at least three pairs)",
+        )
+    if len(xs) < 3:
+        return _refuse(
+            expected=(
+                "at least three knots (a natural cubic spline needs one interior knot to "
+                "carry curvature)"
+            ),
+            found=(
+                f"xs='{args.xs}' — carries {len(xs)} knots, fewer than three (a two-knot "
+                "spline is the straight line, never this op's answer)"
+            ),
+            next_action=(
+                "pass at least three knots — the straight line between two points "
+                "is not this op"
+            ),
+        )
+    for i in range(len(xs) - 1):
+        if xs[i + 1] <= xs[i]:
+            return _refuse(
+                expected=(
+                    "xs as strictly increasing knots (each knot greater than the last — "
+                    "a duplicate or decreasing knot carries no segment)"
+                ),
+                found=(
+                    f"xs='{args.xs}' — the knot at index {i + 1} does not exceed the one "
+                    "before it"
+                ),
+                next_action="pass strictly increasing xs — sort the knots and drop duplicates first",
+            )
+    h = xs[1] - xs[0]
+    for i in range(1, len(xs) - 1):
+        if xs[i + 1] - xs[i] != h:
+            return _refuse(
+                expected=(
+                    "xs with EXACTLY uniform adjacent spacing (every adjacent difference "
+                    "equal — the exact-compare law, a tolerance would be a knob)"
+                ),
+                found=(
+                    f"xs='{args.xs}' — the spacing at index {i + 1} differs from the first "
+                    "(the exact-compare law: the decimal grid [0, 0.1, 0.2, 0.3] is not "
+                    "exactly spaced in float)"
+                ),
+                next_action=(
+                    "pass dyadic spacing — integer indices the canonical form, halves and "
+                    "quarters exact — or rescale the knots to a uniform grid"
+                ),
+            )
+    if h * h == 0.0 or not math.isfinite(h * h):
+        return _refuse(
+            expected=(
+                "knots whose spacing scale is representable (the uniform spacing h carries "
+                "h*h within the finite float range — the second-derivative system divides "
+                "by h*h)"
+            ),
+            found=(
+                f"xs='{args.xs}' — the spacing h={h} carries h*h outside the representable "
+                "range (zero by underflow or infinite by overflow — the scale degenerate)"
+            ),
+            next_action=(
+                "rescale the knots to a normal spacing (integer indices the canonical form) "
+                "— the scale, not the values, is the failure"
+            ),
+        )
+    at = _parse_number(str(args.at))
+    if at is None:
+        _refuse_operand("at", str(args.at))
+        return 1
+    if at < xs[0] or at > xs[-1]:
+        return _refuse(
+            expected=(
+                f"at inside the knot range [{xs[0]}, {xs[-1]}] (the spline interpolates, "
+                "never extrapolates)"
+            ),
+            found=(
+                f"at='{args.at}' — outside the knot range [{xs[0]}, {xs[-1]}] (the honest "
+                "boundary: the spline's segments span the knots only)"
+            ),
+            next_action=(
+                f"query between {xs[0]} and {xs[-1]} — or extend the knots first if the "
+                "outside value is wanted"
+            ),
+        )
+    m = len(xs) - 2
+    six_over_h2 = 6.0 / (h * h)
+    cp: list[float] = []
+    dp: list[float] = []
+    for i in range(1, m + 1):
+        rhs = six_over_h2 * (ys[i - 1] - 2.0 * ys[i] + ys[i + 1])
+        if i == 1:
+            cp.append(1.0 / 4.0)
+            dp.append(rhs / 4.0)
+        else:
+            w = 4.0 - cp[i - 2]
+            cp.append(1.0 / w if i < m else 0.0)
+            dp.append((rhs - dp[i - 2]) / w)
+    seconds: list[float] = [0.0] * len(xs)
+    for j in range(m, 0, -1):
+        seconds[j] = dp[j - 1] - cp[j - 1] * seconds[j + 1]
+    i = 0
+    while at > xs[i + 1]:
+        i += 1
+    t = (at - xs[i]) / h
+    u = 1.0 - t
+    value = (
+        ys[i] * u
+        + ys[i + 1] * t
+        + (h * h / 6.0) * (seconds[i] * (u * u * u - u) + seconds[i + 1] * (t * t * t - t))
+    )
+    return _emit("cubic-spline", args, value)
+
+
 def _build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
         prog="kepric-calculate",
         description=(
-            "pure-query arithmetic and counting (Q-CALC-1) — 33 "
+            "pure-query arithmetic and counting (Q-CALC-1) — 34 "
             "deterministic ops (Q-CALC-1's six arithmetic and counting + "
             "Q-CALC-EXPANSION's 24: statistics, combinatorics, "
             "distribution, seeded permutation + the 0.4.0 inclusions' "
-            "find-peaks, bootstrap, and sobol)"
+            "find-peaks, bootstrap, and sobol + the 0.5.0 deepening's "
+            "cubic-spline)"
         ),
     )
     # --version at the parser's root, before the subparsers
@@ -1943,6 +2129,21 @@ def _build_parser() -> argparse.ArgumentParser:
     sub.add_argument("--dimensions", required=True, help="the dimension count (an integer 1 through 8, as a string)")
     sub.add_argument("--count", required=True, help="the point count (a positive integer, as a string)")
     sub.set_defaults(handler=_cmd_sobol)
+    sub = subparsers.add_parser(
+        "cubic-spline", help="the natural cubic spline's value at a query point between uniform knots"
+    )
+    sub.add_argument(
+        "--xs", required=True, help="the knot x-coordinates (a JSON array of at least three "
+        "strictly increasing, exactly uniformly spaced finite numbers)"
+    )
+    sub.add_argument(
+        "--ys", required=True, help="the knot y-values (a JSON array of finite numbers, the "
+        "same length as xs)"
+    )
+    sub.add_argument(
+        "--at", required=True, help="the query point (a number inside the knot range, as a string)"
+    )
+    sub.set_defaults(handler=_cmd_cubic_spline)
     return parser
 
 
