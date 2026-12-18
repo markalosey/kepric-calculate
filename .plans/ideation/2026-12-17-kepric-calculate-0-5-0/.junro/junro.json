@@ -1,0 +1,384 @@
+{
+  "junro": {
+    "schema_version": "0.2",
+    "id": "kepric-calculate-0-5-0",
+    "title": "The 0.5.0 interpolation deepening — CubicSpline + spline calculus shipped as the engine's 34th op: natural cubic spline interpolation composing ON the landed find-peaks op (the sub-sample-precision story — the peak-time-of-a-metric between samples), the Thomas-algorithm scalar recurrences (zero-dependency, no matrix type ever), the natural-spline boundary + uniform spacing + degenerate-knot refusal laws each a docstring law at build time, the trace line its proof, same inputs the same bytes, the KAT rows landing with the code (the battery the gate)",
+    "type": "build_route",
+    "methodology": "MPIR",
+    "instance": 1,
+    "status": "executing",
+    "worktree": "kepric-calculate",
+    "inputs": [
+      "The collaborator's ruling at the feature-perspective sitting, 2026-12-17: the interpolation story ruled the next deepening — CubicSpline + spline calculus the next effort (the armed trigger's second clause: the 0.4.0 arc landed live on PyPI the same day; the ruling the remaining clause)",
+      "The parked-candidate contract verbatim (the 0.4.0 store's composition meta-record, the 16th amendment): CubicSpline + spline calculus — a member or route need naming sub-sample precision (a peak-time-of-a-metric question between samples), OR the 0.4.0 arc landing and the interpolation story ruled the next deepening — either way composing ON the landed find-peaks op (the Thomas-algorithm scalar recurrences priced; the natural-spline boundary, uniform spacing, and the degenerate-knot refusals each a docstring law at build time)",
+      "The mission laws: zero-dependency pure stdlib; the trace line {\"op\",\"args\",\"result\"} every op's proof; same inputs the same bytes; refusals that teach (the ThreePart block, exit 1); the fixed-method law (the method FIXED AND NAMED in the five-field docstring); the count-census riders at every growth (33 -> 34); the KAT rows landing with the code (the battery the gate)",
+      "The gate facts at the arc's opening: the 142-row KAT / 165-row battery whole-green at the landed 0.4.0 (ruff zero findings, pyright 0/0/0), the engine's 33-op table the composition's ground",
+      "The build disciplines standing from the ledger and the 0.4.0 arc: the thin-pointer dispatch form (FR-MEM-0026's ruling); the decomposition doctrine (the 0.4.0 store's 20th amendment); the seat-role law (keikaku plans routes, never designs — the 24th amendment's class); the progressive placement protocol (the 25th amendment); the design-at-the-convenor's-seat carve when the generative class demands (FR-MEM-0025-0033's evidence, the sobol saga's lessons)"
+    ],
+    "composition_factors": {
+      "complexity": "full",
+      "risk_surface": "the spline's numeric surface: the recurrence chain's float determinism, the uniform-spacing assumption's honest boundary, the degenerate-knot classes, the boundary-condition law's refusal doors"
+    },
+    "members": {
+      "lead": "shinko",
+      "discover": "tansa",
+      "profile": "shindan",
+      "understand": "rikai",
+      "synthesize": "togo",
+      "assess": "hyoka",
+      "execute": "jikko",
+      "verify": "kensho",
+      "probe": "moho"
+    },
+    "structure": [
+      {
+        "id": "interpolation",
+        "purpose": "the cubic-spline op built and landed with its KAT rows — the engine's 34th op, ONE op this arc: natural cubic spline interpolation composing ON the landed find-peaks op (the sub-sample-precision story: find-peaks names the sample index, the spline evaluates between the samples — the peak-time-of-a-metric between samples), the Thomas-algorithm scalar recurrences (zero-dependency, no matrix type ever — the natural spline's tridiagonal system solved in scalar passes over the diagonals), the three refusal laws each a docstring law at build time (the natural-spline boundary FIXED — the second derivative zero at both ends, no knob; the uniform-spacing law — non-uniform adjacent spacing refused naming the honest boundary, never silently coerced; the degenerate-knot classes — too few knots and non-strictly-increasing knots each refused), the count-census riders riding the landing 33 -> 34 (the parser description, the module-head truths, the catalog pin + the guidance clause, the README's census lines + the op table + the MCP tool list, test_mcp's constant + pins — the riders ride the BUILD increment itself, never the records stage), the build pipeline per the seat-role law: the DESIGN at the convenor's seat (the generative class's proven lane — FR-MEM-0025-0033's evidence, the sobol saga's lessons; the thin-pointer dispatch form FR-MEM-0026), the ATTACK at hyoka (adversarial review against the contract, the engine's native patterns, the mission laws), the PLACEMENT at jikko (the progressive placement protocol — the final bytes handed inline, zero decisions, minor corrections of patching only), the VERIFICATION at kensho",
+        "entry_condition": "the interpolation story ruled the next deepening (the collaborator's ruling at the feature-perspective sitting, 2026-12-17 — the armed trigger's second clause: the 0.4.0 arc landed live on PyPI the same day; the ruling the remaining clause) + the route executing (the composition landed, the status set) + Q-op-name-form ruled (the cubic-spline build's parser entry carries the ruled form — the convenor's sequencing at the first dispatch) + no collaborator hand blocking the build",
+        "increments": [
+          {
+            "id": "interpolation/cubic-spline",
+            "owner": "jikko",
+            "gate": "interpolation-gate",
+            "revert": "one-increment",
+            "steps": [
+              {
+                "id": "spline-build",
+                "executor": "deterministic",
+                "verification": "gate",
+                "member": "jikko",
+                "tool": "patch"
+              },
+              {
+                "id": "spline-readback",
+                "executor": "semantic",
+                "verification": "assessment",
+                "member": "jikko"
+              }
+            ]
+          },
+          {
+            "id": "interpolation/verify",
+            "owner": "kensho",
+            "gate": "interpolation-gate",
+            "revert": "one-increment",
+            "steps": [
+              {
+                "id": "suite-fire",
+                "executor": "deterministic",
+                "verification": "gate",
+                "member": "kensho",
+                "tool": "test"
+              },
+              {
+                "id": "zero-dep-grep",
+                "executor": "deterministic",
+                "verification": "gate",
+                "member": "kensho",
+                "tool": "grep"
+              },
+              {
+                "id": "verify-record",
+                "executor": "semantic",
+                "verification": "assessment",
+                "member": "kensho"
+              }
+            ]
+          },
+          {
+            "id": "interpolation/assess",
+            "owner": "hyoka",
+            "gate": "interpolation-gate",
+            "revert": "one-increment",
+            "steps": [
+              {
+                "id": "surface-read",
+                "executor": "deterministic",
+                "verification": "gate",
+                "member": "hyoka",
+                "tool": "read"
+              },
+              {
+                "id": "assess-record",
+                "executor": "semantic",
+                "verification": "assessment",
+                "member": "hyoka"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "records-0-5-0",
+        "purpose": "the 0.5.0 version record lands + the arc's close — the bump at the single source engine.py:118 (0.4.0 -> 0.5.0, the honest minor: additive — one op included, no op removed or redefined) with the riders fresh (the records precedent's own finding composed forward: pyproject's dist-metadata literal, the wheel-filename pins at ci.yml + release.yml — the exact-filename-never-a-glob law, the README's op-count claims truthed at 34, the AGENTS.md pack-routing row's growth through the scaffold regen — the standing regen chain, never a hand-edit — and the uv.lock re-resolution at the collaborator's hand, the no-shell law) — and moho's walk at the canonical surface before any tag (the walk-gates-the-tag law: the walk's green the tag's authority, the tag authorized never past the collaborator's ruling), the land through shinko's git[land] anchoring the whole arc at main (kepric-calculate has NO worktrees: the build wrote this tree's src/, the land the anchor), the route's fold riding the land's receipt",
+        "entry_condition": "interpolation-gate green — the op landed at the battery green with the mission laws held (zero-dependency grep-clean, the trace-line proof, same inputs same bytes, the refusals teaching, BCa untouched); the riders' lines read fresh at the act, never composed stale — the 0.2.0/0.4.0 records precedent's own finding",
+        "increments": [
+          {
+            "id": "records-0-5-0/version-bump",
+            "owner": "jikko",
+            "gate": "records-0-5-0-gate",
+            "revert": "one-increment",
+            "steps": [
+              {
+                "id": "version-bump-patch",
+                "executor": "deterministic",
+                "verification": "gate",
+                "member": "jikko",
+                "tool": "patch"
+              },
+              {
+                "id": "version-readback",
+                "executor": "semantic",
+                "verification": "assessment",
+                "member": "jikko"
+              }
+            ]
+          },
+          {
+            "id": "records-0-5-0/verify",
+            "owner": "kensho",
+            "gate": "records-0-5-0-gate",
+            "revert": "one-increment",
+            "steps": [
+              {
+                "id": "suite-refire",
+                "executor": "deterministic",
+                "verification": "gate",
+                "member": "kensho",
+                "tool": "test"
+              },
+              {
+                "id": "riders-read",
+                "executor": "deterministic",
+                "verification": "gate",
+                "member": "kensho",
+                "tool": "read"
+              },
+              {
+                "id": "verify-record",
+                "executor": "semantic",
+                "verification": "assessment",
+                "member": "kensho"
+              }
+            ]
+          },
+          {
+            "id": "records-0-5-0/walk",
+            "owner": "moho",
+            "gate": "records-0-5-0-gate",
+            "revert": "one-increment",
+            "steps": [
+              {
+                "id": "canonical-walk",
+                "executor": "semantic",
+                "verification": "assessment",
+                "member": "moho"
+              },
+              {
+                "id": "walk-log",
+                "executor": "semantic",
+                "verification": "assessment",
+                "member": "moho"
+              }
+            ]
+          },
+          {
+            "id": "records-0-5-0/land",
+            "owner": "shinko",
+            "gate": "records-0-5-0-gate",
+            "revert": "one-increment",
+            "steps": [
+              {
+                "id": "arc-land",
+                "executor": "deterministic",
+                "verification": "gate",
+                "member": "shinko",
+                "tool": "git"
+              },
+              {
+                "id": "land-record",
+                "executor": "semantic",
+                "verification": "assessment",
+                "member": "shinko"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "gates": {
+      "interpolation-gate": {
+        "type": "assessment",
+        "conditions": [
+          "the battery green at the grown count — the op's KAT rows landing WITH its code (the priced target: cubic-spline ~10-14 rows; the battery 165 -> ~175-179 at the close, the KAT 142 -> ~152-156), the suite green whole (kensho verifies)",
+          "the op trace-line-proven and refusal-complete: the positives byte-asserted (the {\"op\",\"args\",\"result\"} line, the raw flag values as sent, the int coercion at result), every refusal domain carrying the ThreePart block (REFUSED / Expected / Found / Next-action, exit 1, stdout byte-empty, never a traceback) — the three ruled laws each priced and pinned: the degenerate-knot classes (the too-few class — no natural cubic spline exists below the ruled knot floor; the duplicate class — knots not strictly increasing, no segment spans a repeated knot), the uniform-spacing law (non-uniform adjacent spacing refused naming the honest boundary — the general-spacing tridiagonal lane priced out by the refusal doctrine, the sobol d-ceiling's class; never silently coerced), the finiteness contract riding _require_numeric_array's existing doctrine (the engine's array door), and the query-domain door resolved honestly at the design (a query outside the knots' interval refused naming the interpolation interval, or the interval's ends defined — never a silent extrapolation), the well-defined answers pinned where they exist (the query at an exact knot returns the knot's value — the identity case) (kensho verifies)",
+          "same inputs same bytes — the determinism law at the op: pure +,-,*,/ scalar arithmetic through the whole recurrence chain (the Thomas-algorithm recurrences and the cubic evaluation — no libm transcendental, no entropy, no seed: platform-stable bytes by construction, the sobol precedent's stronger class; the KAT's platform law never touched), the re-run row pinned (find-peaks' own form) (kensho verifies)",
+          "zero-dependency grep-clean — numpy/scipy/sympy never enter (the mission law, the engine's identity); NO MATRIX TYPE EVER — the natural spline's tridiagonal system solved by the Thomas-algorithm scalar recurrences alone (the forward elimination and the back substitution as scalar passes over the diagonals, the system never materialized as a matrix), zero new imports beyond the standing stdlib (kensho verifies)",
+          "the count-census riders true at the growth 33 -> 34, riding the BUILD increment itself (the 0.4.0's own ruled interim red — the riders never deferred to the records stage, the 0.4.0 store's 17th amendment's law): the parser description's op-count string (engine.py:1786-1790), the module-head truths (the RULED SHAPE count :21-24, the REFUSALS block's domain list :46-73, the provenance block :79-89), the catalog's _EXPECTED_TOOL_COUNT 33 -> 34 (mcp/catalog.py:66) + the op's usage-guidance clause (:88-123 — the side-table's guard refuses a walked op missing from it, the server start dies without the clause) + the census block's prose (:315-323), the README's census lines (:12, :20, :117) + the op table's 34th row (:119-153) + the MCP tool list (:83), test_mcp's marker constant + pins — the startup census's drift guard never firing (kensho verifies)",
+          "the fixed-method law held at the new op — the method FIXED AND NAMED in the five-field docstring (the _quantile_at precedent, engine.py:1545-1565; the find-peaks landed form :1498-1518): the natural-spline boundary FIXED (the second derivative zero at both ends — no boundary-condition knob, the docstring the law's home), the uniform spacing named as the op's own law, the Thomas recurrences the named method — no speculative knobs, no silent coercions, the refusals teaching their true routes (hyoka assesses)",
+          "the composition ON find-peaks named honestly at the surface — the sub-sample-precision story carried in the README's op row and the docstring (find-peaks names the sample index; the spline evaluates between the samples — the peak-time-of-a-metric between samples, the arc's story), and BCa STAYS PARKED at its named trigger: no increments, no code, no scope creep past this arc's one op (hyoka assesses)"
+        ]
+      },
+      "records-0-5-0-gate": {
+        "type": "assessment",
+        "conditions": [
+          "the version bumped honestly: 0.4.0 -> 0.5.0 at the single source engine.py:118 (the minor's reason: additive — one op included, no op removed or redefined), __init__'s re-export untouched (the KAT's --version row reads the single source, version-independent), the literal ONCE in src (kensho verifies)",
+          "the riders fresh (the records precedent's own finding composed forward — read at the act, never composed stale): pyproject's dist-metadata literal; the wheel-filename pins at ci.yml + release.yml carrying 0.5.0 (the exact-filename-never-a-glob law; the stale-filename grep zero); the README's op-count claims truthed at 34 (the census lines landed with the build — the verify re-reads them); the AGENTS.md pack-routing row's growth through the scaffold regen (the standing regen chain at the convenor's seat — the hikari-side source + the emission, never a hand-edit); the uv.lock re-resolution the collaborator's hand (the no-shell law — the lock never a wrapper target), its receipt priced at the verify (kensho verifies)",
+          "the suite + the standing bars re-fired at the bumped tree: the battery all green at the grown count, ruff zero findings, pyright 0 errors 0 warnings 0 informations, zero ignores (the zero-findings bar) (kensho verifies)",
+          "the walk green at the canonical surface + the arc's close: moho's walk at the canonical surface before any tag (the walk-gates-the-tag law — the walk's receipt the tag's authority, the tag authorized never past the collaborator's ruling); the land through shinko's git[land] anchoring the whole arc at main (kepric-calculate has NO worktrees: the build wrote this tree's src/, the land the anchor), the route's fold riding the land's receipt; BCa carried forward at its named trigger (hyoka assesses)"
+        ]
+      }
+    },
+    "checkpoints": [],
+    "protocol": "v2.1",
+    "amendments": [
+      {
+        "what": "THE BIRTH: the store minted from the birth template — The 0.5.0 interpolation deepening — CubicSpline + spline calculus shipped as the engine's 34th op: natural cubic spline interpolation composing ON the landed find-peaks op (the sub-sample-precision story — the peak-time-of-a-metric between samples), the Thomas-algorithm scalar recurrences (zero-dependency, no matrix type ever), the natural-spline boundary + uniform spacing + degenerate-knot refusal laws each a docstring law at build time, the trace line its proof, same inputs the same bytes, the KAT rows landing with the code (the battery the gate)",
+        "ruled_at": "2026-12-18",
+        "why": "the birth record — the founding directives and the founding data on the record before any leg fires",
+        "actor": "shinko",
+        "timestamp": "2026-12-18T01:18:14Z",
+        "op": "store-birth"
+      },
+      {
+        "what": "add-question {\"question\": \"Q-op-name-form\", \"text\": \"Q-op-name-form: What is the CubicSpline op's engine-table name form — the symbol's home law, ruled before the first parser entry lands? THE FORK (the composition's census noticed it, priced it, never buried it): the parked-candidate contract (the 0.4.0 store's 16th amendment, carried verbatim into this store's founding inputs) and this store's own birth title name the op CubicSpline (the camelCase class word — the scipy lineage, the contract's own byte form), while the engine's own table carries an UNBROKEN hyphen convention across all eight multi-word ops (log-factorial, log-combination, log-beta, binom-test, normal-cdf, normal-ppf, derive-seed, find-peaks — the parser's subcommand, the catalog's tool record, the KAT's rows, the README's table all in the hyphen form; verified firsthand at the parser table, engine.py:1802-1945). THE PROPOSAL (keikaku's, the composition's recommendation): cubic-spline — the engine-native form; the naming law's application: a new symbol's name is the first word of its act-statement, and this op's act-statement is cubic-spline interpolation (the concept's own two words joined per the engine's own convention); the contract's CubicSpline names the CONCEPT (the scipy class the lineage, noted exactly as the 0.4.0's own ruling noted the scipy find_peaks), never the symbol's byte form — a camelCase subcommand would be the engine's first, a silent divergence from its own surface. THE RULING'S REACH: the build's parser entry, its catalog record (the kepric_ tool name — hyphens normalized to underscores at the MCP surface either way), its KAT rows, its README row, its usage-guidance clause — the build sequences behind the ruling (the interpolation stage's entry condition names it; the convenor's judgment at the first dispatch).\"}",
+        "ruled_at": "2026-12-18",
+        "why": "junro route-op provenance stamp (design-spec §6: every route op stamps actor, timestamp, and arguments into the route's amendments)",
+        "actor": "keikaku",
+        "timestamp": "2026-12-18T01:22:51Z",
+        "op": "add-question"
+      },
+      {
+        "what": "add-gate {\"conditions\": \"[\\\"the battery green at the grown count — the op's KAT rows landing WITH its code (the priced target: cubic-spline ~10-14 rows; the battery 165 -> ~175-179 at the close, the KAT 142 -> ~152-156), the suite green whole (kensho verifies)\\\", \\\"the op trace-line-proven and refusal-complete: the positives byte-asserted (the {\\\\\\\"op\\\\\\\",\\\\\\\"args\\\\\\\",\\\\\\\"result\\\\\\\"} line, the raw flag values as sent, the int coercion at result), every refusal domain carrying the ThreePart block (REFUSED / Expected / Found / Next-action, exit 1, stdout byte-empty, never a traceback) — the three ruled laws each priced and pinned: the degenerate-knot classes (the too-few class — no natural cubic spline exists below the ruled knot floor; the duplicate class — knots not strictly increasing, no segment spans a repeated knot), the uniform-spacing law (non-uniform adjacent spacing refused naming the honest boundary — the general-spacing tridiagonal lane priced out by the refusal doctrine, the sobol d-ceiling's class; never silently coerced), the finiteness contract riding _require_numeric_array's existing doctrine (the engine's array door), and the query-domain door resolved honestly at the design (a query outside the knots' interval refused naming the interpolation interval, or the interval's ends defined — never a silent extrapolation), the well-defined answers pinned where they exist (the query at an exact knot returns the knot's value — the identity case) (kensho verifies)\\\", \\\"same inputs same bytes — the determinism law at the op: pure +,-,*,/ scalar arithmetic through the whole recurrence chain (the Thomas-algorithm recurrences and the cubic evaluation — no libm transcendental, no entropy, no seed: platform-stable bytes by construction, the sobol precedent's stronger class; the KAT's platform law never touched), the re-run row pinned (find-peaks' own form) (kensho verifies)\\\", \\\"zero-dependency grep-clean — numpy/scipy/sympy never enter (the mission law, the engine's identity); NO MATRIX TYPE EVER — the natural spline's tridiagonal system solved by the Thomas-algorithm scalar recurrences alone (the forward elimination and the back substitution as scalar passes over the diagonals, the system never materialized as a matrix), zero new imports beyond the standing stdlib (kensho verifies)\\\", \\\"the count-census riders true at the growth 33 -> 34, riding the BUILD increment itself (the 0.4.0's own ruled interim red — the riders never deferred to the records stage, the 0.4.0 store's 17th amendment's law): the parser description's op-count string (engine.py:1786-1790), the module-head truths (the RULED SHAPE count :21-24, the REFUSALS block's domain list :46-73, the provenance block :79-89), the catalog's _EXPECTED_TOOL_COUNT 33 -> 34 (mcp/catalog.py:66) + the op's usage-guidance clause (:88-123 — the side-table's guard refuses a walked op missing from it, the server start dies without the clause) + the census block's prose (:315-323), the README's census lines (:12, :20, :117) + the op table's 34th row (:119-153) + the MCP tool list (:83), test_mcp's marker constant + pins — the startup census's drift guard never firing (kensho verifies)\\\", \\\"the fixed-method law held at the new op — the method FIXED AND NAMED in the five-field docstring (the _quantile_at precedent, engine.py:1545-1565; the find-peaks landed form :1498-1518): the natural-spline boundary FIXED (the second derivative zero at both ends — no boundary-condition knob, the docstring the law's home), the uniform spacing named as the op's own law, the Thomas recurrences the named method — no speculative knobs, no silent coercions, the refusals teaching their true routes (hyoka assesses)\\\", \\\"the composition ON find-peaks named honestly at the surface — the sub-sample-precision story carried in the README's op row and the docstring (find-peaks names the sample index; the spline evaluates between the samples — the peak-time-of-a-metric between samples, the arc's story), and BCa STAYS PARKED at its named trigger: no increments, no code, no scope creep past this arc's one op (hyoka assesses)\\\"]\", \"gate\": \"interpolation-gate\", \"type\": \"assessment\"}",
+        "ruled_at": "2026-12-18",
+        "why": "junro route-op provenance stamp (design-spec §6: every route op stamps actor, timestamp, and arguments into the route's amendments)",
+        "actor": "keikaku",
+        "timestamp": "2026-12-18T01:22:58Z",
+        "op": "add-gate"
+      },
+      {
+        "what": "add-gate {\"conditions\": \"[\\\"the version bumped honestly: 0.4.0 -> 0.5.0 at the single source engine.py:118 (the minor's reason: additive — one op included, no op removed or redefined), __init__'s re-export untouched (the KAT's --version row reads the single source, version-independent), the literal ONCE in src (kensho verifies)\\\", \\\"the riders fresh (the records precedent's own finding composed forward — read at the act, never composed stale): pyproject's dist-metadata literal; the wheel-filename pins at ci.yml + release.yml carrying 0.5.0 (the exact-filename-never-a-glob law; the stale-filename grep zero); the README's op-count claims truthed at 34 (the census lines landed with the build — the verify re-reads them); the AGENTS.md pack-routing row's growth through the scaffold regen (the standing regen chain at the convenor's seat — the hikari-side source + the emission, never a hand-edit); the uv.lock re-resolution the collaborator's hand (the no-shell law — the lock never a wrapper target), its receipt priced at the verify (kensho verifies)\\\", \\\"the suite + the standing bars re-fired at the bumped tree: the battery all green at the grown count, ruff zero findings, pyright 0 errors 0 warnings 0 informations, zero ignores (the zero-findings bar) (kensho verifies)\\\", \\\"the walk green at the canonical surface + the arc's close: moho's walk at the canonical surface before any tag (the walk-gates-the-tag law — the walk's receipt the tag's authority, the tag authorized never past the collaborator's ruling); the land through shinko's git[land] anchoring the whole arc at main (kepric-calculate has NO worktrees: the build wrote this tree's src/, the land the anchor), the route's fold riding the land's receipt; BCa carried forward at its named trigger (hyoka assesses)\\\"]\", \"gate\": \"records-0-5-0-gate\", \"type\": \"assessment\"}",
+        "ruled_at": "2026-12-18",
+        "why": "junro route-op provenance stamp (design-spec §6: every route op stamps actor, timestamp, and arguments into the route's amendments)",
+        "actor": "keikaku",
+        "timestamp": "2026-12-18T01:23:04Z",
+        "op": "add-gate"
+      },
+      {
+        "what": "compose-stage {\"entry_condition\": \"the interpolation story ruled the next deepening (the collaborator's ruling at the feature-perspective sitting, 2026-12-17 — the armed trigger's second clause: the 0.4.0 arc landed live on PyPI the same day; the ruling the remaining clause) + the route executing (the composition landed, the status set) + Q-op-name-form ruled (the cubic-spline build's parser entry carries the ruled form — the convenor's sequencing at the first dispatch) + no collaborator hand blocking the build\", \"purpose\": \"the cubic-spline op built and landed with its KAT rows — the engine's 34th op, ONE op this arc: natural cubic spline interpolation composing ON the landed find-peaks op (the sub-sample-precision story: find-peaks names the sample index, the spline evaluates between the samples — the peak-time-of-a-metric between samples), the Thomas-algorithm scalar recurrences (zero-dependency, no matrix type ever — the natural spline's tridiagonal system solved in scalar passes over the diagonals), the three refusal laws each a docstring law at build time (the natural-spline boundary FIXED — the second derivative zero at both ends, no knob; the uniform-spacing law — non-uniform adjacent spacing refused naming the honest boundary, never silently coerced; the degenerate-knot classes — too few knots and non-strictly-increasing knots each refused), the count-census riders riding the landing 33 -> 34 (the parser description, the module-head truths, the catalog pin + the guidance clause, the README's census lines + the op table + the MCP tool list, test_mcp's constant + pins — the riders ride the BUILD increment itself, never the records stage), the build pipeline per the seat-role law: the DESIGN at the convenor's seat (the generative class's proven lane — FR-MEM-0025-0033's evidence, the sobol saga's lessons; the thin-pointer dispatch form FR-MEM-0026), the ATTACK at hyoka (adversarial review against the contract, the engine's native patterns, the mission laws), the PLACEMENT at jikko (the progressive placement protocol — the final bytes handed inline, zero decisions, minor corrections of patching only), the VERIFICATION at kensho\", \"stage\": \"interpolation\"}",
+        "ruled_at": "2026-12-18",
+        "why": "junro route-op provenance stamp (design-spec §6: every route op stamps actor, timestamp, and arguments into the route's amendments)",
+        "actor": "keikaku",
+        "timestamp": "2026-12-18T01:23:11Z",
+        "op": "compose-stage"
+      },
+      {
+        "what": "compose-stage {\"entry_condition\": \"interpolation-gate green — the op landed at the battery green with the mission laws held (zero-dependency grep-clean, the trace-line proof, same inputs same bytes, the refusals teaching, BCa untouched); the riders' lines read fresh at the act, never composed stale — the 0.2.0/0.4.0 records precedent's own finding\", \"purpose\": \"the 0.5.0 version record lands + the arc's close — the bump at the single source engine.py:118 (0.4.0 -> 0.5.0, the honest minor: additive — one op included, no op removed or redefined) with the riders fresh (the records precedent's own finding composed forward: pyproject's dist-metadata literal, the wheel-filename pins at ci.yml + release.yml — the exact-filename-never-a-glob law, the README's op-count claims truthed at 34, the AGENTS.md pack-routing row's growth through the scaffold regen — the standing regen chain, never a hand-edit — and the uv.lock re-resolution at the collaborator's hand, the no-shell law) — and moho's walk at the canonical surface before any tag (the walk-gates-the-tag law: the walk's green the tag's authority, the tag authorized never past the collaborator's ruling), the land through shinko's git[land] anchoring the whole arc at main (kepric-calculate has NO worktrees: the build wrote this tree's src/, the land the anchor), the route's fold riding the land's receipt\", \"stage\": \"records-0-5-0\"}",
+        "ruled_at": "2026-12-18",
+        "why": "junro route-op provenance stamp (design-spec §6: every route op stamps actor, timestamp, and arguments into the route's amendments)",
+        "actor": "keikaku",
+        "timestamp": "2026-12-18T01:23:16Z",
+        "op": "compose-stage"
+      },
+      {
+        "what": "add-increment {\"gate\": \"interpolation-gate\", \"increment\": \"interpolation/cubic-spline\", \"owner\": \"jikko\", \"stage\": \"interpolation\", \"steps\": \"[{\\\"id\\\": \\\"spline-build\\\", \\\"executor\\\": \\\"deterministic\\\", \\\"verification\\\": \\\"gate\\\", \\\"member\\\": \\\"jikko\\\", \\\"tool\\\": \\\"patch\\\"}, {\\\"id\\\": \\\"spline-readback\\\", \\\"executor\\\": \\\"semantic\\\", \\\"verification\\\": \\\"assessment\\\", \\\"member\\\": \\\"jikko\\\"}]\"}",
+        "ruled_at": "2026-12-18",
+        "why": "junro route-op provenance stamp (design-spec §6: every route op stamps actor, timestamp, and arguments into the route's amendments)",
+        "actor": "keikaku",
+        "timestamp": "2026-12-18T01:23:20Z",
+        "op": "add-increment"
+      },
+      {
+        "what": "add-increment {\"gate\": \"interpolation-gate\", \"increment\": \"interpolation/verify\", \"owner\": \"kensho\", \"stage\": \"interpolation\", \"steps\": \"[{\\\"id\\\": \\\"suite-fire\\\", \\\"executor\\\": \\\"deterministic\\\", \\\"verification\\\": \\\"gate\\\", \\\"member\\\": \\\"kensho\\\", \\\"tool\\\": \\\"test\\\"}, {\\\"id\\\": \\\"zero-dep-grep\\\", \\\"executor\\\": \\\"deterministic\\\", \\\"verification\\\": \\\"gate\\\", \\\"member\\\": \\\"kensho\\\", \\\"tool\\\": \\\"grep\\\"}, {\\\"id\\\": \\\"verify-record\\\", \\\"executor\\\": \\\"semantic\\\", \\\"verification\\\": \\\"assessment\\\", \\\"member\\\": \\\"kensho\\\"}]\"}",
+        "ruled_at": "2026-12-18",
+        "why": "junro route-op provenance stamp (design-spec §6: every route op stamps actor, timestamp, and arguments into the route's amendments)",
+        "actor": "keikaku",
+        "timestamp": "2026-12-18T01:23:25Z",
+        "op": "add-increment"
+      },
+      {
+        "what": "add-increment {\"gate\": \"interpolation-gate\", \"increment\": \"interpolation/assess\", \"owner\": \"hyoka\", \"stage\": \"interpolation\", \"steps\": \"[{\\\"id\\\": \\\"surface-read\\\", \\\"executor\\\": \\\"deterministic\\\", \\\"verification\\\": \\\"gate\\\", \\\"member\\\": \\\"hyoka\\\", \\\"tool\\\": \\\"read\\\"}, {\\\"id\\\": \\\"assess-record\\\", \\\"executor\\\": \\\"semantic\\\", \\\"verification\\\": \\\"assessment\\\", \\\"member\\\": \\\"hyoka\\\"}]\"}",
+        "ruled_at": "2026-12-18",
+        "why": "junro route-op provenance stamp (design-spec §6: every route op stamps actor, timestamp, and arguments into the route's amendments)",
+        "actor": "keikaku",
+        "timestamp": "2026-12-18T01:23:29Z",
+        "op": "add-increment"
+      },
+      {
+        "what": "add-increment {\"gate\": \"records-0-5-0-gate\", \"increment\": \"records-0-5-0/version-bump\", \"owner\": \"jikko\", \"stage\": \"records-0-5-0\", \"steps\": \"[{\\\"id\\\": \\\"version-bump-patch\\\", \\\"executor\\\": \\\"deterministic\\\", \\\"verification\\\": \\\"gate\\\", \\\"member\\\": \\\"jikko\\\", \\\"tool\\\": \\\"patch\\\"}, {\\\"id\\\": \\\"version-readback\\\", \\\"executor\\\": \\\"semantic\\\", \\\"verification\\\": \\\"assessment\\\", \\\"member\\\": \\\"jikko\\\"}]\"}",
+        "ruled_at": "2026-12-18",
+        "why": "junro route-op provenance stamp (design-spec §6: every route op stamps actor, timestamp, and arguments into the route's amendments)",
+        "actor": "keikaku",
+        "timestamp": "2026-12-18T01:23:35Z",
+        "op": "add-increment"
+      },
+      {
+        "what": "add-increment {\"gate\": \"records-0-5-0-gate\", \"increment\": \"records-0-5-0/verify\", \"owner\": \"kensho\", \"stage\": \"records-0-5-0\", \"steps\": \"[{\\\"id\\\": \\\"suite-refire\\\", \\\"executor\\\": \\\"deterministic\\\", \\\"verification\\\": \\\"gate\\\", \\\"member\\\": \\\"kensho\\\", \\\"tool\\\": \\\"test\\\"}, {\\\"id\\\": \\\"riders-read\\\", \\\"executor\\\": \\\"deterministic\\\", \\\"verification\\\": \\\"gate\\\", \\\"member\\\": \\\"kensho\\\", \\\"tool\\\": \\\"read\\\"}, {\\\"id\\\": \\\"verify-record\\\", \\\"executor\\\": \\\"semantic\\\", \\\"verification\\\": \\\"assessment\\\", \\\"member\\\": \\\"kensho\\\"}]\"}",
+        "ruled_at": "2026-12-18",
+        "why": "junro route-op provenance stamp (design-spec §6: every route op stamps actor, timestamp, and arguments into the route's amendments)",
+        "actor": "keikaku",
+        "timestamp": "2026-12-18T01:23:40Z",
+        "op": "add-increment"
+      },
+      {
+        "what": "add-increment {\"gate\": \"records-0-5-0-gate\", \"increment\": \"records-0-5-0/walk\", \"owner\": \"moho\", \"stage\": \"records-0-5-0\", \"steps\": \"[{\\\"id\\\": \\\"canonical-walk\\\", \\\"executor\\\": \\\"semantic\\\", \\\"verification\\\": \\\"assessment\\\", \\\"member\\\": \\\"moho\\\"}, {\\\"id\\\": \\\"walk-log\\\", \\\"executor\\\": \\\"semantic\\\", \\\"verification\\\": \\\"assessment\\\", \\\"member\\\": \\\"moho\\\"}]\"}",
+        "ruled_at": "2026-12-18",
+        "why": "junro route-op provenance stamp (design-spec §6: every route op stamps actor, timestamp, and arguments into the route's amendments)",
+        "actor": "keikaku",
+        "timestamp": "2026-12-18T01:23:45Z",
+        "op": "add-increment"
+      },
+      {
+        "what": "add-increment {\"gate\": \"records-0-5-0-gate\", \"increment\": \"records-0-5-0/land\", \"owner\": \"shinko\", \"stage\": \"records-0-5-0\", \"steps\": \"[{\\\"id\\\": \\\"arc-land\\\", \\\"executor\\\": \\\"deterministic\\\", \\\"verification\\\": \\\"gate\\\", \\\"member\\\": \\\"shinko\\\", \\\"tool\\\": \\\"git\\\"}, {\\\"id\\\": \\\"land-record\\\", \\\"executor\\\": \\\"semantic\\\", \\\"verification\\\": \\\"assessment\\\", \\\"member\\\": \\\"shinko\\\"}]\"}",
+        "ruled_at": "2026-12-18",
+        "why": "junro route-op provenance stamp (design-spec §6: every route op stamps actor, timestamp, and arguments into the route's amendments)",
+        "actor": "keikaku",
+        "timestamp": "2026-12-18T01:23:50Z",
+        "op": "add-increment"
+      },
+      {
+        "what": "set-route-status {\"from\": \"composed\", \"status\": \"executing\"}",
+        "ruled_at": "2026-12-18",
+        "why": "junro route-op provenance stamp (design-spec §6: every route op stamps actor, timestamp, and arguments into the route's amendments)",
+        "actor": "keikaku",
+        "timestamp": "2026-12-18T01:23:54Z",
+        "op": "set-route-status"
+      },
+      {
+        "what": "THE 0.5.0 ROUTE COMPOSED (INC-1, keikaku, 2026-12-17 — the spec-to-plan handoff: the ruled interpolation arc decomposed into the route's records): 2 STAGES, 2 GATES, 7 INCREMENTS, 1 QUESTION. (1) THE INTERPOLATION STAGE — the cubic-spline op (the engine's 34th, ONE op this arc): natural cubic spline interpolation composing ON the landed find-peaks op (the sub-sample-precision story — the peak-time-of-a-metric between samples), the Thomas-algorithm scalar recurrences (zero-dependency, no matrix type ever), the three refusal laws each a docstring law at build time (the natural-spline boundary FIXED; the uniform-spacing law; the degenerate-knot classes) -> the interpolation-gate (assessment, 7 conditions): the build (jikko — the placement per the progressive placement protocol, the final bytes handed inline, zero decisions; the design at the convenor's seat per the seat-role law — keikaku plans routes, never designs; the attack at hyoka) + the verify (kensho) + the assess (hyoka). THE KAT ROW TARGETS PRICED (the honest projection over the 165-row battery baseline): cubic-spline ~10-14 rows — the positives (the primary sub-sample evaluation, the knot-identity case, the re-run determinism row) + the refusal census (the too-few degenerate, the duplicate-knot degenerate, the non-uniform spacing, the finiteness contract, the query-domain door) — the battery 165 -> ~175-179 at the grown count, the KAT 142 -> ~152-156, the rows landing WITH the op's code; the count-census riders 33 -> 34 riding the build increment itself (the 0.4.0 store's 17th amendment's law — the parser description, the module-head truths, the catalog pin + the guidance clause, the README's census lines + the op table + the MCP tool list, test_mcp's constant + pins). (2) THE RECORDS-0-5-0 STAGE — the version bump at the single source engine.py:118 (0.4.0 -> 0.5.0, the honest minor: additive — one op included, no op removed or redefined) + the riders fresh (pyproject's dist-metadata literal, the wheel-filename pins, the README's op-count claims truthed at 34, the AGENTS.md pack-routing row through the scaffold regen, the uv.lock at the collaborator's hand) + moho's walk at the canonical surface before any tag (the walk-gates-the-tag law, the tag authorized never past the collaborator's ruling) + the land through shinko's git[land] -> the records-0-5-0-gate (assessment, 4 conditions): version-bump (jikko) + verify (kensho) + walk (moho) + land (shinko). (3) THE QUESTION OPENED — Q-op-name-form (the CubicSpline op's engine-table name: the engine-native hyphen form cubic-spline proposed — the eight multi-word ops' unbroken convention — against the contract's camelCase class word; the build's parser entry sequences behind the ruling). (4) THE PARKED CANDIDATE CARRIED — BCa stays parked at its named trigger (bootstrap landed and exercised in the field, and a lopsided-data CI need naming the correction tier); the CubicSpline trigger has FIRED (this arc IS its satisfaction — the armed trigger's second clause: the 0.4.0 arc landed and the interpolation story ruled the next deepening). No increments for BCa: the ruled arc's boundary held.",
+        "ruled_at": "2026-12-17",
+        "why": "the composition's meta-record (the 0.3.0/0.4.0 precedent — the sitting's composition recorded at the amendment ledger): the route's shape, the priced KAT row targets, the battery projection over the 165-row baseline, the opened question, and the parked candidate's state carried on the record before the first dispatch fires"
+      },
+      {
+        "what": "add-ruling {\"question\": \"Q-op-name-form\", \"resolution\": \"cubic-spline — the engine's unbroken hyphen convention held: the ninth multi-word op, find-peaks' own 0.4.0 precedent of this exact class (the composition's proposal ruled by the collaborator, 2026-12-17: \\\"cubic-spline (Recommended)\\\"). The concept keeps its scipy lineage in the records — CubicSpline the class word in the provenance prose, never the symbol's byte form; the symbol takes the engine-native form the parser already speaks. The build sequences now: the design at the convenor's seat, the attack at hyoka, the placement at jikko, the parser entry cubic-spline.\", \"ruling\": \"The collaborator ruled the op's name form at the arc-opening sitting, 2026-12-17: \\\"cubic-spline (Recommended)\\\" — the hyphen convention held as at the 0.4.0's find-peaks ruling (the same question's precedent); the contract's CubicSpline names the concept (the scipy class lineage carried in the provenance prose), never the symbol's byte form.\", \"status\": \"ruled\"}",
+        "ruled_at": "2026-12-18",
+        "why": "junro route-op provenance stamp (design-spec §6: every route op stamps actor, timestamp, and arguments into the route's amendments)",
+        "actor": "shinko",
+        "timestamp": "2026-12-18T01:34:39Z",
+        "op": "add-ruling"
+      }
+    ],
+    "stop_conditions": [
+      "the battery green at the grown count with the spline's KAT rows landed — the projection priced at composition over the 165-row baseline, every row byte-asserted",
+      "the refusal-domain census closed: the degenerate-knot classes, the spacing law, the boundary law each priced, taught, and pinned — no speculative knobs, no silent coercions",
+      "the arc's close whole: the version record truthed at every disk site, the walk green at the canonical surface (the walk-gates-the-tag law), the tag authorized — never past the collaborator's ruling"
+    ],
+    "record_layout": "in-repo",
+    "landing_rhythm": "one-commit-per-increment"
+  },
+  "open_questions": [
+    {
+      "id": "Q-op-name-form",
+      "question": "Q-op-name-form: What is the CubicSpline op's engine-table name form — the symbol's home law, ruled before the first parser entry lands? THE FORK (the composition's census noticed it, priced it, never buried it): the parked-candidate contract (the 0.4.0 store's 16th amendment, carried verbatim into this store's founding inputs) and this store's own birth title name the op CubicSpline (the camelCase class word — the scipy lineage, the contract's own byte form), while the engine's own table carries an UNBROKEN hyphen convention across all eight multi-word ops (log-factorial, log-combination, log-beta, binom-test, normal-cdf, normal-ppf, derive-seed, find-peaks — the parser's subcommand, the catalog's tool record, the KAT's rows, the README's table all in the hyphen form; verified firsthand at the parser table, engine.py:1802-1945). THE PROPOSAL (keikaku's, the composition's recommendation): cubic-spline — the engine-native form; the naming law's application: a new symbol's name is the first word of its act-statement, and this op's act-statement is cubic-spline interpolation (the concept's own two words joined per the engine's own convention); the contract's CubicSpline names the CONCEPT (the scipy class the lineage, noted exactly as the 0.4.0's own ruling noted the scipy find_peaks), never the symbol's byte form — a camelCase subcommand would be the engine's first, a silent divergence from its own surface. THE RULING'S REACH: the build's parser entry, its catalog record (the kepric_ tool name — hyphens normalized to underscores at the MCP surface either way), its KAT rows, its README row, its usage-guidance clause — the build sequences behind the ruling (the interpolation stage's entry condition names it; the convenor's judgment at the first dispatch).",
+      "status": "ruled",
+      "rulings": [
+        {
+          "text": "The collaborator ruled the op's name form at the arc-opening sitting, 2026-12-17: \"cubic-spline (Recommended)\" — the hyphen convention held as at the 0.4.0's find-peaks ruling (the same question's precedent); the contract's CubicSpline names the concept (the scipy class lineage carried in the provenance prose), never the symbol's byte form.",
+          "ruled_at": "2026-12-18",
+          "actor": "shinko"
+        }
+      ],
+      "resolution": "cubic-spline — the engine's unbroken hyphen convention held: the ninth multi-word op, find-peaks' own 0.4.0 precedent of this exact class (the composition's proposal ruled by the collaborator, 2026-12-17: \"cubic-spline (Recommended)\"). The concept keeps its scipy lineage in the records — CubicSpline the class word in the provenance prose, never the symbol's byte form; the symbol takes the engine-native form the parser already speaks. The build sequences now: the design at the convenor's seat, the attack at hyoka, the placement at jikko, the parser entry cubic-spline."
+    }
+  ]
+}

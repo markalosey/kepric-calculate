@@ -729,14 +729,15 @@ wheels = [
 
 [[package]]
 name = "kepric-kiroku"
-version = "0.2.7"
+version = "0.2.9"
 source = { registry = "https://gitea.kepric.io/api/packages/mlosey/pypi/simple/" }
 dependencies = [
+    { name = "jsonschema" },
     { name = "kepric-decomp" },
 ]
-sdist = { url = "https://gitea.kepric.io/api/packages/mlosey/pypi/files/kepric-kiroku/0.2.7/kepric_kiroku-0.2.7.tar.gz", hash = "sha256:55adad5d8931ac9036532c4a12a7db2bd25d217bfad11c69e81a05e8c654cda5" }
+sdist = { url = "https://gitea.kepric.io/api/packages/mlosey/pypi/files/kepric-kiroku/0.2.9/kepric_kiroku-0.2.9.tar.gz", hash = "sha256:1fb526abe2afcf7bb97c8444c66a0ebc1c1e47b80a0d330458eb450337aa4792" }
 wheels = [
-    { url = "https://gitea.kepric.io/api/packages/mlosey/pypi/files/kepric-kiroku/0.2.7/kepric_kiroku-0.2.7-py3-none-any.whl", hash = "sha256:d4c1352e488af413196f1f7e016f37ad8a2c2ed849867e333497bd7b9083d7a2" },
+    { url = "https://gitea.kepric.io/api/packages/mlosey/pypi/files/kepric-kiroku/0.2.9/kepric_kiroku-0.2.9-py3-none-any.whl", hash = "sha256:629871d49b028da152632cbfd178ffe19799e3e0267da6139be40e0c87e372e0" },
 ]
 
 [package.optional-dependencies]
